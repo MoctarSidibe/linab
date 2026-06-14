@@ -1,0 +1,155 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  super_admin
+  linab_admin
+  province_admin
+  club_admin
+  federation_admin
+}
+
+enum PlayerStatus {
+  draft
+  submitted
+  province_approved
+  linab_approved
+  licensed
+  rejected
+}
+
+model Federation {
+  id        String   @id @default(cuid())
+  name      String
+  code      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  ligues    Ligue[]
+  users     User[]
+}
+
+model Ligue {
+  id           String   @id @default(cuid())
+  name         String
+  code         String   @unique
+  dataKey      String   // hierarchical key: "federationId|ligueId"
+  federationId String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  federation   Federation @relation(fields: [federationId], references: [id])
+  provinces    Province[]
+  users        User[]
+}
+
+model Province {
+  id        String   @id @default(cuid())
+  name      String
+  code      String   @unique
+  dataKey   String   // hierarchical key: "federationId|ligueId|provinceId"
+  ligueId   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  ligue      Ligue    @relation(fields: [ligueId], references: [id])
+  clubs      Club[]
+  users      User[]
+}
+
+model Club {
+  id         String   @id @default(cuid())
+  name       String
+  code       String   @unique
+  dataKey    String   // hierarchical key: "federationId|ligueId|provinceId|clubId"
+  provinceId String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  province   Province @relation(fields: [provinceId], references: [id])
+  players    Player[]
+  users      User[]
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  password     String
+  name         String
+  role         Role
+  federationId String?
+  ligueId      String?
+  provinceId   String?
+  clubId       String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  federation   Federation? @relation(fields: [federationId], references: [id])
+  ligue        Ligue?      @relation(fields: [ligueId], references: [id])
+  province     Province?   @relation(fields: [provinceId], references: [id])
+  club         Club?       @relation(fields: [clubId], references: [id])
+}
+
+model Player {
+  id                String       @id @default(cuid())
+  immatriculation   String?      @unique
+  firstName         String
+  lastName          String
+  dateOfBirth       DateTime
+  nationality       String       @default("Gabonaise")
+  category          String?      // Senior, Junior U20, Cadet U18, Minime U16, Poussin U14
+  qualificationDate DateTime?
+  phone             String?
+  email             String?
+  position          String?      // Meneur, Arrière, Ailier, Ailier-fort, Pivot
+  height            Float?       // cm
+  weight            Float?       // kg
+  photoUrl          String?
+  identityDoc       String?
+  birthCert         String?
+  status            PlayerStatus @default(draft)
+  clubId            String
+  licenseId         String?      @unique
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+
+  club          Club     @relation(fields: [clubId], references: [id])
+  license       License?
+
+  @@index([clubId])
+  @@index([status])
+}
+
+model ActivityLog {
+  id        String   @id @default(cuid())
+  action    String   // create_player, update_status, create_user, etc.
+  detail    String   // Human-readable description
+  entity    String   // Player, User, Club, etc.
+  entityId  String?
+  userId    String?
+  userEmail String?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+model License {
+  id              String   @id @default(cuid())
+  number          String   @unique
+  playerId        String   @unique
+  issuedAt        DateTime @default(now())
+  expiresAt       DateTime
+  pdfUrl          String?  // Path to generated license PDF
+  issuedByLigueId String?
+  issuedByFederationId String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  player          Player   @relation(fields: [playerId], references: [id])
+}
