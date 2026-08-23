@@ -2,6 +2,9 @@ import { NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
 import { auth } from "@/lib/auth"
 import { logActivity } from "@/lib/activity"
+import { generateBordereauPdf } from "@/lib/bordereau-pdf"
+import { writeFile } from "fs/promises"
+import { join } from "path"
 import crypto from "crypto"
 
 export async function GET(req: Request) {
@@ -23,10 +26,14 @@ export async function GET(req: Request) {
     where.clubId = clubId
   } else if (role === "province_admin" && provinceId) {
     where.club = { provinceId }
-  } else if (role === "linab_admin" && ligueId) {
-    where.club = { province: { ligueId } }
-  } else if (role === "federation_admin") {
+  } else if (role === "treasurer" || role === "treasurer_adjoint") {
+    where.forwardedToTreasurerAt = { not: null }
+  } else if (role === "secretaire_general" || role === "secretaire_general_adjoint") {
+    if (ligueId) where.club = { province: { ligueId } }
+  } else if (role === "president_linab" || role === "vice_president") {
     // Can see all players for license issuance
+  } else if (role === "admin_technique" && ligueId) {
+    where.club = { province: { ligueId } }
   }
 
   const players = await prisma.player.findMany({
@@ -82,6 +89,8 @@ export async function POST(req: Request) {
         weight: weight ? parseFloat(weight) : null,
         status: "draft",
         clubId: session.user.clubId!,
+        createdById: session.user.id,
+        createdByName: session.user.name,
       },
       include: {
         club: { include: { province: true } },
@@ -96,6 +105,41 @@ export async function POST(req: Request) {
       session.user.id || undefined,
       session.user.email || undefined,
     )
+
+    // Auto-generate bordereau PDF
+    try {
+      const pdfBytes = await generateBordereauPdf(
+        {
+          id: player.id,
+          firstName: player.firstName,
+          lastName: player.lastName,
+          immatriculation: player.immatriculation,
+          dateOfBirth: player.dateOfBirth,
+          nationality: player.nationality,
+          category: player.category,
+          position: player.position,
+          height: player.height,
+          weight: player.weight,
+          phone: player.phone,
+          email: player.email,
+          club: { name: player.club.name, province: { name: player.club.province.name } },
+        },
+        process.env.NEXTAUTH_URL || "http://localhost:3000",
+      )
+
+      const pdfFilename = `bordereau-${player.immatriculation || player.id}-${Date.now()}.pdf`
+      const pdfPath = join(process.cwd(), "public", "uploads", pdfFilename)
+      await writeFile(pdfPath, pdfBytes)
+
+      await prisma.player.update({
+        where: { id: player.id },
+        data: { bordereauUrl: `/uploads/${pdfFilename}` },
+      })
+
+      player.bordereauUrl = `/uploads/${pdfFilename}`
+    } catch (err) {
+      console.error("Failed to generate bordereau PDF:", err)
+    }
 
     return NextResponse.json(player, { status: 201 })
   } catch (error) {

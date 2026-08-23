@@ -10,11 +10,16 @@ export default async function DashboardRoot() {
 
   const role = session.user.role
   const routes: Record<string, string> = {
-    linab_admin: "/dashboard/linab",
+    admin_technique: "/dashboard/linab",
+    secretaire_general: "/dashboard/secretaire",
+    president_linab: "/dashboard/directeur",
+    vice_president: "/dashboard/directeur",
+    secretaire_general_adjoint: "/dashboard/secretaire",
+    treasurer: "/dashboard/treasurer",
+    treasurer_adjoint: "/dashboard/treasurer",
     province_admin: "/dashboard/province",
     club_admin: "/dashboard/club",
-    federation_admin: "/dashboard/federation",
-    super_admin: "/dashboard/super-admin",
+    communication: "/dashboard/communication",
   }
 
   redirect(routes[role] || "/login")

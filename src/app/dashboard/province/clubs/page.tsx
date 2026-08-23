@@ -9,7 +9,7 @@ export default async function ProvinceClubsPage() {
   const session = await auth()
   const provinceId = session?.user?.provinceId
 
-  if (!provinceId) return <div>Province non trouvée</div>
+  if (!provinceId) return <div>Ligue provinciale non trouvée</div>
 
   const province = await prisma.province.findUnique({
     where: { id: provinceId },
@@ -25,7 +25,7 @@ export default async function ProvinceClubsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-purple-700">Clubs de la Province</h1>
+        <h1 className="text-2xl font-bold text-purple-700">Clubs de la Ligue Provinciale</h1>
         <p className="text-gray-500">{province?.name}</p>
       </div>
 

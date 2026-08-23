@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
-import { User, Shield, Building2, Award, Calendar, Ruler, Weight, Download, FileText, ArrowLeft } from "lucide-react"
+import { User, Shield, Building2, Award, Calendar, Ruler, Weight, Download, FileText, ArrowLeft, DollarSign, CheckCircle, Clock } from "lucide-react"
 
 export const dynamic = 'force-dynamic'
 
@@ -16,6 +16,13 @@ const statusLabels: Record<string, { label: string; variant: string }> = {
   linab_approved: { label: "Approuvé LINAB", variant: "linab_approved" },
   licensed: { label: "Licencié", variant: "licensed" },
   rejected: { label: "Rejeté", variant: "rejected" },
+}
+
+const paymentLabels: Record<string, { label: string; variant: string }> = {
+  pending: { label: "En attente", variant: "pending" },
+  paid: { label: "Payé", variant: "paid" },
+  rejected: { label: "Rejeté", variant: "rejected" },
+  exempted: { label: "Exempté", variant: "exempted" },
 }
 
 export default async function PlayerDetailPage({ params }: { params: Promise<{ id: string }> }) {
@@ -38,20 +45,33 @@ export default async function PlayerDetailPage({ params }: { params: Promise<{ i
   const statusInfo = statusLabels[player.status] || { label: player.status, variant: "default" }
   const canEdit = role === "club_admin" && player.clubId === session.user.clubId && (player.status === "draft" || player.status === "rejected")
 
+  const backMap: Record<string, string> = {
+    club_admin: "/dashboard/club/players",
+    admin_technique: "/dashboard/linab/players",
+    province_admin: "/dashboard/province/players",
+    secretaire_general: "/dashboard/secretaire",
+    president_linab: "/dashboard/directeur",
+    vice_president: "/dashboard/directeur",
+    secretaire_general_adjoint: "/dashboard/secretaire",
+    treasurer: "/dashboard/treasurer/players",
+    treasurer_adjoint: "/dashboard/treasurer/players",
+    communication: "/dashboard/communication",
+  }
+
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-4">
-          <Link href={role === "club_admin" ? "/dashboard/club/players" : `/dashboard/${role}/players`} className="text-gray-400 hover:text-gray-600">
-            <ArrowLeft className="h-5 w-5" />
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-4 min-w-0">
+          <Link href={backMap[role] || "/dashboard"} className="text-gray-400 hover:text-gray-600">
+            <ArrowLeft className="h-5 w-5 shrink-0" />
           </Link>
-          <div>
-            <h1 className="text-2xl font-bold text-gray-800">{player.firstName} {player.lastName}</h1>
-            <p className="text-sm text-gray-500">{player.immatriculation} — <Badge variant={statusInfo.variant as any}>{statusInfo.label}</Badge></p>
+          <div className="min-w-0">
+            <h1 className="text-xl sm:text-2xl font-bold text-gray-800 truncate">{player.firstName} {player.lastName}</h1>
+            <div className="text-sm text-gray-500 truncate">{player.immatriculation} — <Badge variant={statusInfo.variant as any}>{statusInfo.label}</Badge></div>
           </div>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           {canEdit && (
             <Link href={`/dashboard/club/players/${player.id}/edit`}>
               <Button size="sm" variant="outline">
@@ -59,6 +79,14 @@ export default async function PlayerDetailPage({ params }: { params: Promise<{ i
                 Modifier
               </Button>
             </Link>
+          )}
+          {player.bordereauUrl && (
+            <a href={player.bordereauUrl} target="_blank">
+              <Button size="sm" variant="outline">
+                <Download className="h-4 w-4 mr-1" />
+                Bordereau
+              </Button>
+            </a>
           )}
           {player.status === "licensed" && player.license?.pdfUrl && (
             <a href={player.license.pdfUrl} target="_blank">
@@ -97,7 +125,7 @@ export default async function PlayerDetailPage({ params }: { params: Promise<{ i
             <CardTitle className="text-lg">Informations personnelles</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="grid grid-cols-2 gap-4 text-sm">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
               <div>
                 <span className="text-gray-400">Prénom</span>
                 <p className="font-medium">{player.firstName}</p>
@@ -148,7 +176,7 @@ export default async function PlayerDetailPage({ params }: { params: Promise<{ i
               <p className="font-medium">{player.club.name}</p>
             </div>
             <div>
-              <span className="text-gray-400">Province</span>
+              <span className="text-gray-400">Ligue Provinciale</span>
               <p className="font-medium">{player.club.province.name}</p>
             </div>
             <div>
@@ -194,6 +222,32 @@ export default async function PlayerDetailPage({ params }: { params: Promise<{ i
           </Card>
         )}
 
+        {/* Payment Info */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-lg flex items-center gap-2">
+              <DollarSign className="h-4 w-4 text-rose-500" />
+              Paiement
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-2 text-sm">
+            <div>
+              <span className="text-gray-400">Statut du paiement</span>
+              <p className="mt-0.5">
+                <Badge variant={(paymentLabels[player.paymentStatus]?.variant || "default") as any}>
+                  {paymentLabels[player.paymentStatus]?.label || player.paymentStatus}
+                </Badge>
+              </p>
+            </div>
+            {player.sentToLinabAt && (
+              <div>
+                <span className="text-gray-400">Envoyé à LINAB le</span>
+                <p className="font-medium">{new Date(player.sentToLinabAt).toLocaleDateString("fr-FR")}</p>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+
         {/* Documents */}
         <Card>
           <CardHeader>
@@ -217,6 +271,31 @@ export default async function PlayerDetailPage({ params }: { params: Promise<{ i
                 Acte de naissance
               </a>
             )}
+          </CardContent>
+        </Card>
+
+        {/* Audit trail — who acted at each step (survives title removal / account deletion) */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-lg flex items-center gap-2">
+              <FileText className="h-4 w-4 text-emerald-500" />
+              Historique des interventions
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-2 text-sm">
+            {[
+              ["Dossier créé par", player.createdByName],
+              ["Soumis par", player.submittedByName],
+              ["Approuvé par la ligue provinciale", player.provinceApprovedByName],
+              ["Transmis au trésorier par", player.forwardedByName],
+              ["Paiement validé par", player.paymentByName],
+              ["Licence délivrée par", player.licensedByName],
+            ].map(([label, actor]) => (
+              <div key={label} className="flex justify-between gap-4">
+                <span className="text-gray-400">{label}</span>
+                {actor ? <p className="font-medium text-right">{actor}</p> : <p className="text-gray-300 italic">—</p>}
+              </div>
+            ))}
           </CardContent>
         </Card>
       </div>

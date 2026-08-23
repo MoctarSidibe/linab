@@ -23,7 +23,7 @@ export default async function FederationDashboard() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-amber-700">Fédération Gabonaise de Basket-Ball</h1>
+        <h1 className="text-2xl font-bold text-amber-700">Direction Générale LINAB</h1>
         <p className="text-gray-500">Tableau de bord des licences officielles</p>
       </div>
 

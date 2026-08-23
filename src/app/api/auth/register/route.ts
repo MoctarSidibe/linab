@@ -25,13 +25,7 @@ export async function POST(req: Request) {
     }
 
     // Link user to entity based on role and entityCode
-    if (role === "federation_admin" && entityCode) {
-      const federation = await prisma.federation.findUnique({ where: { code: entityCode } })
-      if (!federation) return NextResponse.json({ error: "Fédération introuvable" }, { status: 404 })
-      userData.federationId = federation.id
-    }
-
-    if (role === "linab_admin" && entityCode) {
+    if ((role === "secretaire_general" || role === "secretaire_general_adjoint" || role === "president_linab" || role === "vice_president" || role === "treasurer" || role === "treasurer_adjoint" || role === "admin_technique" || role === "communication") && entityCode) {
       const ligue = await prisma.ligue.findUnique({ where: { code: entityCode } })
       if (!ligue) return NextResponse.json({ error: "Ligue introuvable" }, { status: 404 })
       userData.ligueId = ligue.id

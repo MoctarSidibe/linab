@@ -43,6 +43,10 @@ export default async function PlayerPublicPage({
     <div className="min-h-screen bg-gradient-to-br from-green-800 via-yellow-600 to-blue-800 flex items-center justify-center p-4">
       <Card className="w-full max-w-lg shadow-2xl border-0 overflow-hidden">
         <div className="h-2 bg-gradient-to-r from-green-500 via-yellow-400 to-blue-500" />
+        <div className="flex items-center justify-center gap-4 pt-4">
+          <img src="/fegabo-logo.png" alt="FAGABAB Logo" className="w-16 h-16 rounded-full border-2 border-white/20 shadow object-cover" />
+          <img src="/linab-logo.png" alt="LINAB Logo" className="w-16 h-16 rounded-full border-2 border-white/20 shadow object-cover" />
+        </div>
         <CardHeader className="text-center pb-2">
           <div className="flex justify-center mb-3">
             {player.photoUrl ? (

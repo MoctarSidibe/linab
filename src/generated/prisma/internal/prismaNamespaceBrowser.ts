@@ -55,10 +55,16 @@ export const ModelName = {
   Ligue: 'Ligue',
   Province: 'Province',
   Club: 'Club',
+  Saison: 'Saison',
+  Championnat: 'Championnat',
+  Match: 'Match',
+  PlayerMatchStats: 'PlayerMatchStats',
+  MatchStats: 'MatchStats',
   User: 'User',
   Player: 'Player',
   ActivityLog: 'ActivityLog',
-  License: 'License'
+  License: 'License',
+  RolePermission: 'RolePermission'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -81,6 +87,7 @@ export const FederationScalarFieldEnum = {
   id: 'id',
   name: 'name',
   code: 'code',
+  logoUrl: 'logoUrl',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -93,6 +100,7 @@ export const LigueScalarFieldEnum = {
   name: 'name',
   code: 'code',
   dataKey: 'dataKey',
+  logoUrl: 'logoUrl',
   federationId: 'federationId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -105,7 +113,11 @@ export const ProvinceScalarFieldEnum = {
   id: 'id',
   name: 'name',
   code: 'code',
+  gCode: 'gCode',
   dataKey: 'dataKey',
+  description: 'description',
+  logoUrl: 'logoUrl',
+  presidentId: 'presidentId',
   ligueId: 'ligueId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -119,6 +131,12 @@ export const ClubScalarFieldEnum = {
   name: 'name',
   code: 'code',
   dataKey: 'dataKey',
+  logoUrl: 'logoUrl',
+  presidentName: 'presidentName',
+  coachName: 'coachName',
+  presidentId: 'presidentId',
+  coachId: 'coachId',
+  championnatId: 'championnatId',
   provinceId: 'provinceId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -127,7 +145,118 @@ export const ClubScalarFieldEnum = {
 export type ClubScalarFieldEnum = (typeof ClubScalarFieldEnum)[keyof typeof ClubScalarFieldEnum]
 
 
+export const SaisonScalarFieldEnum = {
+  id: 'id',
+  label: 'label',
+  active: 'active',
+  createdAt: 'createdAt'
+} as const
+
+export type SaisonScalarFieldEnum = (typeof SaisonScalarFieldEnum)[keyof typeof SaisonScalarFieldEnum]
+
+
+export const ChampionnatScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  gender: 'gender',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  saisonId: 'saisonId'
+} as const
+
+export type ChampionnatScalarFieldEnum = (typeof ChampionnatScalarFieldEnum)[keyof typeof ChampionnatScalarFieldEnum]
+
+
+export const MatchScalarFieldEnum = {
+  id: 'id',
+  championnatId: 'championnatId',
+  numero: 'numero',
+  journee: 'journee',
+  phase: 'phase',
+  date: 'date',
+  heure: 'heure',
+  lieu: 'lieu',
+  equipeA: 'equipeA',
+  equipeB: 'equipeB',
+  scoreA: 'scoreA',
+  scoreB: 'scoreB',
+  vainqueur: 'vainqueur',
+  objectif: 'objectif',
+  clubAId: 'clubAId',
+  clubBId: 'clubBId'
+} as const
+
+export type MatchScalarFieldEnum = (typeof MatchScalarFieldEnum)[keyof typeof MatchScalarFieldEnum]
+
+
+export const PlayerMatchStatsScalarFieldEnum = {
+  id: 'id',
+  matchId: 'matchId',
+  playerId: 'playerId',
+  minutes: 'minutes',
+  started: 'started',
+  twoMade: 'twoMade',
+  twoAtt: 'twoAtt',
+  threeMade: 'threeMade',
+  threeAtt: 'threeAtt',
+  ftMade: 'ftMade',
+  ftAtt: 'ftAtt',
+  orb: 'orb',
+  drb: 'drb',
+  ast: 'ast',
+  stl: 'stl',
+  blk: 'blk',
+  tov: 'tov',
+  fouls: 'fouls'
+} as const
+
+export type PlayerMatchStatsScalarFieldEnum = (typeof PlayerMatchStatsScalarFieldEnum)[keyof typeof PlayerMatchStatsScalarFieldEnum]
+
+
+export const MatchStatsScalarFieldEnum = {
+  id: 'id',
+  matchId: 'matchId',
+  q1A: 'q1A',
+  q2A: 'q2A',
+  q3A: 'q3A',
+  q4A: 'q4A',
+  q1B: 'q1B',
+  q2B: 'q2B',
+  q3B: 'q3B',
+  q4B: 'q4B',
+  twoMadeA: 'twoMadeA',
+  twoAttA: 'twoAttA',
+  threeMadeA: 'threeMadeA',
+  threeAttA: 'threeAttA',
+  ftMadeA: 'ftMadeA',
+  ftAttA: 'ftAttA',
+  twoMadeB: 'twoMadeB',
+  twoAttB: 'twoAttB',
+  threeMadeB: 'threeMadeB',
+  threeAttB: 'threeAttB',
+  ftMadeB: 'ftMadeB',
+  ftAttB: 'ftAttB',
+  orbA: 'orbA',
+  drbA: 'drbA',
+  orbB: 'orbB',
+  drbB: 'drbB',
+  astA: 'astA',
+  stlA: 'stlA',
+  blkA: 'blkA',
+  tovA: 'tovA',
+  foulsA: 'foulsA',
+  astB: 'astB',
+  stlB: 'stlB',
+  blkB: 'blkB',
+  tovB: 'tovB',
+  foulsB: 'foulsB'
+} as const
+
+export type MatchStatsScalarFieldEnum = (typeof MatchStatsScalarFieldEnum)[keyof typeof MatchStatsScalarFieldEnum]
+
+
 export const UserScalarFieldEnum = {
+  canManageCalendar: 'canManageCalendar',
   id: 'id',
   email: 'email',
   password: 'password',
@@ -162,6 +291,22 @@ export const PlayerScalarFieldEnum = {
   identityDoc: 'identityDoc',
   birthCert: 'birthCert',
   status: 'status',
+  paymentStatus: 'paymentStatus',
+  bordereauUrl: 'bordereauUrl',
+  sentToLinabAt: 'sentToLinabAt',
+  forwardedToTreasurerAt: 'forwardedToTreasurerAt',
+  createdById: 'createdById',
+  createdByName: 'createdByName',
+  submittedById: 'submittedById',
+  submittedByName: 'submittedByName',
+  provinceApprovedById: 'provinceApprovedById',
+  provinceApprovedByName: 'provinceApprovedByName',
+  forwardedById: 'forwardedById',
+  forwardedByName: 'forwardedByName',
+  paymentById: 'paymentById',
+  paymentByName: 'paymentByName',
+  licensedById: 'licensedById',
+  licensedByName: 'licensedByName',
   clubId: 'clubId',
   licenseId: 'licenseId',
   createdAt: 'createdAt',
@@ -199,6 +344,17 @@ export const LicenseScalarFieldEnum = {
 } as const
 
 export type LicenseScalarFieldEnum = (typeof LicenseScalarFieldEnum)[keyof typeof LicenseScalarFieldEnum]
+
+
+export const RolePermissionScalarFieldEnum = {
+  id: 'id',
+  role: 'role',
+  permissionKey: 'permissionKey',
+  granted: 'granted',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RolePermissionScalarFieldEnum = (typeof RolePermissionScalarFieldEnum)[keyof typeof RolePermissionScalarFieldEnum]
 
 
 export const SortOrder = {

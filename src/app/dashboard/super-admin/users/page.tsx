@@ -7,9 +7,9 @@ export const dynamic = 'force-dynamic'
 
 export default async function SuperAdminUsersPage() {
   const session = await auth()
-  if (session?.user?.role !== "super_admin") redirect("/dashboard")
+  if (session?.user?.role !== "admin_technique") redirect("/dashboard")
 
-  const [users, provinces, clubs, ligues, federations] = await Promise.all([
+  const [users, provinces, clubs, ligues] = await Promise.all([
     prisma.user.findMany({
       include: {
         province: true,
@@ -22,7 +22,6 @@ export default async function SuperAdminUsersPage() {
     prisma.province.findMany({ orderBy: { name: "asc" } }),
     prisma.club.findMany({ orderBy: { name: "asc" } }),
     prisma.ligue.findMany({ orderBy: { name: "asc" } }),
-    prisma.federation.findMany({ orderBy: { name: "asc" } }),
   ])
 
   return (
@@ -37,7 +36,7 @@ export default async function SuperAdminUsersPage() {
         provinces={provinces}
         clubs={clubs}
         ligues={ligues}
-        federations={federations}
+        currentUserId={session.user.id || ""}
       />
     </div>
   )

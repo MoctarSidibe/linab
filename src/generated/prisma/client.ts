@@ -62,6 +62,31 @@ export type Province = Prisma.ProvinceModel
  */
 export type Club = Prisma.ClubModel
 /**
+ * Model Saison
+ * 
+ */
+export type Saison = Prisma.SaisonModel
+/**
+ * Model Championnat
+ * 
+ */
+export type Championnat = Prisma.ChampionnatModel
+/**
+ * Model Match
+ * 
+ */
+export type Match = Prisma.MatchModel
+/**
+ * Model PlayerMatchStats
+ * 
+ */
+export type PlayerMatchStats = Prisma.PlayerMatchStatsModel
+/**
+ * Model MatchStats
+ * 
+ */
+export type MatchStats = Prisma.MatchStatsModel
+/**
  * Model User
  * 
  */
@@ -81,3 +106,8 @@ export type ActivityLog = Prisma.ActivityLogModel
  * 
  */
 export type License = Prisma.LicenseModel
+/**
+ * Model RolePermission
+ * 
+ */
+export type RolePermission = Prisma.RolePermissionModel

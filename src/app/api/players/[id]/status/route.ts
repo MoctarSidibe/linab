@@ -12,17 +12,19 @@ const validTransitions: Record<string, Record<string, string[]>> = {
     draft: ["submitted"],
     rejected: ["draft"],
   },
-  province_admin: {
-    submitted: ["province_approved", "rejected"],
-    province_approved: ["submitted"],
-    linab_approved: ["submitted"],
-  },
-  linab_admin: {
+  secretaire_general: {
     province_approved: ["linab_approved", "rejected"],
     linab_approved: ["province_approved"],
   },
-  federation_admin: {
+  president_linab: {
     linab_approved: ["licensed"],
+  },
+  admin_technique: {
+    draft: ["submitted"],
+    submitted: ["province_approved", "rejected"],
+    province_approved: ["submitted", "linab_approved"],
+    linab_approved: ["submitted", "licensed"],
+    rejected: ["draft"],
   },
 }
 
@@ -51,19 +53,32 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
     }, { status: 403 })
   }
 
-  // Check ownership for province_admin
-  if (role === "province_admin" && player.club.provinceId !== session.user.provinceId) {
-    return NextResponse.json({ error: "Ce joueur n'est pas dans votre province" }, { status: 403 })
-  }
-
   // Check ownership for club_admin
   if (role === "club_admin" && player.clubId !== session.user.clubId) {
     return NextResponse.json({ error: "Ce joueur n'est pas dans votre club" }, { status: 403 })
   }
 
+  // Secretaire general must verify payment was validated before approving
+  if ((role === "secretaire_general" || role === "secretaire_general_adjoint") && newStatus === "linab_approved") {
+    if (!player.sentToLinabAt) {
+      return NextResponse.json({ error: "Le dossier n'a pas encore été envoyé par la province" }, { status: 403 })
+    }
+    if (!player.forwardedToTreasurerAt) {
+      return NextResponse.json({ error: "Le dossier doit d'abord être transmis au trésorier" }, { status: 403 })
+    }
+    if (player.paymentStatus !== "paid" && player.paymentStatus !== "exempted") {
+      return NextResponse.json({ error: "Le paiement n'a pas été validé par le trésorier" }, { status: 403 })
+    }
+  }
+
   const updated = await prisma.player.update({
     where: { id },
-    data: { status: newStatus as PlayerStatus },
+    data: {
+      status: newStatus as PlayerStatus,
+      ...(newStatus === "submitted" && { submittedById: session.user.id, submittedByName: session.user.name }),
+      ...(newStatus === "province_approved" && { provinceApprovedById: session.user.id, provinceApprovedByName: session.user.name }),
+      ...(newStatus === "licensed" && { licensedById: session.user.id, licensedByName: session.user.name }),
+    },
     include: {
       club: { include: { province: true } },
       license: true,
@@ -71,27 +86,31 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
   })
 
   // Auto-create license when federation issues it
-  if (newStatus === "licensed" && !player.licenseId) {
-    const year = new Date().getFullYear()
-    const count = await prisma.license.count()
-    const licenseNumber = `LINAB-${year}-${String(count + 1).padStart(5, "0")}`
+  if (newStatus === "licensed") {
+    let license = updated.license
 
-    const license = await prisma.license.create({
-      data: {
-        number: licenseNumber,
-        playerId: player.id,
-        issuedAt: new Date(),
-        expiresAt: new Date(new Date().setFullYear(new Date().getFullYear() + 1)),
-        issuedByFederationId: session.user.federationId,
-      },
-    })
+    if (!license) {
+      const year = new Date().getFullYear()
+      const count = await prisma.license.count()
+      const licenseNumber = `LINAB-${year}-${String(count + 1).padStart(5, "0")}`
 
-    await prisma.player.update({
-      where: { id },
-      data: { licenseId: license.id },
-    })
+      license = await prisma.license.create({
+        data: {
+          number: licenseNumber,
+          playerId: player.id,
+          issuedAt: new Date(),
+          expiresAt: new Date(new Date().setFullYear(new Date().getFullYear() + 1)),
+          issuedByFederationId: session.user.federationId,
+        },
+      })
 
-    // Generate PDF license card
+      await prisma.player.update({
+        where: { id },
+        data: { licenseId: license.id },
+      })
+    }
+
+    // Generate PDF license card (always overwrite)
     try {
       const pdfBytes = await generateLicensePdf(
         {
@@ -107,7 +126,7 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
           club: { name: updated.club.name },
         },
         {
-          number: licenseNumber,
+          number: license.number,
           issuedAt: license.issuedAt,
           expiresAt: license.expiresAt,
         },
@@ -128,7 +147,7 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
 
     await logActivity(
       "deliver_license",
-      `Licence delivree a ${player.firstName} ${player.lastName}: ${licenseNumber}`,
+      `Licence delivree a ${player.firstName} ${player.lastName}: ${license.number}`,
       "License",
       license.id,
       session.user.id || undefined,

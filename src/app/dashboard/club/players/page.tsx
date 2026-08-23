@@ -1,8 +1,8 @@
-import { auth } from "@/lib/auth"
+﻿import { auth } from "@/lib/auth"
 import { prisma } from "@/lib/prisma"
 import { PlayersTable } from "@/components/players-table"
 
-export const dynamic = 'force-dynamic'
+export const dynamic = "force-dynamic"
 
 export default async function ClubPlayersPage() {
   const session = await auth()
@@ -19,8 +19,6 @@ export default async function ClubPlayersPage() {
     orderBy: { createdAt: "desc" },
   })
 
-  const canApprove = session?.user?.role === "club_admin"
-
   return (
     <div className="space-y-6">
       <div>
@@ -28,7 +26,7 @@ export default async function ClubPlayersPage() {
         <p className="text-gray-500">Gérez l'effectif de votre club</p>
       </div>
 
-      <PlayersTable players={players} userRole={session?.user?.role as string} canApprove={canApprove} />
+      <PlayersTable players={players} userRole={session?.user?.role as string} />
     </div>
   )
 }

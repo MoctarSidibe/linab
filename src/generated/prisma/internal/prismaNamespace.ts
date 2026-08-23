@@ -388,10 +388,16 @@ export const ModelName = {
   Ligue: 'Ligue',
   Province: 'Province',
   Club: 'Club',
+  Saison: 'Saison',
+  Championnat: 'Championnat',
+  Match: 'Match',
+  PlayerMatchStats: 'PlayerMatchStats',
+  MatchStats: 'MatchStats',
   User: 'User',
   Player: 'Player',
   ActivityLog: 'ActivityLog',
-  License: 'License'
+  License: 'License',
+  RolePermission: 'RolePermission'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -407,7 +413,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "federation" | "ligue" | "province" | "club" | "user" | "player" | "activityLog" | "license"
+    modelProps: "federation" | "ligue" | "province" | "club" | "saison" | "championnat" | "match" | "playerMatchStats" | "matchStats" | "user" | "player" | "activityLog" | "license" | "rolePermission"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -707,6 +713,376 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Saison: {
+      payload: Prisma.$SaisonPayload<ExtArgs>
+      fields: Prisma.SaisonFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SaisonFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SaisonPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SaisonFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SaisonPayload>
+        }
+        findFirst: {
+          args: Prisma.SaisonFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SaisonPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SaisonFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SaisonPayload>
+        }
+        findMany: {
+          args: Prisma.SaisonFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SaisonPayload>[]
+        }
+        create: {
+          args: Prisma.SaisonCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SaisonPayload>
+        }
+        createMany: {
+          args: Prisma.SaisonCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SaisonCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SaisonPayload>[]
+        }
+        delete: {
+          args: Prisma.SaisonDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SaisonPayload>
+        }
+        update: {
+          args: Prisma.SaisonUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SaisonPayload>
+        }
+        deleteMany: {
+          args: Prisma.SaisonDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SaisonUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SaisonUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SaisonPayload>[]
+        }
+        upsert: {
+          args: Prisma.SaisonUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SaisonPayload>
+        }
+        aggregate: {
+          args: Prisma.SaisonAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSaison>
+        }
+        groupBy: {
+          args: Prisma.SaisonGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SaisonGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SaisonCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SaisonCountAggregateOutputType> | number
+        }
+      }
+    }
+    Championnat: {
+      payload: Prisma.$ChampionnatPayload<ExtArgs>
+      fields: Prisma.ChampionnatFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ChampionnatFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChampionnatPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ChampionnatFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChampionnatPayload>
+        }
+        findFirst: {
+          args: Prisma.ChampionnatFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChampionnatPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ChampionnatFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChampionnatPayload>
+        }
+        findMany: {
+          args: Prisma.ChampionnatFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChampionnatPayload>[]
+        }
+        create: {
+          args: Prisma.ChampionnatCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChampionnatPayload>
+        }
+        createMany: {
+          args: Prisma.ChampionnatCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ChampionnatCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChampionnatPayload>[]
+        }
+        delete: {
+          args: Prisma.ChampionnatDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChampionnatPayload>
+        }
+        update: {
+          args: Prisma.ChampionnatUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChampionnatPayload>
+        }
+        deleteMany: {
+          args: Prisma.ChampionnatDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ChampionnatUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ChampionnatUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChampionnatPayload>[]
+        }
+        upsert: {
+          args: Prisma.ChampionnatUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChampionnatPayload>
+        }
+        aggregate: {
+          args: Prisma.ChampionnatAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateChampionnat>
+        }
+        groupBy: {
+          args: Prisma.ChampionnatGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ChampionnatGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ChampionnatCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ChampionnatCountAggregateOutputType> | number
+        }
+      }
+    }
+    Match: {
+      payload: Prisma.$MatchPayload<ExtArgs>
+      fields: Prisma.MatchFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MatchFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MatchPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MatchFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MatchPayload>
+        }
+        findFirst: {
+          args: Prisma.MatchFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MatchPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MatchFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MatchPayload>
+        }
+        findMany: {
+          args: Prisma.MatchFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MatchPayload>[]
+        }
+        create: {
+          args: Prisma.MatchCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MatchPayload>
+        }
+        createMany: {
+          args: Prisma.MatchCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MatchCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MatchPayload>[]
+        }
+        delete: {
+          args: Prisma.MatchDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MatchPayload>
+        }
+        update: {
+          args: Prisma.MatchUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MatchPayload>
+        }
+        deleteMany: {
+          args: Prisma.MatchDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MatchUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MatchUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MatchPayload>[]
+        }
+        upsert: {
+          args: Prisma.MatchUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MatchPayload>
+        }
+        aggregate: {
+          args: Prisma.MatchAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMatch>
+        }
+        groupBy: {
+          args: Prisma.MatchGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MatchGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MatchCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MatchCountAggregateOutputType> | number
+        }
+      }
+    }
+    PlayerMatchStats: {
+      payload: Prisma.$PlayerMatchStatsPayload<ExtArgs>
+      fields: Prisma.PlayerMatchStatsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PlayerMatchStatsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlayerMatchStatsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PlayerMatchStatsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlayerMatchStatsPayload>
+        }
+        findFirst: {
+          args: Prisma.PlayerMatchStatsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlayerMatchStatsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PlayerMatchStatsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlayerMatchStatsPayload>
+        }
+        findMany: {
+          args: Prisma.PlayerMatchStatsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlayerMatchStatsPayload>[]
+        }
+        create: {
+          args: Prisma.PlayerMatchStatsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlayerMatchStatsPayload>
+        }
+        createMany: {
+          args: Prisma.PlayerMatchStatsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PlayerMatchStatsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlayerMatchStatsPayload>[]
+        }
+        delete: {
+          args: Prisma.PlayerMatchStatsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlayerMatchStatsPayload>
+        }
+        update: {
+          args: Prisma.PlayerMatchStatsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlayerMatchStatsPayload>
+        }
+        deleteMany: {
+          args: Prisma.PlayerMatchStatsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PlayerMatchStatsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PlayerMatchStatsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlayerMatchStatsPayload>[]
+        }
+        upsert: {
+          args: Prisma.PlayerMatchStatsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlayerMatchStatsPayload>
+        }
+        aggregate: {
+          args: Prisma.PlayerMatchStatsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePlayerMatchStats>
+        }
+        groupBy: {
+          args: Prisma.PlayerMatchStatsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PlayerMatchStatsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PlayerMatchStatsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PlayerMatchStatsCountAggregateOutputType> | number
+        }
+      }
+    }
+    MatchStats: {
+      payload: Prisma.$MatchStatsPayload<ExtArgs>
+      fields: Prisma.MatchStatsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MatchStatsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MatchStatsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MatchStatsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MatchStatsPayload>
+        }
+        findFirst: {
+          args: Prisma.MatchStatsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MatchStatsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MatchStatsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MatchStatsPayload>
+        }
+        findMany: {
+          args: Prisma.MatchStatsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MatchStatsPayload>[]
+        }
+        create: {
+          args: Prisma.MatchStatsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MatchStatsPayload>
+        }
+        createMany: {
+          args: Prisma.MatchStatsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MatchStatsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MatchStatsPayload>[]
+        }
+        delete: {
+          args: Prisma.MatchStatsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MatchStatsPayload>
+        }
+        update: {
+          args: Prisma.MatchStatsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MatchStatsPayload>
+        }
+        deleteMany: {
+          args: Prisma.MatchStatsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MatchStatsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MatchStatsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MatchStatsPayload>[]
+        }
+        upsert: {
+          args: Prisma.MatchStatsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MatchStatsPayload>
+        }
+        aggregate: {
+          args: Prisma.MatchStatsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMatchStats>
+        }
+        groupBy: {
+          args: Prisma.MatchStatsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MatchStatsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MatchStatsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MatchStatsCountAggregateOutputType> | number
+        }
+      }
+    }
     User: {
       payload: Prisma.$UserPayload<ExtArgs>
       fields: Prisma.UserFieldRefs
@@ -1003,6 +1379,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    RolePermission: {
+      payload: Prisma.$RolePermissionPayload<ExtArgs>
+      fields: Prisma.RolePermissionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.RolePermissionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RolePermissionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.RolePermissionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RolePermissionPayload>
+        }
+        findFirst: {
+          args: Prisma.RolePermissionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RolePermissionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.RolePermissionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RolePermissionPayload>
+        }
+        findMany: {
+          args: Prisma.RolePermissionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RolePermissionPayload>[]
+        }
+        create: {
+          args: Prisma.RolePermissionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RolePermissionPayload>
+        }
+        createMany: {
+          args: Prisma.RolePermissionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.RolePermissionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RolePermissionPayload>[]
+        }
+        delete: {
+          args: Prisma.RolePermissionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RolePermissionPayload>
+        }
+        update: {
+          args: Prisma.RolePermissionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RolePermissionPayload>
+        }
+        deleteMany: {
+          args: Prisma.RolePermissionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.RolePermissionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.RolePermissionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RolePermissionPayload>[]
+        }
+        upsert: {
+          args: Prisma.RolePermissionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RolePermissionPayload>
+        }
+        aggregate: {
+          args: Prisma.RolePermissionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateRolePermission>
+        }
+        groupBy: {
+          args: Prisma.RolePermissionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RolePermissionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.RolePermissionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RolePermissionCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1046,6 +1496,7 @@ export const FederationScalarFieldEnum = {
   id: 'id',
   name: 'name',
   code: 'code',
+  logoUrl: 'logoUrl',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -1058,6 +1509,7 @@ export const LigueScalarFieldEnum = {
   name: 'name',
   code: 'code',
   dataKey: 'dataKey',
+  logoUrl: 'logoUrl',
   federationId: 'federationId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -1070,7 +1522,11 @@ export const ProvinceScalarFieldEnum = {
   id: 'id',
   name: 'name',
   code: 'code',
+  gCode: 'gCode',
   dataKey: 'dataKey',
+  description: 'description',
+  logoUrl: 'logoUrl',
+  presidentId: 'presidentId',
   ligueId: 'ligueId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -1084,6 +1540,12 @@ export const ClubScalarFieldEnum = {
   name: 'name',
   code: 'code',
   dataKey: 'dataKey',
+  logoUrl: 'logoUrl',
+  presidentName: 'presidentName',
+  coachName: 'coachName',
+  presidentId: 'presidentId',
+  coachId: 'coachId',
+  championnatId: 'championnatId',
   provinceId: 'provinceId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -1092,7 +1554,118 @@ export const ClubScalarFieldEnum = {
 export type ClubScalarFieldEnum = (typeof ClubScalarFieldEnum)[keyof typeof ClubScalarFieldEnum]
 
 
+export const SaisonScalarFieldEnum = {
+  id: 'id',
+  label: 'label',
+  active: 'active',
+  createdAt: 'createdAt'
+} as const
+
+export type SaisonScalarFieldEnum = (typeof SaisonScalarFieldEnum)[keyof typeof SaisonScalarFieldEnum]
+
+
+export const ChampionnatScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  gender: 'gender',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  saisonId: 'saisonId'
+} as const
+
+export type ChampionnatScalarFieldEnum = (typeof ChampionnatScalarFieldEnum)[keyof typeof ChampionnatScalarFieldEnum]
+
+
+export const MatchScalarFieldEnum = {
+  id: 'id',
+  championnatId: 'championnatId',
+  numero: 'numero',
+  journee: 'journee',
+  phase: 'phase',
+  date: 'date',
+  heure: 'heure',
+  lieu: 'lieu',
+  equipeA: 'equipeA',
+  equipeB: 'equipeB',
+  scoreA: 'scoreA',
+  scoreB: 'scoreB',
+  vainqueur: 'vainqueur',
+  objectif: 'objectif',
+  clubAId: 'clubAId',
+  clubBId: 'clubBId'
+} as const
+
+export type MatchScalarFieldEnum = (typeof MatchScalarFieldEnum)[keyof typeof MatchScalarFieldEnum]
+
+
+export const PlayerMatchStatsScalarFieldEnum = {
+  id: 'id',
+  matchId: 'matchId',
+  playerId: 'playerId',
+  minutes: 'minutes',
+  started: 'started',
+  twoMade: 'twoMade',
+  twoAtt: 'twoAtt',
+  threeMade: 'threeMade',
+  threeAtt: 'threeAtt',
+  ftMade: 'ftMade',
+  ftAtt: 'ftAtt',
+  orb: 'orb',
+  drb: 'drb',
+  ast: 'ast',
+  stl: 'stl',
+  blk: 'blk',
+  tov: 'tov',
+  fouls: 'fouls'
+} as const
+
+export type PlayerMatchStatsScalarFieldEnum = (typeof PlayerMatchStatsScalarFieldEnum)[keyof typeof PlayerMatchStatsScalarFieldEnum]
+
+
+export const MatchStatsScalarFieldEnum = {
+  id: 'id',
+  matchId: 'matchId',
+  q1A: 'q1A',
+  q2A: 'q2A',
+  q3A: 'q3A',
+  q4A: 'q4A',
+  q1B: 'q1B',
+  q2B: 'q2B',
+  q3B: 'q3B',
+  q4B: 'q4B',
+  twoMadeA: 'twoMadeA',
+  twoAttA: 'twoAttA',
+  threeMadeA: 'threeMadeA',
+  threeAttA: 'threeAttA',
+  ftMadeA: 'ftMadeA',
+  ftAttA: 'ftAttA',
+  twoMadeB: 'twoMadeB',
+  twoAttB: 'twoAttB',
+  threeMadeB: 'threeMadeB',
+  threeAttB: 'threeAttB',
+  ftMadeB: 'ftMadeB',
+  ftAttB: 'ftAttB',
+  orbA: 'orbA',
+  drbA: 'drbA',
+  orbB: 'orbB',
+  drbB: 'drbB',
+  astA: 'astA',
+  stlA: 'stlA',
+  blkA: 'blkA',
+  tovA: 'tovA',
+  foulsA: 'foulsA',
+  astB: 'astB',
+  stlB: 'stlB',
+  blkB: 'blkB',
+  tovB: 'tovB',
+  foulsB: 'foulsB'
+} as const
+
+export type MatchStatsScalarFieldEnum = (typeof MatchStatsScalarFieldEnum)[keyof typeof MatchStatsScalarFieldEnum]
+
+
 export const UserScalarFieldEnum = {
+  canManageCalendar: 'canManageCalendar',
   id: 'id',
   email: 'email',
   password: 'password',
@@ -1127,6 +1700,22 @@ export const PlayerScalarFieldEnum = {
   identityDoc: 'identityDoc',
   birthCert: 'birthCert',
   status: 'status',
+  paymentStatus: 'paymentStatus',
+  bordereauUrl: 'bordereauUrl',
+  sentToLinabAt: 'sentToLinabAt',
+  forwardedToTreasurerAt: 'forwardedToTreasurerAt',
+  createdById: 'createdById',
+  createdByName: 'createdByName',
+  submittedById: 'submittedById',
+  submittedByName: 'submittedByName',
+  provinceApprovedById: 'provinceApprovedById',
+  provinceApprovedByName: 'provinceApprovedByName',
+  forwardedById: 'forwardedById',
+  forwardedByName: 'forwardedByName',
+  paymentById: 'paymentById',
+  paymentByName: 'paymentByName',
+  licensedById: 'licensedById',
+  licensedByName: 'licensedByName',
   clubId: 'clubId',
   licenseId: 'licenseId',
   createdAt: 'createdAt',
@@ -1164,6 +1753,17 @@ export const LicenseScalarFieldEnum = {
 } as const
 
 export type LicenseScalarFieldEnum = (typeof LicenseScalarFieldEnum)[keyof typeof LicenseScalarFieldEnum]
+
+
+export const RolePermissionScalarFieldEnum = {
+  id: 'id',
+  role: 'role',
+  permissionKey: 'permissionKey',
+  granted: 'granted',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RolePermissionScalarFieldEnum = (typeof RolePermissionScalarFieldEnum)[keyof typeof RolePermissionScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1225,6 +1825,41 @@ export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaM
 
 
 /**
+ * Reference to a field of type 'Boolean'
+ */
+export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+/**
+ * Reference to a field of type 'Gender'
+ */
+export type EnumGenderFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Gender'>
+    
+
+
+/**
+ * Reference to a field of type 'Gender[]'
+ */
+export type ListEnumGenderFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Gender[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Int'
+ */
+export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
+    
+
+
+/**
+ * Reference to a field of type 'Int[]'
+ */
+export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+/**
  * Reference to a field of type 'Role'
  */
 export type EnumRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Role'>
@@ -1267,16 +1902,16 @@ export type ListEnumPlayerStatusFieldRefInput<$PrismaModel> = FieldRefInputType<
 
 
 /**
- * Reference to a field of type 'Int'
+ * Reference to a field of type 'PaymentStatus'
  */
-export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
+export type EnumPaymentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentStatus'>
     
 
 
 /**
- * Reference to a field of type 'Int[]'
+ * Reference to a field of type 'PaymentStatus[]'
  */
-export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+export type ListEnumPaymentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentStatus[]'>
     
 
 /**
@@ -1393,10 +2028,16 @@ export type GlobalOmitConfig = {
   ligue?: Prisma.LigueOmit
   province?: Prisma.ProvinceOmit
   club?: Prisma.ClubOmit
+  saison?: Prisma.SaisonOmit
+  championnat?: Prisma.ChampionnatOmit
+  match?: Prisma.MatchOmit
+  playerMatchStats?: Prisma.PlayerMatchStatsOmit
+  matchStats?: Prisma.MatchStatsOmit
   user?: Prisma.UserOmit
   player?: Prisma.PlayerOmit
   activityLog?: Prisma.ActivityLogOmit
   license?: Prisma.LicenseOmit
+  rolePermission?: Prisma.RolePermissionOmit
 }
 
 /* Types for Logging */

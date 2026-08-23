@@ -4,3 +4,16 @@ node_modules/
 *.log
 .DS_Store
 Thumbs.db
+
+# Build artifacts
+tsconfig.tsbuildinfo
+
+# Office temp files
+~$*
+
+# Local testing leftovers
+cookies.txt
+query
+
+# Runtime uploads (user content, not source)
+public/uploads/

@@ -28,6 +28,7 @@ export type FederationMinAggregateOutputType = {
   id: string | null
   name: string | null
   code: string | null
+  logoUrl: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -36,6 +37,7 @@ export type FederationMaxAggregateOutputType = {
   id: string | null
   name: string | null
   code: string | null
+  logoUrl: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -44,6 +46,7 @@ export type FederationCountAggregateOutputType = {
   id: number
   name: number
   code: number
+  logoUrl: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -54,6 +57,7 @@ export type FederationMinAggregateInputType = {
   id?: true
   name?: true
   code?: true
+  logoUrl?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -62,6 +66,7 @@ export type FederationMaxAggregateInputType = {
   id?: true
   name?: true
   code?: true
+  logoUrl?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -70,6 +75,7 @@ export type FederationCountAggregateInputType = {
   id?: true
   name?: true
   code?: true
+  logoUrl?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -151,6 +157,7 @@ export type FederationGroupByOutputType = {
   id: string
   name: string
   code: string
+  logoUrl: string | null
   createdAt: Date
   updatedAt: Date
   _count: FederationCountAggregateOutputType | null
@@ -180,6 +187,7 @@ export type FederationWhereInput = {
   id?: Prisma.StringFilter<"Federation"> | string
   name?: Prisma.StringFilter<"Federation"> | string
   code?: Prisma.StringFilter<"Federation"> | string
+  logoUrl?: Prisma.StringNullableFilter<"Federation"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Federation"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Federation"> | Date | string
   ligues?: Prisma.LigueListRelationFilter
@@ -190,6 +198,7 @@ export type FederationOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   code?: Prisma.SortOrder
+  logoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   ligues?: Prisma.LigueOrderByRelationAggregateInput
@@ -203,6 +212,7 @@ export type FederationWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.FederationWhereInput[]
   NOT?: Prisma.FederationWhereInput | Prisma.FederationWhereInput[]
   name?: Prisma.StringFilter<"Federation"> | string
+  logoUrl?: Prisma.StringNullableFilter<"Federation"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Federation"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Federation"> | Date | string
   ligues?: Prisma.LigueListRelationFilter
@@ -213,6 +223,7 @@ export type FederationOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   code?: Prisma.SortOrder
+  logoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.FederationCountOrderByAggregateInput
@@ -227,6 +238,7 @@ export type FederationScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"Federation"> | string
   name?: Prisma.StringWithAggregatesFilter<"Federation"> | string
   code?: Prisma.StringWithAggregatesFilter<"Federation"> | string
+  logoUrl?: Prisma.StringNullableWithAggregatesFilter<"Federation"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Federation"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Federation"> | Date | string
 }
@@ -235,6 +247,7 @@ export type FederationCreateInput = {
   id?: string
   name: string
   code: string
+  logoUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   ligues?: Prisma.LigueCreateNestedManyWithoutFederationInput
@@ -245,6 +258,7 @@ export type FederationUncheckedCreateInput = {
   id?: string
   name: string
   code: string
+  logoUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   ligues?: Prisma.LigueUncheckedCreateNestedManyWithoutFederationInput
@@ -255,6 +269,7 @@ export type FederationUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ligues?: Prisma.LigueUpdateManyWithoutFederationNestedInput
@@ -265,6 +280,7 @@ export type FederationUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ligues?: Prisma.LigueUncheckedUpdateManyWithoutFederationNestedInput
@@ -275,6 +291,7 @@ export type FederationCreateManyInput = {
   id?: string
   name: string
   code: string
+  logoUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -283,6 +300,7 @@ export type FederationUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -291,6 +309,7 @@ export type FederationUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -299,6 +318,7 @@ export type FederationCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   code?: Prisma.SortOrder
+  logoUrl?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -307,6 +327,7 @@ export type FederationMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   code?: Prisma.SortOrder
+  logoUrl?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -315,6 +336,7 @@ export type FederationMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   code?: Prisma.SortOrder
+  logoUrl?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -331,6 +353,10 @@ export type FederationNullableScalarRelationFilter = {
 
 export type StringFieldUpdateOperationsInput = {
   set?: string
+}
+
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
 }
 
 export type DateTimeFieldUpdateOperationsInput = {
@@ -371,6 +397,7 @@ export type FederationCreateWithoutLiguesInput = {
   id?: string
   name: string
   code: string
+  logoUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserCreateNestedManyWithoutFederationInput
@@ -380,6 +407,7 @@ export type FederationUncheckedCreateWithoutLiguesInput = {
   id?: string
   name: string
   code: string
+  logoUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserUncheckedCreateNestedManyWithoutFederationInput
@@ -405,6 +433,7 @@ export type FederationUpdateWithoutLiguesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUpdateManyWithoutFederationNestedInput
@@ -414,6 +443,7 @@ export type FederationUncheckedUpdateWithoutLiguesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUncheckedUpdateManyWithoutFederationNestedInput
@@ -423,6 +453,7 @@ export type FederationCreateWithoutUsersInput = {
   id?: string
   name: string
   code: string
+  logoUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   ligues?: Prisma.LigueCreateNestedManyWithoutFederationInput
@@ -432,6 +463,7 @@ export type FederationUncheckedCreateWithoutUsersInput = {
   id?: string
   name: string
   code: string
+  logoUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   ligues?: Prisma.LigueUncheckedCreateNestedManyWithoutFederationInput
@@ -457,6 +489,7 @@ export type FederationUpdateWithoutUsersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ligues?: Prisma.LigueUpdateManyWithoutFederationNestedInput
@@ -466,6 +499,7 @@ export type FederationUncheckedUpdateWithoutUsersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ligues?: Prisma.LigueUncheckedUpdateManyWithoutFederationNestedInput
@@ -515,6 +549,7 @@ export type FederationSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   id?: boolean
   name?: boolean
   code?: boolean
+  logoUrl?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   ligues?: boolean | Prisma.Federation$liguesArgs<ExtArgs>
@@ -526,6 +561,7 @@ export type FederationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   id?: boolean
   name?: boolean
   code?: boolean
+  logoUrl?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["federation"]>
@@ -534,6 +570,7 @@ export type FederationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   id?: boolean
   name?: boolean
   code?: boolean
+  logoUrl?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["federation"]>
@@ -542,11 +579,12 @@ export type FederationSelectScalar = {
   id?: boolean
   name?: boolean
   code?: boolean
+  logoUrl?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type FederationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "code" | "createdAt" | "updatedAt", ExtArgs["result"]["federation"]>
+export type FederationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "code" | "logoUrl" | "createdAt" | "updatedAt", ExtArgs["result"]["federation"]>
 export type FederationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   ligues?: boolean | Prisma.Federation$liguesArgs<ExtArgs>
   users?: boolean | Prisma.Federation$usersArgs<ExtArgs>
@@ -565,6 +603,7 @@ export type $FederationPayload<ExtArgs extends runtime.Types.Extensions.Internal
     id: string
     name: string
     code: string
+    logoUrl: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["federation"]>
@@ -995,6 +1034,7 @@ export interface FederationFieldRefs {
   readonly id: Prisma.FieldRef<"Federation", 'String'>
   readonly name: Prisma.FieldRef<"Federation", 'String'>
   readonly code: Prisma.FieldRef<"Federation", 'String'>
+  readonly logoUrl: Prisma.FieldRef<"Federation", 'String'>
   readonly createdAt: Prisma.FieldRef<"Federation", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Federation", 'DateTime'>
 }

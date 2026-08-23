@@ -25,6 +25,7 @@ export type AggregateUser = {
 }
 
 export type UserMinAggregateOutputType = {
+  canManageCalendar: boolean | null
   id: string | null
   email: string | null
   password: string | null
@@ -39,6 +40,7 @@ export type UserMinAggregateOutputType = {
 }
 
 export type UserMaxAggregateOutputType = {
+  canManageCalendar: boolean | null
   id: string | null
   email: string | null
   password: string | null
@@ -53,6 +55,7 @@ export type UserMaxAggregateOutputType = {
 }
 
 export type UserCountAggregateOutputType = {
+  canManageCalendar: number
   id: number
   email: number
   password: number
@@ -69,6 +72,7 @@ export type UserCountAggregateOutputType = {
 
 
 export type UserMinAggregateInputType = {
+  canManageCalendar?: true
   id?: true
   email?: true
   password?: true
@@ -83,6 +87,7 @@ export type UserMinAggregateInputType = {
 }
 
 export type UserMaxAggregateInputType = {
+  canManageCalendar?: true
   id?: true
   email?: true
   password?: true
@@ -97,6 +102,7 @@ export type UserMaxAggregateInputType = {
 }
 
 export type UserCountAggregateInputType = {
+  canManageCalendar?: true
   id?: true
   email?: true
   password?: true
@@ -184,6 +190,7 @@ export type UserGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
 }
 
 export type UserGroupByOutputType = {
+  canManageCalendar: boolean
   id: string
   email: string
   password: string
@@ -219,6 +226,7 @@ export type UserWhereInput = {
   AND?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   OR?: Prisma.UserWhereInput[]
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
+  canManageCalendar?: Prisma.BoolFilter<"User"> | boolean
   id?: Prisma.StringFilter<"User"> | string
   email?: Prisma.StringFilter<"User"> | string
   password?: Prisma.StringFilter<"User"> | string
@@ -234,9 +242,13 @@ export type UserWhereInput = {
   ligue?: Prisma.XOR<Prisma.LigueNullableScalarRelationFilter, Prisma.LigueWhereInput> | null
   province?: Prisma.XOR<Prisma.ProvinceNullableScalarRelationFilter, Prisma.ProvinceWhereInput> | null
   club?: Prisma.XOR<Prisma.ClubNullableScalarRelationFilter, Prisma.ClubWhereInput> | null
+  presidedProvince?: Prisma.XOR<Prisma.ProvinceNullableScalarRelationFilter, Prisma.ProvinceWhereInput> | null
+  presidedClub?: Prisma.XOR<Prisma.ClubNullableScalarRelationFilter, Prisma.ClubWhereInput> | null
+  coachedClub?: Prisma.XOR<Prisma.ClubNullableScalarRelationFilter, Prisma.ClubWhereInput> | null
 }
 
 export type UserOrderByWithRelationInput = {
+  canManageCalendar?: Prisma.SortOrder
   id?: Prisma.SortOrder
   email?: Prisma.SortOrder
   password?: Prisma.SortOrder
@@ -252,6 +264,9 @@ export type UserOrderByWithRelationInput = {
   ligue?: Prisma.LigueOrderByWithRelationInput
   province?: Prisma.ProvinceOrderByWithRelationInput
   club?: Prisma.ClubOrderByWithRelationInput
+  presidedProvince?: Prisma.ProvinceOrderByWithRelationInput
+  presidedClub?: Prisma.ClubOrderByWithRelationInput
+  coachedClub?: Prisma.ClubOrderByWithRelationInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -260,6 +275,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   OR?: Prisma.UserWhereInput[]
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
+  canManageCalendar?: Prisma.BoolFilter<"User"> | boolean
   password?: Prisma.StringFilter<"User"> | string
   name?: Prisma.StringFilter<"User"> | string
   role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role
@@ -273,9 +289,13 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   ligue?: Prisma.XOR<Prisma.LigueNullableScalarRelationFilter, Prisma.LigueWhereInput> | null
   province?: Prisma.XOR<Prisma.ProvinceNullableScalarRelationFilter, Prisma.ProvinceWhereInput> | null
   club?: Prisma.XOR<Prisma.ClubNullableScalarRelationFilter, Prisma.ClubWhereInput> | null
+  presidedProvince?: Prisma.XOR<Prisma.ProvinceNullableScalarRelationFilter, Prisma.ProvinceWhereInput> | null
+  presidedClub?: Prisma.XOR<Prisma.ClubNullableScalarRelationFilter, Prisma.ClubWhereInput> | null
+  coachedClub?: Prisma.XOR<Prisma.ClubNullableScalarRelationFilter, Prisma.ClubWhereInput> | null
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
+  canManageCalendar?: Prisma.SortOrder
   id?: Prisma.SortOrder
   email?: Prisma.SortOrder
   password?: Prisma.SortOrder
@@ -296,6 +316,7 @@ export type UserScalarWhereWithAggregatesInput = {
   AND?: Prisma.UserScalarWhereWithAggregatesInput | Prisma.UserScalarWhereWithAggregatesInput[]
   OR?: Prisma.UserScalarWhereWithAggregatesInput[]
   NOT?: Prisma.UserScalarWhereWithAggregatesInput | Prisma.UserScalarWhereWithAggregatesInput[]
+  canManageCalendar?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   id?: Prisma.StringWithAggregatesFilter<"User"> | string
   email?: Prisma.StringWithAggregatesFilter<"User"> | string
   password?: Prisma.StringWithAggregatesFilter<"User"> | string
@@ -310,6 +331,7 @@ export type UserScalarWhereWithAggregatesInput = {
 }
 
 export type UserCreateInput = {
+  canManageCalendar?: boolean
   id?: string
   email: string
   password: string
@@ -321,9 +343,13 @@ export type UserCreateInput = {
   ligue?: Prisma.LigueCreateNestedOneWithoutUsersInput
   province?: Prisma.ProvinceCreateNestedOneWithoutUsersInput
   club?: Prisma.ClubCreateNestedOneWithoutUsersInput
+  presidedProvince?: Prisma.ProvinceCreateNestedOneWithoutPresidentInput
+  presidedClub?: Prisma.ClubCreateNestedOneWithoutPresidentInput
+  coachedClub?: Prisma.ClubCreateNestedOneWithoutCoachInput
 }
 
 export type UserUncheckedCreateInput = {
+  canManageCalendar?: boolean
   id?: string
   email: string
   password: string
@@ -335,9 +361,13 @@ export type UserUncheckedCreateInput = {
   clubId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  presidedProvince?: Prisma.ProvinceUncheckedCreateNestedOneWithoutPresidentInput
+  presidedClub?: Prisma.ClubUncheckedCreateNestedOneWithoutPresidentInput
+  coachedClub?: Prisma.ClubUncheckedCreateNestedOneWithoutCoachInput
 }
 
 export type UserUpdateInput = {
+  canManageCalendar?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
@@ -349,9 +379,13 @@ export type UserUpdateInput = {
   ligue?: Prisma.LigueUpdateOneWithoutUsersNestedInput
   province?: Prisma.ProvinceUpdateOneWithoutUsersNestedInput
   club?: Prisma.ClubUpdateOneWithoutUsersNestedInput
+  presidedProvince?: Prisma.ProvinceUpdateOneWithoutPresidentNestedInput
+  presidedClub?: Prisma.ClubUpdateOneWithoutPresidentNestedInput
+  coachedClub?: Prisma.ClubUpdateOneWithoutCoachNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
+  canManageCalendar?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
@@ -363,9 +397,13 @@ export type UserUncheckedUpdateInput = {
   clubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  presidedProvince?: Prisma.ProvinceUncheckedUpdateOneWithoutPresidentNestedInput
+  presidedClub?: Prisma.ClubUncheckedUpdateOneWithoutPresidentNestedInput
+  coachedClub?: Prisma.ClubUncheckedUpdateOneWithoutCoachNestedInput
 }
 
 export type UserCreateManyInput = {
+  canManageCalendar?: boolean
   id?: string
   email: string
   password: string
@@ -380,6 +418,7 @@ export type UserCreateManyInput = {
 }
 
 export type UserUpdateManyMutationInput = {
+  canManageCalendar?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
@@ -390,6 +429,7 @@ export type UserUpdateManyMutationInput = {
 }
 
 export type UserUncheckedUpdateManyInput = {
+  canManageCalendar?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
@@ -413,7 +453,13 @@ export type UserOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type UserNullableScalarRelationFilter = {
+  is?: Prisma.UserWhereInput | null
+  isNot?: Prisma.UserWhereInput | null
+}
+
 export type UserCountOrderByAggregateInput = {
+  canManageCalendar?: Prisma.SortOrder
   id?: Prisma.SortOrder
   email?: Prisma.SortOrder
   password?: Prisma.SortOrder
@@ -428,6 +474,7 @@ export type UserCountOrderByAggregateInput = {
 }
 
 export type UserMaxOrderByAggregateInput = {
+  canManageCalendar?: Prisma.SortOrder
   id?: Prisma.SortOrder
   email?: Prisma.SortOrder
   password?: Prisma.SortOrder
@@ -442,6 +489,7 @@ export type UserMaxOrderByAggregateInput = {
 }
 
 export type UserMinOrderByAggregateInput = {
+  canManageCalendar?: Prisma.SortOrder
   id?: Prisma.SortOrder
   email?: Prisma.SortOrder
   password?: Prisma.SortOrder
@@ -539,6 +587,12 @@ export type UserUncheckedUpdateManyWithoutLigueNestedInput = {
   deleteMany?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
 }
 
+export type UserCreateNestedOneWithoutPresidedProvinceInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPresidedProvinceInput, Prisma.UserUncheckedCreateWithoutPresidedProvinceInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPresidedProvinceInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
 export type UserCreateNestedManyWithoutProvinceInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutProvinceInput, Prisma.UserUncheckedCreateWithoutProvinceInput> | Prisma.UserCreateWithoutProvinceInput[] | Prisma.UserUncheckedCreateWithoutProvinceInput[]
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutProvinceInput | Prisma.UserCreateOrConnectWithoutProvinceInput[]
@@ -551,6 +605,16 @@ export type UserUncheckedCreateNestedManyWithoutProvinceInput = {
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutProvinceInput | Prisma.UserCreateOrConnectWithoutProvinceInput[]
   createMany?: Prisma.UserCreateManyProvinceInputEnvelope
   connect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+}
+
+export type UserUpdateOneWithoutPresidedProvinceNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPresidedProvinceInput, Prisma.UserUncheckedCreateWithoutPresidedProvinceInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPresidedProvinceInput
+  upsert?: Prisma.UserUpsertWithoutPresidedProvinceInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPresidedProvinceInput, Prisma.UserUpdateWithoutPresidedProvinceInput>, Prisma.UserUncheckedUpdateWithoutPresidedProvinceInput>
 }
 
 export type UserUpdateManyWithoutProvinceNestedInput = {
@@ -581,6 +645,18 @@ export type UserUncheckedUpdateManyWithoutProvinceNestedInput = {
   deleteMany?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
 }
 
+export type UserCreateNestedOneWithoutPresidedClubInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPresidedClubInput, Prisma.UserUncheckedCreateWithoutPresidedClubInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPresidedClubInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutCoachedClubInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCoachedClubInput, Prisma.UserUncheckedCreateWithoutCoachedClubInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCoachedClubInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
 export type UserCreateNestedManyWithoutClubInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutClubInput, Prisma.UserUncheckedCreateWithoutClubInput> | Prisma.UserCreateWithoutClubInput[] | Prisma.UserUncheckedCreateWithoutClubInput[]
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutClubInput | Prisma.UserCreateOrConnectWithoutClubInput[]
@@ -593,6 +669,26 @@ export type UserUncheckedCreateNestedManyWithoutClubInput = {
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutClubInput | Prisma.UserCreateOrConnectWithoutClubInput[]
   createMany?: Prisma.UserCreateManyClubInputEnvelope
   connect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+}
+
+export type UserUpdateOneWithoutPresidedClubNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPresidedClubInput, Prisma.UserUncheckedCreateWithoutPresidedClubInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPresidedClubInput
+  upsert?: Prisma.UserUpsertWithoutPresidedClubInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPresidedClubInput, Prisma.UserUpdateWithoutPresidedClubInput>, Prisma.UserUncheckedUpdateWithoutPresidedClubInput>
+}
+
+export type UserUpdateOneWithoutCoachedClubNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCoachedClubInput, Prisma.UserUncheckedCreateWithoutCoachedClubInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCoachedClubInput
+  upsert?: Prisma.UserUpsertWithoutCoachedClubInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCoachedClubInput, Prisma.UserUpdateWithoutCoachedClubInput>, Prisma.UserUncheckedUpdateWithoutCoachedClubInput>
 }
 
 export type UserUpdateManyWithoutClubNestedInput = {
@@ -627,11 +723,8 @@ export type EnumRoleFieldUpdateOperationsInput = {
   set?: $Enums.Role
 }
 
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
-}
-
 export type UserCreateWithoutFederationInput = {
+  canManageCalendar?: boolean
   id?: string
   email: string
   password: string
@@ -642,9 +735,13 @@ export type UserCreateWithoutFederationInput = {
   ligue?: Prisma.LigueCreateNestedOneWithoutUsersInput
   province?: Prisma.ProvinceCreateNestedOneWithoutUsersInput
   club?: Prisma.ClubCreateNestedOneWithoutUsersInput
+  presidedProvince?: Prisma.ProvinceCreateNestedOneWithoutPresidentInput
+  presidedClub?: Prisma.ClubCreateNestedOneWithoutPresidentInput
+  coachedClub?: Prisma.ClubCreateNestedOneWithoutCoachInput
 }
 
 export type UserUncheckedCreateWithoutFederationInput = {
+  canManageCalendar?: boolean
   id?: string
   email: string
   password: string
@@ -655,6 +752,9 @@ export type UserUncheckedCreateWithoutFederationInput = {
   clubId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  presidedProvince?: Prisma.ProvinceUncheckedCreateNestedOneWithoutPresidentInput
+  presidedClub?: Prisma.ClubUncheckedCreateNestedOneWithoutPresidentInput
+  coachedClub?: Prisma.ClubUncheckedCreateNestedOneWithoutCoachInput
 }
 
 export type UserCreateOrConnectWithoutFederationInput = {
@@ -687,6 +787,7 @@ export type UserScalarWhereInput = {
   AND?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
   OR?: Prisma.UserScalarWhereInput[]
   NOT?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
+  canManageCalendar?: Prisma.BoolFilter<"User"> | boolean
   id?: Prisma.StringFilter<"User"> | string
   email?: Prisma.StringFilter<"User"> | string
   password?: Prisma.StringFilter<"User"> | string
@@ -701,6 +802,7 @@ export type UserScalarWhereInput = {
 }
 
 export type UserCreateWithoutLigueInput = {
+  canManageCalendar?: boolean
   id?: string
   email: string
   password: string
@@ -711,9 +813,13 @@ export type UserCreateWithoutLigueInput = {
   federation?: Prisma.FederationCreateNestedOneWithoutUsersInput
   province?: Prisma.ProvinceCreateNestedOneWithoutUsersInput
   club?: Prisma.ClubCreateNestedOneWithoutUsersInput
+  presidedProvince?: Prisma.ProvinceCreateNestedOneWithoutPresidentInput
+  presidedClub?: Prisma.ClubCreateNestedOneWithoutPresidentInput
+  coachedClub?: Prisma.ClubCreateNestedOneWithoutCoachInput
 }
 
 export type UserUncheckedCreateWithoutLigueInput = {
+  canManageCalendar?: boolean
   id?: string
   email: string
   password: string
@@ -724,6 +830,9 @@ export type UserUncheckedCreateWithoutLigueInput = {
   clubId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  presidedProvince?: Prisma.ProvinceUncheckedCreateNestedOneWithoutPresidentInput
+  presidedClub?: Prisma.ClubUncheckedCreateNestedOneWithoutPresidentInput
+  coachedClub?: Prisma.ClubUncheckedCreateNestedOneWithoutCoachInput
 }
 
 export type UserCreateOrConnectWithoutLigueInput = {
@@ -752,7 +861,47 @@ export type UserUpdateManyWithWhereWithoutLigueInput = {
   data: Prisma.XOR<Prisma.UserUpdateManyMutationInput, Prisma.UserUncheckedUpdateManyWithoutLigueInput>
 }
 
+export type UserCreateWithoutPresidedProvinceInput = {
+  canManageCalendar?: boolean
+  id?: string
+  email: string
+  password: string
+  name: string
+  role: $Enums.Role
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  federation?: Prisma.FederationCreateNestedOneWithoutUsersInput
+  ligue?: Prisma.LigueCreateNestedOneWithoutUsersInput
+  province?: Prisma.ProvinceCreateNestedOneWithoutUsersInput
+  club?: Prisma.ClubCreateNestedOneWithoutUsersInput
+  presidedClub?: Prisma.ClubCreateNestedOneWithoutPresidentInput
+  coachedClub?: Prisma.ClubCreateNestedOneWithoutCoachInput
+}
+
+export type UserUncheckedCreateWithoutPresidedProvinceInput = {
+  canManageCalendar?: boolean
+  id?: string
+  email: string
+  password: string
+  name: string
+  role: $Enums.Role
+  federationId?: string | null
+  ligueId?: string | null
+  provinceId?: string | null
+  clubId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  presidedClub?: Prisma.ClubUncheckedCreateNestedOneWithoutPresidentInput
+  coachedClub?: Prisma.ClubUncheckedCreateNestedOneWithoutCoachInput
+}
+
+export type UserCreateOrConnectWithoutPresidedProvinceInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutPresidedProvinceInput, Prisma.UserUncheckedCreateWithoutPresidedProvinceInput>
+}
+
 export type UserCreateWithoutProvinceInput = {
+  canManageCalendar?: boolean
   id?: string
   email: string
   password: string
@@ -763,9 +912,13 @@ export type UserCreateWithoutProvinceInput = {
   federation?: Prisma.FederationCreateNestedOneWithoutUsersInput
   ligue?: Prisma.LigueCreateNestedOneWithoutUsersInput
   club?: Prisma.ClubCreateNestedOneWithoutUsersInput
+  presidedProvince?: Prisma.ProvinceCreateNestedOneWithoutPresidentInput
+  presidedClub?: Prisma.ClubCreateNestedOneWithoutPresidentInput
+  coachedClub?: Prisma.ClubCreateNestedOneWithoutCoachInput
 }
 
 export type UserUncheckedCreateWithoutProvinceInput = {
+  canManageCalendar?: boolean
   id?: string
   email: string
   password: string
@@ -776,6 +929,9 @@ export type UserUncheckedCreateWithoutProvinceInput = {
   clubId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  presidedProvince?: Prisma.ProvinceUncheckedCreateNestedOneWithoutPresidentInput
+  presidedClub?: Prisma.ClubUncheckedCreateNestedOneWithoutPresidentInput
+  coachedClub?: Prisma.ClubUncheckedCreateNestedOneWithoutCoachInput
 }
 
 export type UserCreateOrConnectWithoutProvinceInput = {
@@ -786,6 +942,51 @@ export type UserCreateOrConnectWithoutProvinceInput = {
 export type UserCreateManyProvinceInputEnvelope = {
   data: Prisma.UserCreateManyProvinceInput | Prisma.UserCreateManyProvinceInput[]
   skipDuplicates?: boolean
+}
+
+export type UserUpsertWithoutPresidedProvinceInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutPresidedProvinceInput, Prisma.UserUncheckedUpdateWithoutPresidedProvinceInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutPresidedProvinceInput, Prisma.UserUncheckedCreateWithoutPresidedProvinceInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutPresidedProvinceInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutPresidedProvinceInput, Prisma.UserUncheckedUpdateWithoutPresidedProvinceInput>
+}
+
+export type UserUpdateWithoutPresidedProvinceInput = {
+  canManageCalendar?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  federation?: Prisma.FederationUpdateOneWithoutUsersNestedInput
+  ligue?: Prisma.LigueUpdateOneWithoutUsersNestedInput
+  province?: Prisma.ProvinceUpdateOneWithoutUsersNestedInput
+  club?: Prisma.ClubUpdateOneWithoutUsersNestedInput
+  presidedClub?: Prisma.ClubUpdateOneWithoutPresidentNestedInput
+  coachedClub?: Prisma.ClubUpdateOneWithoutCoachNestedInput
+}
+
+export type UserUncheckedUpdateWithoutPresidedProvinceInput = {
+  canManageCalendar?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  federationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ligueId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provinceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  presidedClub?: Prisma.ClubUncheckedUpdateOneWithoutPresidentNestedInput
+  coachedClub?: Prisma.ClubUncheckedUpdateOneWithoutCoachNestedInput
 }
 
 export type UserUpsertWithWhereUniqueWithoutProvinceInput = {
@@ -804,7 +1005,8 @@ export type UserUpdateManyWithWhereWithoutProvinceInput = {
   data: Prisma.XOR<Prisma.UserUpdateManyMutationInput, Prisma.UserUncheckedUpdateManyWithoutProvinceInput>
 }
 
-export type UserCreateWithoutClubInput = {
+export type UserCreateWithoutPresidedClubInput = {
+  canManageCalendar?: boolean
   id?: string
   email: string
   password: string
@@ -815,9 +1017,91 @@ export type UserCreateWithoutClubInput = {
   federation?: Prisma.FederationCreateNestedOneWithoutUsersInput
   ligue?: Prisma.LigueCreateNestedOneWithoutUsersInput
   province?: Prisma.ProvinceCreateNestedOneWithoutUsersInput
+  club?: Prisma.ClubCreateNestedOneWithoutUsersInput
+  presidedProvince?: Prisma.ProvinceCreateNestedOneWithoutPresidentInput
+  coachedClub?: Prisma.ClubCreateNestedOneWithoutCoachInput
+}
+
+export type UserUncheckedCreateWithoutPresidedClubInput = {
+  canManageCalendar?: boolean
+  id?: string
+  email: string
+  password: string
+  name: string
+  role: $Enums.Role
+  federationId?: string | null
+  ligueId?: string | null
+  provinceId?: string | null
+  clubId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  presidedProvince?: Prisma.ProvinceUncheckedCreateNestedOneWithoutPresidentInput
+  coachedClub?: Prisma.ClubUncheckedCreateNestedOneWithoutCoachInput
+}
+
+export type UserCreateOrConnectWithoutPresidedClubInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutPresidedClubInput, Prisma.UserUncheckedCreateWithoutPresidedClubInput>
+}
+
+export type UserCreateWithoutCoachedClubInput = {
+  canManageCalendar?: boolean
+  id?: string
+  email: string
+  password: string
+  name: string
+  role: $Enums.Role
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  federation?: Prisma.FederationCreateNestedOneWithoutUsersInput
+  ligue?: Prisma.LigueCreateNestedOneWithoutUsersInput
+  province?: Prisma.ProvinceCreateNestedOneWithoutUsersInput
+  club?: Prisma.ClubCreateNestedOneWithoutUsersInput
+  presidedProvince?: Prisma.ProvinceCreateNestedOneWithoutPresidentInput
+  presidedClub?: Prisma.ClubCreateNestedOneWithoutPresidentInput
+}
+
+export type UserUncheckedCreateWithoutCoachedClubInput = {
+  canManageCalendar?: boolean
+  id?: string
+  email: string
+  password: string
+  name: string
+  role: $Enums.Role
+  federationId?: string | null
+  ligueId?: string | null
+  provinceId?: string | null
+  clubId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  presidedProvince?: Prisma.ProvinceUncheckedCreateNestedOneWithoutPresidentInput
+  presidedClub?: Prisma.ClubUncheckedCreateNestedOneWithoutPresidentInput
+}
+
+export type UserCreateOrConnectWithoutCoachedClubInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCoachedClubInput, Prisma.UserUncheckedCreateWithoutCoachedClubInput>
+}
+
+export type UserCreateWithoutClubInput = {
+  canManageCalendar?: boolean
+  id?: string
+  email: string
+  password: string
+  name: string
+  role: $Enums.Role
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  federation?: Prisma.FederationCreateNestedOneWithoutUsersInput
+  ligue?: Prisma.LigueCreateNestedOneWithoutUsersInput
+  province?: Prisma.ProvinceCreateNestedOneWithoutUsersInput
+  presidedProvince?: Prisma.ProvinceCreateNestedOneWithoutPresidentInput
+  presidedClub?: Prisma.ClubCreateNestedOneWithoutPresidentInput
+  coachedClub?: Prisma.ClubCreateNestedOneWithoutCoachInput
 }
 
 export type UserUncheckedCreateWithoutClubInput = {
+  canManageCalendar?: boolean
   id?: string
   email: string
   password: string
@@ -828,6 +1112,9 @@ export type UserUncheckedCreateWithoutClubInput = {
   provinceId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  presidedProvince?: Prisma.ProvinceUncheckedCreateNestedOneWithoutPresidentInput
+  presidedClub?: Prisma.ClubUncheckedCreateNestedOneWithoutPresidentInput
+  coachedClub?: Prisma.ClubUncheckedCreateNestedOneWithoutCoachInput
 }
 
 export type UserCreateOrConnectWithoutClubInput = {
@@ -838,6 +1125,96 @@ export type UserCreateOrConnectWithoutClubInput = {
 export type UserCreateManyClubInputEnvelope = {
   data: Prisma.UserCreateManyClubInput | Prisma.UserCreateManyClubInput[]
   skipDuplicates?: boolean
+}
+
+export type UserUpsertWithoutPresidedClubInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutPresidedClubInput, Prisma.UserUncheckedUpdateWithoutPresidedClubInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutPresidedClubInput, Prisma.UserUncheckedCreateWithoutPresidedClubInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutPresidedClubInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutPresidedClubInput, Prisma.UserUncheckedUpdateWithoutPresidedClubInput>
+}
+
+export type UserUpdateWithoutPresidedClubInput = {
+  canManageCalendar?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  federation?: Prisma.FederationUpdateOneWithoutUsersNestedInput
+  ligue?: Prisma.LigueUpdateOneWithoutUsersNestedInput
+  province?: Prisma.ProvinceUpdateOneWithoutUsersNestedInput
+  club?: Prisma.ClubUpdateOneWithoutUsersNestedInput
+  presidedProvince?: Prisma.ProvinceUpdateOneWithoutPresidentNestedInput
+  coachedClub?: Prisma.ClubUpdateOneWithoutCoachNestedInput
+}
+
+export type UserUncheckedUpdateWithoutPresidedClubInput = {
+  canManageCalendar?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  federationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ligueId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provinceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  presidedProvince?: Prisma.ProvinceUncheckedUpdateOneWithoutPresidentNestedInput
+  coachedClub?: Prisma.ClubUncheckedUpdateOneWithoutCoachNestedInput
+}
+
+export type UserUpsertWithoutCoachedClubInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCoachedClubInput, Prisma.UserUncheckedUpdateWithoutCoachedClubInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCoachedClubInput, Prisma.UserUncheckedCreateWithoutCoachedClubInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCoachedClubInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCoachedClubInput, Prisma.UserUncheckedUpdateWithoutCoachedClubInput>
+}
+
+export type UserUpdateWithoutCoachedClubInput = {
+  canManageCalendar?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  federation?: Prisma.FederationUpdateOneWithoutUsersNestedInput
+  ligue?: Prisma.LigueUpdateOneWithoutUsersNestedInput
+  province?: Prisma.ProvinceUpdateOneWithoutUsersNestedInput
+  club?: Prisma.ClubUpdateOneWithoutUsersNestedInput
+  presidedProvince?: Prisma.ProvinceUpdateOneWithoutPresidentNestedInput
+  presidedClub?: Prisma.ClubUpdateOneWithoutPresidentNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCoachedClubInput = {
+  canManageCalendar?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  federationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ligueId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provinceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  presidedProvince?: Prisma.ProvinceUncheckedUpdateOneWithoutPresidentNestedInput
+  presidedClub?: Prisma.ClubUncheckedUpdateOneWithoutPresidentNestedInput
 }
 
 export type UserUpsertWithWhereUniqueWithoutClubInput = {
@@ -857,6 +1234,7 @@ export type UserUpdateManyWithWhereWithoutClubInput = {
 }
 
 export type UserCreateManyFederationInput = {
+  canManageCalendar?: boolean
   id?: string
   email: string
   password: string
@@ -870,6 +1248,7 @@ export type UserCreateManyFederationInput = {
 }
 
 export type UserUpdateWithoutFederationInput = {
+  canManageCalendar?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
@@ -880,9 +1259,13 @@ export type UserUpdateWithoutFederationInput = {
   ligue?: Prisma.LigueUpdateOneWithoutUsersNestedInput
   province?: Prisma.ProvinceUpdateOneWithoutUsersNestedInput
   club?: Prisma.ClubUpdateOneWithoutUsersNestedInput
+  presidedProvince?: Prisma.ProvinceUpdateOneWithoutPresidentNestedInput
+  presidedClub?: Prisma.ClubUpdateOneWithoutPresidentNestedInput
+  coachedClub?: Prisma.ClubUpdateOneWithoutCoachNestedInput
 }
 
 export type UserUncheckedUpdateWithoutFederationInput = {
+  canManageCalendar?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
@@ -893,9 +1276,13 @@ export type UserUncheckedUpdateWithoutFederationInput = {
   clubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  presidedProvince?: Prisma.ProvinceUncheckedUpdateOneWithoutPresidentNestedInput
+  presidedClub?: Prisma.ClubUncheckedUpdateOneWithoutPresidentNestedInput
+  coachedClub?: Prisma.ClubUncheckedUpdateOneWithoutCoachNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutFederationInput = {
+  canManageCalendar?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
@@ -909,6 +1296,7 @@ export type UserUncheckedUpdateManyWithoutFederationInput = {
 }
 
 export type UserCreateManyLigueInput = {
+  canManageCalendar?: boolean
   id?: string
   email: string
   password: string
@@ -922,6 +1310,7 @@ export type UserCreateManyLigueInput = {
 }
 
 export type UserUpdateWithoutLigueInput = {
+  canManageCalendar?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
@@ -932,9 +1321,13 @@ export type UserUpdateWithoutLigueInput = {
   federation?: Prisma.FederationUpdateOneWithoutUsersNestedInput
   province?: Prisma.ProvinceUpdateOneWithoutUsersNestedInput
   club?: Prisma.ClubUpdateOneWithoutUsersNestedInput
+  presidedProvince?: Prisma.ProvinceUpdateOneWithoutPresidentNestedInput
+  presidedClub?: Prisma.ClubUpdateOneWithoutPresidentNestedInput
+  coachedClub?: Prisma.ClubUpdateOneWithoutCoachNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLigueInput = {
+  canManageCalendar?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
@@ -945,9 +1338,13 @@ export type UserUncheckedUpdateWithoutLigueInput = {
   clubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  presidedProvince?: Prisma.ProvinceUncheckedUpdateOneWithoutPresidentNestedInput
+  presidedClub?: Prisma.ClubUncheckedUpdateOneWithoutPresidentNestedInput
+  coachedClub?: Prisma.ClubUncheckedUpdateOneWithoutCoachNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutLigueInput = {
+  canManageCalendar?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
@@ -961,6 +1358,7 @@ export type UserUncheckedUpdateManyWithoutLigueInput = {
 }
 
 export type UserCreateManyProvinceInput = {
+  canManageCalendar?: boolean
   id?: string
   email: string
   password: string
@@ -974,6 +1372,7 @@ export type UserCreateManyProvinceInput = {
 }
 
 export type UserUpdateWithoutProvinceInput = {
+  canManageCalendar?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
@@ -984,9 +1383,13 @@ export type UserUpdateWithoutProvinceInput = {
   federation?: Prisma.FederationUpdateOneWithoutUsersNestedInput
   ligue?: Prisma.LigueUpdateOneWithoutUsersNestedInput
   club?: Prisma.ClubUpdateOneWithoutUsersNestedInput
+  presidedProvince?: Prisma.ProvinceUpdateOneWithoutPresidentNestedInput
+  presidedClub?: Prisma.ClubUpdateOneWithoutPresidentNestedInput
+  coachedClub?: Prisma.ClubUpdateOneWithoutCoachNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProvinceInput = {
+  canManageCalendar?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
@@ -997,9 +1400,13 @@ export type UserUncheckedUpdateWithoutProvinceInput = {
   clubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  presidedProvince?: Prisma.ProvinceUncheckedUpdateOneWithoutPresidentNestedInput
+  presidedClub?: Prisma.ClubUncheckedUpdateOneWithoutPresidentNestedInput
+  coachedClub?: Prisma.ClubUncheckedUpdateOneWithoutCoachNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutProvinceInput = {
+  canManageCalendar?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1013,6 +1420,7 @@ export type UserUncheckedUpdateManyWithoutProvinceInput = {
 }
 
 export type UserCreateManyClubInput = {
+  canManageCalendar?: boolean
   id?: string
   email: string
   password: string
@@ -1026,6 +1434,7 @@ export type UserCreateManyClubInput = {
 }
 
 export type UserUpdateWithoutClubInput = {
+  canManageCalendar?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1036,9 +1445,13 @@ export type UserUpdateWithoutClubInput = {
   federation?: Prisma.FederationUpdateOneWithoutUsersNestedInput
   ligue?: Prisma.LigueUpdateOneWithoutUsersNestedInput
   province?: Prisma.ProvinceUpdateOneWithoutUsersNestedInput
+  presidedProvince?: Prisma.ProvinceUpdateOneWithoutPresidentNestedInput
+  presidedClub?: Prisma.ClubUpdateOneWithoutPresidentNestedInput
+  coachedClub?: Prisma.ClubUpdateOneWithoutCoachNestedInput
 }
 
 export type UserUncheckedUpdateWithoutClubInput = {
+  canManageCalendar?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1049,9 +1462,13 @@ export type UserUncheckedUpdateWithoutClubInput = {
   provinceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  presidedProvince?: Prisma.ProvinceUncheckedUpdateOneWithoutPresidentNestedInput
+  presidedClub?: Prisma.ClubUncheckedUpdateOneWithoutPresidentNestedInput
+  coachedClub?: Prisma.ClubUncheckedUpdateOneWithoutCoachNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutClubInput = {
+  canManageCalendar?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1067,6 +1484,7 @@ export type UserUncheckedUpdateManyWithoutClubInput = {
 
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  canManageCalendar?: boolean
   id?: boolean
   email?: boolean
   password?: boolean
@@ -1082,9 +1500,13 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   ligue?: boolean | Prisma.User$ligueArgs<ExtArgs>
   province?: boolean | Prisma.User$provinceArgs<ExtArgs>
   club?: boolean | Prisma.User$clubArgs<ExtArgs>
+  presidedProvince?: boolean | Prisma.User$presidedProvinceArgs<ExtArgs>
+  presidedClub?: boolean | Prisma.User$presidedClubArgs<ExtArgs>
+  coachedClub?: boolean | Prisma.User$coachedClubArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  canManageCalendar?: boolean
   id?: boolean
   email?: boolean
   password?: boolean
@@ -1103,6 +1525,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  canManageCalendar?: boolean
   id?: boolean
   email?: boolean
   password?: boolean
@@ -1121,6 +1544,7 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectScalar = {
+  canManageCalendar?: boolean
   id?: boolean
   email?: boolean
   password?: boolean
@@ -1134,12 +1558,15 @@ export type UserSelectScalar = {
   updatedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "password" | "name" | "role" | "federationId" | "ligueId" | "provinceId" | "clubId" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"canManageCalendar" | "id" | "email" | "password" | "name" | "role" | "federationId" | "ligueId" | "provinceId" | "clubId" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   federation?: boolean | Prisma.User$federationArgs<ExtArgs>
   ligue?: boolean | Prisma.User$ligueArgs<ExtArgs>
   province?: boolean | Prisma.User$provinceArgs<ExtArgs>
   club?: boolean | Prisma.User$clubArgs<ExtArgs>
+  presidedProvince?: boolean | Prisma.User$presidedProvinceArgs<ExtArgs>
+  presidedClub?: boolean | Prisma.User$presidedClubArgs<ExtArgs>
+  coachedClub?: boolean | Prisma.User$coachedClubArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   federation?: boolean | Prisma.User$federationArgs<ExtArgs>
@@ -1161,8 +1588,12 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     ligue: Prisma.$LiguePayload<ExtArgs> | null
     province: Prisma.$ProvincePayload<ExtArgs> | null
     club: Prisma.$ClubPayload<ExtArgs> | null
+    presidedProvince: Prisma.$ProvincePayload<ExtArgs> | null
+    presidedClub: Prisma.$ClubPayload<ExtArgs> | null
+    coachedClub: Prisma.$ClubPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
+    canManageCalendar: boolean
     id: string
     email: string
     password: string
@@ -1257,8 +1688,8 @@ export interface UserDelegate<ExtArgs extends runtime.Types.Extensions.InternalA
    * // Get first 10 Users
    * const users = await prisma.user.findMany({ take: 10 })
    * 
-   * // Only select the `id`
-   * const userWithIdOnly = await prisma.user.findMany({ select: { id: true } })
+   * // Only select the `canManageCalendar`
+   * const userWithCanManageCalendarOnly = await prisma.user.findMany({ select: { canManageCalendar: true } })
    * 
    */
   findMany<T extends UserFindManyArgs>(args?: Prisma.SelectSubset<T, UserFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -1302,9 +1733,9 @@ export interface UserDelegate<ExtArgs extends runtime.Types.Extensions.InternalA
    *   ]
    * })
    * 
-   * // Create many Users and only return the `id`
-   * const userWithIdOnly = await prisma.user.createManyAndReturn({
-   *   select: { id: true },
+   * // Create many Users and only return the `canManageCalendar`
+   * const userWithCanManageCalendarOnly = await prisma.user.createManyAndReturn({
+   *   select: { canManageCalendar: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -1393,9 +1824,9 @@ export interface UserDelegate<ExtArgs extends runtime.Types.Extensions.InternalA
    *   ]
    * })
    * 
-   * // Update zero or more Users and only return the `id`
-   * const userWithIdOnly = await prisma.user.updateManyAndReturn({
-   *   select: { id: true },
+   * // Update zero or more Users and only return the `canManageCalendar`
+   * const userWithCanManageCalendarOnly = await prisma.user.updateManyAndReturn({
+   *   select: { canManageCalendar: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -1572,6 +2003,9 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   ligue<T extends Prisma.User$ligueArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$ligueArgs<ExtArgs>>): Prisma.Prisma__LigueClient<runtime.Types.Result.GetResult<Prisma.$LiguePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   province<T extends Prisma.User$provinceArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$provinceArgs<ExtArgs>>): Prisma.Prisma__ProvinceClient<runtime.Types.Result.GetResult<Prisma.$ProvincePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   club<T extends Prisma.User$clubArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$clubArgs<ExtArgs>>): Prisma.Prisma__ClubClient<runtime.Types.Result.GetResult<Prisma.$ClubPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  presidedProvince<T extends Prisma.User$presidedProvinceArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$presidedProvinceArgs<ExtArgs>>): Prisma.Prisma__ProvinceClient<runtime.Types.Result.GetResult<Prisma.$ProvincePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  presidedClub<T extends Prisma.User$presidedClubArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$presidedClubArgs<ExtArgs>>): Prisma.Prisma__ClubClient<runtime.Types.Result.GetResult<Prisma.$ClubPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  coachedClub<T extends Prisma.User$coachedClubArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$coachedClubArgs<ExtArgs>>): Prisma.Prisma__ClubClient<runtime.Types.Result.GetResult<Prisma.$ClubPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1601,6 +2035,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
  * Fields of the User model
  */
 export interface UserFieldRefs {
+  readonly canManageCalendar: Prisma.FieldRef<"User", 'Boolean'>
   readonly id: Prisma.FieldRef<"User", 'String'>
   readonly email: Prisma.FieldRef<"User", 'String'>
   readonly password: Prisma.FieldRef<"User", 'String'>
@@ -2073,6 +2508,63 @@ export type User$provinceArgs<ExtArgs extends runtime.Types.Extensions.InternalA
  * User.club
  */
 export type User$clubArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Club
+   */
+  select?: Prisma.ClubSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Club
+   */
+  omit?: Prisma.ClubOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClubInclude<ExtArgs> | null
+  where?: Prisma.ClubWhereInput
+}
+
+/**
+ * User.presidedProvince
+ */
+export type User$presidedProvinceArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Province
+   */
+  select?: Prisma.ProvinceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Province
+   */
+  omit?: Prisma.ProvinceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProvinceInclude<ExtArgs> | null
+  where?: Prisma.ProvinceWhereInput
+}
+
+/**
+ * User.presidedClub
+ */
+export type User$presidedClubArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Club
+   */
+  select?: Prisma.ClubSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Club
+   */
+  omit?: Prisma.ClubOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClubInclude<ExtArgs> | null
+  where?: Prisma.ClubWhereInput
+}
+
+/**
+ * User.coachedClub
+ */
+export type User$coachedClubArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the Club
    */

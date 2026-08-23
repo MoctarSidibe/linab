@@ -18,7 +18,7 @@ export default async function SuperAdminDashboard() {
   ])
 
   const links = [
-    { label: "Gérer les Provinces", href: "/dashboard/super-admin/provinces", icon: Building2, color: "bg-purple-100", textColor: "text-purple-600" },
+    { label: "Gérer les Ligues Provinciales", href: "/dashboard/super-admin/provinces", icon: Building2, color: "bg-purple-100", textColor: "text-purple-600" },
     { label: "Gérer les Clubs", href: "/dashboard/super-admin/clubs", icon: Shield, color: "bg-blue-100", textColor: "text-blue-600" },
     { label: "Gérer les Utilisateurs", href: "/dashboard/super-admin/users", icon: Users, color: "bg-indigo-100", textColor: "text-indigo-600" },
   ]
@@ -33,7 +33,7 @@ export default async function SuperAdminDashboard() {
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium text-gray-500">Provinces</CardTitle>
+            <CardTitle className="text-sm font-medium text-gray-500">Ligues Provinciales</CardTitle>
             <Building2 className="h-4 w-4 text-[#4f46e5]" />
           </CardHeader>
           <CardContent>

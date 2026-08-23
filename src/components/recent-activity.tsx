@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/prisma"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Clock, UserPlus, FileText, Award, ArrowRight, Trash2 } from "lucide-react"
+import { Clock, UserPlus, FileText, Award, ArrowRight, Trash2, DollarSign } from "lucide-react"
 
 const actionIcons: Record<string, any> = {
   create_player: FileText,
@@ -9,6 +9,8 @@ const actionIcons: Record<string, any> = {
   create_user: UserPlus,
   edit_player: FileText,
   delete_player: Trash2,
+  update_payment: DollarSign,
+  send_to_linab: ArrowRight,
 }
 
 const actionColors: Record<string, string> = {
@@ -18,6 +20,8 @@ const actionColors: Record<string, string> = {
   create_user: "text-indigo-600 bg-indigo-100",
   edit_player: "text-blue-600 bg-blue-100",
   delete_player: "text-red-600 bg-red-100",
+  update_payment: "text-rose-600 bg-rose-100",
+  send_to_linab: "text-indigo-600 bg-indigo-100",
 }
 
 function ActivityFallback({ message }: { message: string }) {

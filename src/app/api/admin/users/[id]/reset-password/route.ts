@@ -14,7 +14,7 @@ function generatePassword(): string {
 
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const session = await auth()
-  if (session?.user?.role !== "super_admin") {
+  if (session?.user?.role !== "admin_technique") {
     return NextResponse.json({ error: "Non autorisé" }, { status: 403 })
   }
 

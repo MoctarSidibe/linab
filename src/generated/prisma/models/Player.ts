@@ -54,6 +54,22 @@ export type PlayerMinAggregateOutputType = {
   identityDoc: string | null
   birthCert: string | null
   status: $Enums.PlayerStatus | null
+  paymentStatus: $Enums.PaymentStatus | null
+  bordereauUrl: string | null
+  sentToLinabAt: Date | null
+  forwardedToTreasurerAt: Date | null
+  createdById: string | null
+  createdByName: string | null
+  submittedById: string | null
+  submittedByName: string | null
+  provinceApprovedById: string | null
+  provinceApprovedByName: string | null
+  forwardedById: string | null
+  forwardedByName: string | null
+  paymentById: string | null
+  paymentByName: string | null
+  licensedById: string | null
+  licensedByName: string | null
   clubId: string | null
   licenseId: string | null
   createdAt: Date | null
@@ -78,6 +94,22 @@ export type PlayerMaxAggregateOutputType = {
   identityDoc: string | null
   birthCert: string | null
   status: $Enums.PlayerStatus | null
+  paymentStatus: $Enums.PaymentStatus | null
+  bordereauUrl: string | null
+  sentToLinabAt: Date | null
+  forwardedToTreasurerAt: Date | null
+  createdById: string | null
+  createdByName: string | null
+  submittedById: string | null
+  submittedByName: string | null
+  provinceApprovedById: string | null
+  provinceApprovedByName: string | null
+  forwardedById: string | null
+  forwardedByName: string | null
+  paymentById: string | null
+  paymentByName: string | null
+  licensedById: string | null
+  licensedByName: string | null
   clubId: string | null
   licenseId: string | null
   createdAt: Date | null
@@ -102,6 +134,22 @@ export type PlayerCountAggregateOutputType = {
   identityDoc: number
   birthCert: number
   status: number
+  paymentStatus: number
+  bordereauUrl: number
+  sentToLinabAt: number
+  forwardedToTreasurerAt: number
+  createdById: number
+  createdByName: number
+  submittedById: number
+  submittedByName: number
+  provinceApprovedById: number
+  provinceApprovedByName: number
+  forwardedById: number
+  forwardedByName: number
+  paymentById: number
+  paymentByName: number
+  licensedById: number
+  licensedByName: number
   clubId: number
   licenseId: number
   createdAt: number
@@ -138,6 +186,22 @@ export type PlayerMinAggregateInputType = {
   identityDoc?: true
   birthCert?: true
   status?: true
+  paymentStatus?: true
+  bordereauUrl?: true
+  sentToLinabAt?: true
+  forwardedToTreasurerAt?: true
+  createdById?: true
+  createdByName?: true
+  submittedById?: true
+  submittedByName?: true
+  provinceApprovedById?: true
+  provinceApprovedByName?: true
+  forwardedById?: true
+  forwardedByName?: true
+  paymentById?: true
+  paymentByName?: true
+  licensedById?: true
+  licensedByName?: true
   clubId?: true
   licenseId?: true
   createdAt?: true
@@ -162,6 +226,22 @@ export type PlayerMaxAggregateInputType = {
   identityDoc?: true
   birthCert?: true
   status?: true
+  paymentStatus?: true
+  bordereauUrl?: true
+  sentToLinabAt?: true
+  forwardedToTreasurerAt?: true
+  createdById?: true
+  createdByName?: true
+  submittedById?: true
+  submittedByName?: true
+  provinceApprovedById?: true
+  provinceApprovedByName?: true
+  forwardedById?: true
+  forwardedByName?: true
+  paymentById?: true
+  paymentByName?: true
+  licensedById?: true
+  licensedByName?: true
   clubId?: true
   licenseId?: true
   createdAt?: true
@@ -186,6 +266,22 @@ export type PlayerCountAggregateInputType = {
   identityDoc?: true
   birthCert?: true
   status?: true
+  paymentStatus?: true
+  bordereauUrl?: true
+  sentToLinabAt?: true
+  forwardedToTreasurerAt?: true
+  createdById?: true
+  createdByName?: true
+  submittedById?: true
+  submittedByName?: true
+  provinceApprovedById?: true
+  provinceApprovedByName?: true
+  forwardedById?: true
+  forwardedByName?: true
+  paymentById?: true
+  paymentByName?: true
+  licensedById?: true
+  licensedByName?: true
   clubId?: true
   licenseId?: true
   createdAt?: true
@@ -297,6 +393,22 @@ export type PlayerGroupByOutputType = {
   identityDoc: string | null
   birthCert: string | null
   status: $Enums.PlayerStatus
+  paymentStatus: $Enums.PaymentStatus
+  bordereauUrl: string | null
+  sentToLinabAt: Date | null
+  forwardedToTreasurerAt: Date | null
+  createdById: string | null
+  createdByName: string | null
+  submittedById: string | null
+  submittedByName: string | null
+  provinceApprovedById: string | null
+  provinceApprovedByName: string | null
+  forwardedById: string | null
+  forwardedByName: string | null
+  paymentById: string | null
+  paymentByName: string | null
+  licensedById: string | null
+  licensedByName: string | null
   clubId: string
   licenseId: string | null
   createdAt: Date
@@ -344,12 +456,29 @@ export type PlayerWhereInput = {
   identityDoc?: Prisma.StringNullableFilter<"Player"> | string | null
   birthCert?: Prisma.StringNullableFilter<"Player"> | string | null
   status?: Prisma.EnumPlayerStatusFilter<"Player"> | $Enums.PlayerStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFilter<"Player"> | $Enums.PaymentStatus
+  bordereauUrl?: Prisma.StringNullableFilter<"Player"> | string | null
+  sentToLinabAt?: Prisma.DateTimeNullableFilter<"Player"> | Date | string | null
+  forwardedToTreasurerAt?: Prisma.DateTimeNullableFilter<"Player"> | Date | string | null
+  createdById?: Prisma.StringNullableFilter<"Player"> | string | null
+  createdByName?: Prisma.StringNullableFilter<"Player"> | string | null
+  submittedById?: Prisma.StringNullableFilter<"Player"> | string | null
+  submittedByName?: Prisma.StringNullableFilter<"Player"> | string | null
+  provinceApprovedById?: Prisma.StringNullableFilter<"Player"> | string | null
+  provinceApprovedByName?: Prisma.StringNullableFilter<"Player"> | string | null
+  forwardedById?: Prisma.StringNullableFilter<"Player"> | string | null
+  forwardedByName?: Prisma.StringNullableFilter<"Player"> | string | null
+  paymentById?: Prisma.StringNullableFilter<"Player"> | string | null
+  paymentByName?: Prisma.StringNullableFilter<"Player"> | string | null
+  licensedById?: Prisma.StringNullableFilter<"Player"> | string | null
+  licensedByName?: Prisma.StringNullableFilter<"Player"> | string | null
   clubId?: Prisma.StringFilter<"Player"> | string
   licenseId?: Prisma.StringNullableFilter<"Player"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Player"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Player"> | Date | string
   club?: Prisma.XOR<Prisma.ClubScalarRelationFilter, Prisma.ClubWhereInput>
   license?: Prisma.XOR<Prisma.LicenseNullableScalarRelationFilter, Prisma.LicenseWhereInput> | null
+  matchStats?: Prisma.PlayerMatchStatsListRelationFilter
 }
 
 export type PlayerOrderByWithRelationInput = {
@@ -370,12 +499,29 @@ export type PlayerOrderByWithRelationInput = {
   identityDoc?: Prisma.SortOrderInput | Prisma.SortOrder
   birthCert?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
+  paymentStatus?: Prisma.SortOrder
+  bordereauUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  sentToLinabAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  forwardedToTreasurerAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  createdById?: Prisma.SortOrderInput | Prisma.SortOrder
+  createdByName?: Prisma.SortOrderInput | Prisma.SortOrder
+  submittedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  submittedByName?: Prisma.SortOrderInput | Prisma.SortOrder
+  provinceApprovedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  provinceApprovedByName?: Prisma.SortOrderInput | Prisma.SortOrder
+  forwardedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  forwardedByName?: Prisma.SortOrderInput | Prisma.SortOrder
+  paymentById?: Prisma.SortOrderInput | Prisma.SortOrder
+  paymentByName?: Prisma.SortOrderInput | Prisma.SortOrder
+  licensedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  licensedByName?: Prisma.SortOrderInput | Prisma.SortOrder
   clubId?: Prisma.SortOrder
   licenseId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   club?: Prisma.ClubOrderByWithRelationInput
   license?: Prisma.LicenseOrderByWithRelationInput
+  matchStats?: Prisma.PlayerMatchStatsOrderByRelationAggregateInput
 }
 
 export type PlayerWhereUniqueInput = Prisma.AtLeast<{
@@ -400,11 +546,28 @@ export type PlayerWhereUniqueInput = Prisma.AtLeast<{
   identityDoc?: Prisma.StringNullableFilter<"Player"> | string | null
   birthCert?: Prisma.StringNullableFilter<"Player"> | string | null
   status?: Prisma.EnumPlayerStatusFilter<"Player"> | $Enums.PlayerStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFilter<"Player"> | $Enums.PaymentStatus
+  bordereauUrl?: Prisma.StringNullableFilter<"Player"> | string | null
+  sentToLinabAt?: Prisma.DateTimeNullableFilter<"Player"> | Date | string | null
+  forwardedToTreasurerAt?: Prisma.DateTimeNullableFilter<"Player"> | Date | string | null
+  createdById?: Prisma.StringNullableFilter<"Player"> | string | null
+  createdByName?: Prisma.StringNullableFilter<"Player"> | string | null
+  submittedById?: Prisma.StringNullableFilter<"Player"> | string | null
+  submittedByName?: Prisma.StringNullableFilter<"Player"> | string | null
+  provinceApprovedById?: Prisma.StringNullableFilter<"Player"> | string | null
+  provinceApprovedByName?: Prisma.StringNullableFilter<"Player"> | string | null
+  forwardedById?: Prisma.StringNullableFilter<"Player"> | string | null
+  forwardedByName?: Prisma.StringNullableFilter<"Player"> | string | null
+  paymentById?: Prisma.StringNullableFilter<"Player"> | string | null
+  paymentByName?: Prisma.StringNullableFilter<"Player"> | string | null
+  licensedById?: Prisma.StringNullableFilter<"Player"> | string | null
+  licensedByName?: Prisma.StringNullableFilter<"Player"> | string | null
   clubId?: Prisma.StringFilter<"Player"> | string
   createdAt?: Prisma.DateTimeFilter<"Player"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Player"> | Date | string
   club?: Prisma.XOR<Prisma.ClubScalarRelationFilter, Prisma.ClubWhereInput>
   license?: Prisma.XOR<Prisma.LicenseNullableScalarRelationFilter, Prisma.LicenseWhereInput> | null
+  matchStats?: Prisma.PlayerMatchStatsListRelationFilter
 }, "id" | "immatriculation" | "licenseId">
 
 export type PlayerOrderByWithAggregationInput = {
@@ -425,6 +588,22 @@ export type PlayerOrderByWithAggregationInput = {
   identityDoc?: Prisma.SortOrderInput | Prisma.SortOrder
   birthCert?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
+  paymentStatus?: Prisma.SortOrder
+  bordereauUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  sentToLinabAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  forwardedToTreasurerAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  createdById?: Prisma.SortOrderInput | Prisma.SortOrder
+  createdByName?: Prisma.SortOrderInput | Prisma.SortOrder
+  submittedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  submittedByName?: Prisma.SortOrderInput | Prisma.SortOrder
+  provinceApprovedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  provinceApprovedByName?: Prisma.SortOrderInput | Prisma.SortOrder
+  forwardedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  forwardedByName?: Prisma.SortOrderInput | Prisma.SortOrder
+  paymentById?: Prisma.SortOrderInput | Prisma.SortOrder
+  paymentByName?: Prisma.SortOrderInput | Prisma.SortOrder
+  licensedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  licensedByName?: Prisma.SortOrderInput | Prisma.SortOrder
   clubId?: Prisma.SortOrder
   licenseId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -457,6 +636,22 @@ export type PlayerScalarWhereWithAggregatesInput = {
   identityDoc?: Prisma.StringNullableWithAggregatesFilter<"Player"> | string | null
   birthCert?: Prisma.StringNullableWithAggregatesFilter<"Player"> | string | null
   status?: Prisma.EnumPlayerStatusWithAggregatesFilter<"Player"> | $Enums.PlayerStatus
+  paymentStatus?: Prisma.EnumPaymentStatusWithAggregatesFilter<"Player"> | $Enums.PaymentStatus
+  bordereauUrl?: Prisma.StringNullableWithAggregatesFilter<"Player"> | string | null
+  sentToLinabAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Player"> | Date | string | null
+  forwardedToTreasurerAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Player"> | Date | string | null
+  createdById?: Prisma.StringNullableWithAggregatesFilter<"Player"> | string | null
+  createdByName?: Prisma.StringNullableWithAggregatesFilter<"Player"> | string | null
+  submittedById?: Prisma.StringNullableWithAggregatesFilter<"Player"> | string | null
+  submittedByName?: Prisma.StringNullableWithAggregatesFilter<"Player"> | string | null
+  provinceApprovedById?: Prisma.StringNullableWithAggregatesFilter<"Player"> | string | null
+  provinceApprovedByName?: Prisma.StringNullableWithAggregatesFilter<"Player"> | string | null
+  forwardedById?: Prisma.StringNullableWithAggregatesFilter<"Player"> | string | null
+  forwardedByName?: Prisma.StringNullableWithAggregatesFilter<"Player"> | string | null
+  paymentById?: Prisma.StringNullableWithAggregatesFilter<"Player"> | string | null
+  paymentByName?: Prisma.StringNullableWithAggregatesFilter<"Player"> | string | null
+  licensedById?: Prisma.StringNullableWithAggregatesFilter<"Player"> | string | null
+  licensedByName?: Prisma.StringNullableWithAggregatesFilter<"Player"> | string | null
   clubId?: Prisma.StringWithAggregatesFilter<"Player"> | string
   licenseId?: Prisma.StringNullableWithAggregatesFilter<"Player"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Player"> | Date | string
@@ -481,11 +676,28 @@ export type PlayerCreateInput = {
   identityDoc?: string | null
   birthCert?: string | null
   status?: $Enums.PlayerStatus
+  paymentStatus?: $Enums.PaymentStatus
+  bordereauUrl?: string | null
+  sentToLinabAt?: Date | string | null
+  forwardedToTreasurerAt?: Date | string | null
+  createdById?: string | null
+  createdByName?: string | null
+  submittedById?: string | null
+  submittedByName?: string | null
+  provinceApprovedById?: string | null
+  provinceApprovedByName?: string | null
+  forwardedById?: string | null
+  forwardedByName?: string | null
+  paymentById?: string | null
+  paymentByName?: string | null
+  licensedById?: string | null
+  licensedByName?: string | null
   licenseId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   club: Prisma.ClubCreateNestedOneWithoutPlayersInput
   license?: Prisma.LicenseCreateNestedOneWithoutPlayerInput
+  matchStats?: Prisma.PlayerMatchStatsCreateNestedManyWithoutPlayerInput
 }
 
 export type PlayerUncheckedCreateInput = {
@@ -506,11 +718,28 @@ export type PlayerUncheckedCreateInput = {
   identityDoc?: string | null
   birthCert?: string | null
   status?: $Enums.PlayerStatus
+  paymentStatus?: $Enums.PaymentStatus
+  bordereauUrl?: string | null
+  sentToLinabAt?: Date | string | null
+  forwardedToTreasurerAt?: Date | string | null
+  createdById?: string | null
+  createdByName?: string | null
+  submittedById?: string | null
+  submittedByName?: string | null
+  provinceApprovedById?: string | null
+  provinceApprovedByName?: string | null
+  forwardedById?: string | null
+  forwardedByName?: string | null
+  paymentById?: string | null
+  paymentByName?: string | null
+  licensedById?: string | null
+  licensedByName?: string | null
   clubId: string
   licenseId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   license?: Prisma.LicenseUncheckedCreateNestedOneWithoutPlayerInput
+  matchStats?: Prisma.PlayerMatchStatsUncheckedCreateNestedManyWithoutPlayerInput
 }
 
 export type PlayerUpdateInput = {
@@ -531,11 +760,28 @@ export type PlayerUpdateInput = {
   identityDoc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthCert?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumPlayerStatusFieldUpdateOperationsInput | $Enums.PlayerStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  bordereauUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sentToLinabAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  forwardedToTreasurerAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provinceApprovedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provinceApprovedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  forwardedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  forwardedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licensedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licensedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   licenseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   club?: Prisma.ClubUpdateOneRequiredWithoutPlayersNestedInput
   license?: Prisma.LicenseUpdateOneWithoutPlayerNestedInput
+  matchStats?: Prisma.PlayerMatchStatsUpdateManyWithoutPlayerNestedInput
 }
 
 export type PlayerUncheckedUpdateInput = {
@@ -556,11 +802,28 @@ export type PlayerUncheckedUpdateInput = {
   identityDoc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthCert?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumPlayerStatusFieldUpdateOperationsInput | $Enums.PlayerStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  bordereauUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sentToLinabAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  forwardedToTreasurerAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provinceApprovedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provinceApprovedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  forwardedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  forwardedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licensedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licensedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clubId?: Prisma.StringFieldUpdateOperationsInput | string
   licenseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   license?: Prisma.LicenseUncheckedUpdateOneWithoutPlayerNestedInput
+  matchStats?: Prisma.PlayerMatchStatsUncheckedUpdateManyWithoutPlayerNestedInput
 }
 
 export type PlayerCreateManyInput = {
@@ -581,6 +844,22 @@ export type PlayerCreateManyInput = {
   identityDoc?: string | null
   birthCert?: string | null
   status?: $Enums.PlayerStatus
+  paymentStatus?: $Enums.PaymentStatus
+  bordereauUrl?: string | null
+  sentToLinabAt?: Date | string | null
+  forwardedToTreasurerAt?: Date | string | null
+  createdById?: string | null
+  createdByName?: string | null
+  submittedById?: string | null
+  submittedByName?: string | null
+  provinceApprovedById?: string | null
+  provinceApprovedByName?: string | null
+  forwardedById?: string | null
+  forwardedByName?: string | null
+  paymentById?: string | null
+  paymentByName?: string | null
+  licensedById?: string | null
+  licensedByName?: string | null
   clubId: string
   licenseId?: string | null
   createdAt?: Date | string
@@ -605,6 +884,22 @@ export type PlayerUpdateManyMutationInput = {
   identityDoc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthCert?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumPlayerStatusFieldUpdateOperationsInput | $Enums.PlayerStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  bordereauUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sentToLinabAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  forwardedToTreasurerAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provinceApprovedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provinceApprovedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  forwardedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  forwardedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licensedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licensedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   licenseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -628,6 +923,22 @@ export type PlayerUncheckedUpdateManyInput = {
   identityDoc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthCert?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumPlayerStatusFieldUpdateOperationsInput | $Enums.PlayerStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  bordereauUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sentToLinabAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  forwardedToTreasurerAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provinceApprovedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provinceApprovedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  forwardedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  forwardedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licensedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licensedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clubId?: Prisma.StringFieldUpdateOperationsInput | string
   licenseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -642,6 +953,11 @@ export type PlayerListRelationFilter = {
 
 export type PlayerOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type PlayerScalarRelationFilter = {
+  is?: Prisma.PlayerWhereInput
+  isNot?: Prisma.PlayerWhereInput
 }
 
 export type PlayerCountOrderByAggregateInput = {
@@ -662,6 +978,22 @@ export type PlayerCountOrderByAggregateInput = {
   identityDoc?: Prisma.SortOrder
   birthCert?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  paymentStatus?: Prisma.SortOrder
+  bordereauUrl?: Prisma.SortOrder
+  sentToLinabAt?: Prisma.SortOrder
+  forwardedToTreasurerAt?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
+  createdByName?: Prisma.SortOrder
+  submittedById?: Prisma.SortOrder
+  submittedByName?: Prisma.SortOrder
+  provinceApprovedById?: Prisma.SortOrder
+  provinceApprovedByName?: Prisma.SortOrder
+  forwardedById?: Prisma.SortOrder
+  forwardedByName?: Prisma.SortOrder
+  paymentById?: Prisma.SortOrder
+  paymentByName?: Prisma.SortOrder
+  licensedById?: Prisma.SortOrder
+  licensedByName?: Prisma.SortOrder
   clubId?: Prisma.SortOrder
   licenseId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -691,6 +1023,22 @@ export type PlayerMaxOrderByAggregateInput = {
   identityDoc?: Prisma.SortOrder
   birthCert?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  paymentStatus?: Prisma.SortOrder
+  bordereauUrl?: Prisma.SortOrder
+  sentToLinabAt?: Prisma.SortOrder
+  forwardedToTreasurerAt?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
+  createdByName?: Prisma.SortOrder
+  submittedById?: Prisma.SortOrder
+  submittedByName?: Prisma.SortOrder
+  provinceApprovedById?: Prisma.SortOrder
+  provinceApprovedByName?: Prisma.SortOrder
+  forwardedById?: Prisma.SortOrder
+  forwardedByName?: Prisma.SortOrder
+  paymentById?: Prisma.SortOrder
+  paymentByName?: Prisma.SortOrder
+  licensedById?: Prisma.SortOrder
+  licensedByName?: Prisma.SortOrder
   clubId?: Prisma.SortOrder
   licenseId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -715,6 +1063,22 @@ export type PlayerMinOrderByAggregateInput = {
   identityDoc?: Prisma.SortOrder
   birthCert?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  paymentStatus?: Prisma.SortOrder
+  bordereauUrl?: Prisma.SortOrder
+  sentToLinabAt?: Prisma.SortOrder
+  forwardedToTreasurerAt?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
+  createdByName?: Prisma.SortOrder
+  submittedById?: Prisma.SortOrder
+  submittedByName?: Prisma.SortOrder
+  provinceApprovedById?: Prisma.SortOrder
+  provinceApprovedByName?: Prisma.SortOrder
+  forwardedById?: Prisma.SortOrder
+  forwardedByName?: Prisma.SortOrder
+  paymentById?: Prisma.SortOrder
+  paymentByName?: Prisma.SortOrder
+  licensedById?: Prisma.SortOrder
+  licensedByName?: Prisma.SortOrder
   clubId?: Prisma.SortOrder
   licenseId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -724,11 +1088,6 @@ export type PlayerMinOrderByAggregateInput = {
 export type PlayerSumOrderByAggregateInput = {
   height?: Prisma.SortOrder
   weight?: Prisma.SortOrder
-}
-
-export type PlayerScalarRelationFilter = {
-  is?: Prisma.PlayerWhereInput
-  isNot?: Prisma.PlayerWhereInput
 }
 
 export type PlayerCreateNestedManyWithoutClubInput = {
@@ -773,6 +1132,20 @@ export type PlayerUncheckedUpdateManyWithoutClubNestedInput = {
   deleteMany?: Prisma.PlayerScalarWhereInput | Prisma.PlayerScalarWhereInput[]
 }
 
+export type PlayerCreateNestedOneWithoutMatchStatsInput = {
+  create?: Prisma.XOR<Prisma.PlayerCreateWithoutMatchStatsInput, Prisma.PlayerUncheckedCreateWithoutMatchStatsInput>
+  connectOrCreate?: Prisma.PlayerCreateOrConnectWithoutMatchStatsInput
+  connect?: Prisma.PlayerWhereUniqueInput
+}
+
+export type PlayerUpdateOneRequiredWithoutMatchStatsNestedInput = {
+  create?: Prisma.XOR<Prisma.PlayerCreateWithoutMatchStatsInput, Prisma.PlayerUncheckedCreateWithoutMatchStatsInput>
+  connectOrCreate?: Prisma.PlayerCreateOrConnectWithoutMatchStatsInput
+  upsert?: Prisma.PlayerUpsertWithoutMatchStatsInput
+  connect?: Prisma.PlayerWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PlayerUpdateToOneWithWhereWithoutMatchStatsInput, Prisma.PlayerUpdateWithoutMatchStatsInput>, Prisma.PlayerUncheckedUpdateWithoutMatchStatsInput>
+}
+
 export type NullableDateTimeFieldUpdateOperationsInput = {
   set?: Date | string | null
 }
@@ -787,6 +1160,10 @@ export type NullableFloatFieldUpdateOperationsInput = {
 
 export type EnumPlayerStatusFieldUpdateOperationsInput = {
   set?: $Enums.PlayerStatus
+}
+
+export type EnumPaymentStatusFieldUpdateOperationsInput = {
+  set?: $Enums.PaymentStatus
 }
 
 export type PlayerCreateNestedOneWithoutLicenseInput = {
@@ -821,10 +1198,27 @@ export type PlayerCreateWithoutClubInput = {
   identityDoc?: string | null
   birthCert?: string | null
   status?: $Enums.PlayerStatus
+  paymentStatus?: $Enums.PaymentStatus
+  bordereauUrl?: string | null
+  sentToLinabAt?: Date | string | null
+  forwardedToTreasurerAt?: Date | string | null
+  createdById?: string | null
+  createdByName?: string | null
+  submittedById?: string | null
+  submittedByName?: string | null
+  provinceApprovedById?: string | null
+  provinceApprovedByName?: string | null
+  forwardedById?: string | null
+  forwardedByName?: string | null
+  paymentById?: string | null
+  paymentByName?: string | null
+  licensedById?: string | null
+  licensedByName?: string | null
   licenseId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   license?: Prisma.LicenseCreateNestedOneWithoutPlayerInput
+  matchStats?: Prisma.PlayerMatchStatsCreateNestedManyWithoutPlayerInput
 }
 
 export type PlayerUncheckedCreateWithoutClubInput = {
@@ -845,10 +1239,27 @@ export type PlayerUncheckedCreateWithoutClubInput = {
   identityDoc?: string | null
   birthCert?: string | null
   status?: $Enums.PlayerStatus
+  paymentStatus?: $Enums.PaymentStatus
+  bordereauUrl?: string | null
+  sentToLinabAt?: Date | string | null
+  forwardedToTreasurerAt?: Date | string | null
+  createdById?: string | null
+  createdByName?: string | null
+  submittedById?: string | null
+  submittedByName?: string | null
+  provinceApprovedById?: string | null
+  provinceApprovedByName?: string | null
+  forwardedById?: string | null
+  forwardedByName?: string | null
+  paymentById?: string | null
+  paymentByName?: string | null
+  licensedById?: string | null
+  licensedByName?: string | null
   licenseId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   license?: Prisma.LicenseUncheckedCreateNestedOneWithoutPlayerInput
+  matchStats?: Prisma.PlayerMatchStatsUncheckedCreateNestedManyWithoutPlayerInput
 }
 
 export type PlayerCreateOrConnectWithoutClubInput = {
@@ -898,10 +1309,206 @@ export type PlayerScalarWhereInput = {
   identityDoc?: Prisma.StringNullableFilter<"Player"> | string | null
   birthCert?: Prisma.StringNullableFilter<"Player"> | string | null
   status?: Prisma.EnumPlayerStatusFilter<"Player"> | $Enums.PlayerStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFilter<"Player"> | $Enums.PaymentStatus
+  bordereauUrl?: Prisma.StringNullableFilter<"Player"> | string | null
+  sentToLinabAt?: Prisma.DateTimeNullableFilter<"Player"> | Date | string | null
+  forwardedToTreasurerAt?: Prisma.DateTimeNullableFilter<"Player"> | Date | string | null
+  createdById?: Prisma.StringNullableFilter<"Player"> | string | null
+  createdByName?: Prisma.StringNullableFilter<"Player"> | string | null
+  submittedById?: Prisma.StringNullableFilter<"Player"> | string | null
+  submittedByName?: Prisma.StringNullableFilter<"Player"> | string | null
+  provinceApprovedById?: Prisma.StringNullableFilter<"Player"> | string | null
+  provinceApprovedByName?: Prisma.StringNullableFilter<"Player"> | string | null
+  forwardedById?: Prisma.StringNullableFilter<"Player"> | string | null
+  forwardedByName?: Prisma.StringNullableFilter<"Player"> | string | null
+  paymentById?: Prisma.StringNullableFilter<"Player"> | string | null
+  paymentByName?: Prisma.StringNullableFilter<"Player"> | string | null
+  licensedById?: Prisma.StringNullableFilter<"Player"> | string | null
+  licensedByName?: Prisma.StringNullableFilter<"Player"> | string | null
   clubId?: Prisma.StringFilter<"Player"> | string
   licenseId?: Prisma.StringNullableFilter<"Player"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Player"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Player"> | Date | string
+}
+
+export type PlayerCreateWithoutMatchStatsInput = {
+  id?: string
+  immatriculation?: string | null
+  firstName: string
+  lastName: string
+  dateOfBirth: Date | string
+  nationality?: string
+  category?: string | null
+  qualificationDate?: Date | string | null
+  phone?: string | null
+  email?: string | null
+  position?: string | null
+  height?: number | null
+  weight?: number | null
+  photoUrl?: string | null
+  identityDoc?: string | null
+  birthCert?: string | null
+  status?: $Enums.PlayerStatus
+  paymentStatus?: $Enums.PaymentStatus
+  bordereauUrl?: string | null
+  sentToLinabAt?: Date | string | null
+  forwardedToTreasurerAt?: Date | string | null
+  createdById?: string | null
+  createdByName?: string | null
+  submittedById?: string | null
+  submittedByName?: string | null
+  provinceApprovedById?: string | null
+  provinceApprovedByName?: string | null
+  forwardedById?: string | null
+  forwardedByName?: string | null
+  paymentById?: string | null
+  paymentByName?: string | null
+  licensedById?: string | null
+  licensedByName?: string | null
+  licenseId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  club: Prisma.ClubCreateNestedOneWithoutPlayersInput
+  license?: Prisma.LicenseCreateNestedOneWithoutPlayerInput
+}
+
+export type PlayerUncheckedCreateWithoutMatchStatsInput = {
+  id?: string
+  immatriculation?: string | null
+  firstName: string
+  lastName: string
+  dateOfBirth: Date | string
+  nationality?: string
+  category?: string | null
+  qualificationDate?: Date | string | null
+  phone?: string | null
+  email?: string | null
+  position?: string | null
+  height?: number | null
+  weight?: number | null
+  photoUrl?: string | null
+  identityDoc?: string | null
+  birthCert?: string | null
+  status?: $Enums.PlayerStatus
+  paymentStatus?: $Enums.PaymentStatus
+  bordereauUrl?: string | null
+  sentToLinabAt?: Date | string | null
+  forwardedToTreasurerAt?: Date | string | null
+  createdById?: string | null
+  createdByName?: string | null
+  submittedById?: string | null
+  submittedByName?: string | null
+  provinceApprovedById?: string | null
+  provinceApprovedByName?: string | null
+  forwardedById?: string | null
+  forwardedByName?: string | null
+  paymentById?: string | null
+  paymentByName?: string | null
+  licensedById?: string | null
+  licensedByName?: string | null
+  clubId: string
+  licenseId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  license?: Prisma.LicenseUncheckedCreateNestedOneWithoutPlayerInput
+}
+
+export type PlayerCreateOrConnectWithoutMatchStatsInput = {
+  where: Prisma.PlayerWhereUniqueInput
+  create: Prisma.XOR<Prisma.PlayerCreateWithoutMatchStatsInput, Prisma.PlayerUncheckedCreateWithoutMatchStatsInput>
+}
+
+export type PlayerUpsertWithoutMatchStatsInput = {
+  update: Prisma.XOR<Prisma.PlayerUpdateWithoutMatchStatsInput, Prisma.PlayerUncheckedUpdateWithoutMatchStatsInput>
+  create: Prisma.XOR<Prisma.PlayerCreateWithoutMatchStatsInput, Prisma.PlayerUncheckedCreateWithoutMatchStatsInput>
+  where?: Prisma.PlayerWhereInput
+}
+
+export type PlayerUpdateToOneWithWhereWithoutMatchStatsInput = {
+  where?: Prisma.PlayerWhereInput
+  data: Prisma.XOR<Prisma.PlayerUpdateWithoutMatchStatsInput, Prisma.PlayerUncheckedUpdateWithoutMatchStatsInput>
+}
+
+export type PlayerUpdateWithoutMatchStatsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  immatriculation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  dateOfBirth?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  nationality?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  qualificationDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  height?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  weight?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  identityDoc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthCert?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumPlayerStatusFieldUpdateOperationsInput | $Enums.PlayerStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  bordereauUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sentToLinabAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  forwardedToTreasurerAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provinceApprovedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provinceApprovedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  forwardedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  forwardedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licensedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licensedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licenseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  club?: Prisma.ClubUpdateOneRequiredWithoutPlayersNestedInput
+  license?: Prisma.LicenseUpdateOneWithoutPlayerNestedInput
+}
+
+export type PlayerUncheckedUpdateWithoutMatchStatsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  immatriculation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  dateOfBirth?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  nationality?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  qualificationDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  height?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  weight?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  identityDoc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthCert?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumPlayerStatusFieldUpdateOperationsInput | $Enums.PlayerStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  bordereauUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sentToLinabAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  forwardedToTreasurerAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provinceApprovedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provinceApprovedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  forwardedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  forwardedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licensedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licensedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clubId?: Prisma.StringFieldUpdateOperationsInput | string
+  licenseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  license?: Prisma.LicenseUncheckedUpdateOneWithoutPlayerNestedInput
 }
 
 export type PlayerCreateWithoutLicenseInput = {
@@ -922,10 +1529,27 @@ export type PlayerCreateWithoutLicenseInput = {
   identityDoc?: string | null
   birthCert?: string | null
   status?: $Enums.PlayerStatus
+  paymentStatus?: $Enums.PaymentStatus
+  bordereauUrl?: string | null
+  sentToLinabAt?: Date | string | null
+  forwardedToTreasurerAt?: Date | string | null
+  createdById?: string | null
+  createdByName?: string | null
+  submittedById?: string | null
+  submittedByName?: string | null
+  provinceApprovedById?: string | null
+  provinceApprovedByName?: string | null
+  forwardedById?: string | null
+  forwardedByName?: string | null
+  paymentById?: string | null
+  paymentByName?: string | null
+  licensedById?: string | null
+  licensedByName?: string | null
   licenseId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   club: Prisma.ClubCreateNestedOneWithoutPlayersInput
+  matchStats?: Prisma.PlayerMatchStatsCreateNestedManyWithoutPlayerInput
 }
 
 export type PlayerUncheckedCreateWithoutLicenseInput = {
@@ -946,10 +1570,27 @@ export type PlayerUncheckedCreateWithoutLicenseInput = {
   identityDoc?: string | null
   birthCert?: string | null
   status?: $Enums.PlayerStatus
+  paymentStatus?: $Enums.PaymentStatus
+  bordereauUrl?: string | null
+  sentToLinabAt?: Date | string | null
+  forwardedToTreasurerAt?: Date | string | null
+  createdById?: string | null
+  createdByName?: string | null
+  submittedById?: string | null
+  submittedByName?: string | null
+  provinceApprovedById?: string | null
+  provinceApprovedByName?: string | null
+  forwardedById?: string | null
+  forwardedByName?: string | null
+  paymentById?: string | null
+  paymentByName?: string | null
+  licensedById?: string | null
+  licensedByName?: string | null
   clubId: string
   licenseId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  matchStats?: Prisma.PlayerMatchStatsUncheckedCreateNestedManyWithoutPlayerInput
 }
 
 export type PlayerCreateOrConnectWithoutLicenseInput = {
@@ -986,10 +1627,27 @@ export type PlayerUpdateWithoutLicenseInput = {
   identityDoc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthCert?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumPlayerStatusFieldUpdateOperationsInput | $Enums.PlayerStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  bordereauUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sentToLinabAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  forwardedToTreasurerAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provinceApprovedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provinceApprovedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  forwardedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  forwardedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licensedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licensedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   licenseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   club?: Prisma.ClubUpdateOneRequiredWithoutPlayersNestedInput
+  matchStats?: Prisma.PlayerMatchStatsUpdateManyWithoutPlayerNestedInput
 }
 
 export type PlayerUncheckedUpdateWithoutLicenseInput = {
@@ -1010,10 +1668,27 @@ export type PlayerUncheckedUpdateWithoutLicenseInput = {
   identityDoc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthCert?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumPlayerStatusFieldUpdateOperationsInput | $Enums.PlayerStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  bordereauUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sentToLinabAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  forwardedToTreasurerAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provinceApprovedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provinceApprovedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  forwardedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  forwardedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licensedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licensedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clubId?: Prisma.StringFieldUpdateOperationsInput | string
   licenseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  matchStats?: Prisma.PlayerMatchStatsUncheckedUpdateManyWithoutPlayerNestedInput
 }
 
 export type PlayerCreateManyClubInput = {
@@ -1034,6 +1709,22 @@ export type PlayerCreateManyClubInput = {
   identityDoc?: string | null
   birthCert?: string | null
   status?: $Enums.PlayerStatus
+  paymentStatus?: $Enums.PaymentStatus
+  bordereauUrl?: string | null
+  sentToLinabAt?: Date | string | null
+  forwardedToTreasurerAt?: Date | string | null
+  createdById?: string | null
+  createdByName?: string | null
+  submittedById?: string | null
+  submittedByName?: string | null
+  provinceApprovedById?: string | null
+  provinceApprovedByName?: string | null
+  forwardedById?: string | null
+  forwardedByName?: string | null
+  paymentById?: string | null
+  paymentByName?: string | null
+  licensedById?: string | null
+  licensedByName?: string | null
   licenseId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1057,10 +1748,27 @@ export type PlayerUpdateWithoutClubInput = {
   identityDoc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthCert?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumPlayerStatusFieldUpdateOperationsInput | $Enums.PlayerStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  bordereauUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sentToLinabAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  forwardedToTreasurerAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provinceApprovedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provinceApprovedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  forwardedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  forwardedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licensedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licensedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   licenseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   license?: Prisma.LicenseUpdateOneWithoutPlayerNestedInput
+  matchStats?: Prisma.PlayerMatchStatsUpdateManyWithoutPlayerNestedInput
 }
 
 export type PlayerUncheckedUpdateWithoutClubInput = {
@@ -1081,10 +1789,27 @@ export type PlayerUncheckedUpdateWithoutClubInput = {
   identityDoc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthCert?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumPlayerStatusFieldUpdateOperationsInput | $Enums.PlayerStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  bordereauUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sentToLinabAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  forwardedToTreasurerAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provinceApprovedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provinceApprovedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  forwardedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  forwardedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licensedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licensedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   licenseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   license?: Prisma.LicenseUncheckedUpdateOneWithoutPlayerNestedInput
+  matchStats?: Prisma.PlayerMatchStatsUncheckedUpdateManyWithoutPlayerNestedInput
 }
 
 export type PlayerUncheckedUpdateManyWithoutClubInput = {
@@ -1105,11 +1830,56 @@ export type PlayerUncheckedUpdateManyWithoutClubInput = {
   identityDoc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthCert?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumPlayerStatusFieldUpdateOperationsInput | $Enums.PlayerStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  bordereauUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sentToLinabAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  forwardedToTreasurerAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provinceApprovedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provinceApprovedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  forwardedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  forwardedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licensedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licensedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   licenseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+
+/**
+ * Count Type PlayerCountOutputType
+ */
+
+export type PlayerCountOutputType = {
+  matchStats: number
+}
+
+export type PlayerCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  matchStats?: boolean | PlayerCountOutputTypeCountMatchStatsArgs
+}
+
+/**
+ * PlayerCountOutputType without action
+ */
+export type PlayerCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PlayerCountOutputType
+   */
+  select?: Prisma.PlayerCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * PlayerCountOutputType without action
+ */
+export type PlayerCountOutputTypeCountMatchStatsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PlayerMatchStatsWhereInput
+}
 
 
 export type PlayerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1130,12 +1900,30 @@ export type PlayerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   identityDoc?: boolean
   birthCert?: boolean
   status?: boolean
+  paymentStatus?: boolean
+  bordereauUrl?: boolean
+  sentToLinabAt?: boolean
+  forwardedToTreasurerAt?: boolean
+  createdById?: boolean
+  createdByName?: boolean
+  submittedById?: boolean
+  submittedByName?: boolean
+  provinceApprovedById?: boolean
+  provinceApprovedByName?: boolean
+  forwardedById?: boolean
+  forwardedByName?: boolean
+  paymentById?: boolean
+  paymentByName?: boolean
+  licensedById?: boolean
+  licensedByName?: boolean
   clubId?: boolean
   licenseId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   club?: boolean | Prisma.ClubDefaultArgs<ExtArgs>
   license?: boolean | Prisma.Player$licenseArgs<ExtArgs>
+  matchStats?: boolean | Prisma.Player$matchStatsArgs<ExtArgs>
+  _count?: boolean | Prisma.PlayerCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["player"]>
 
 export type PlayerSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1156,6 +1944,22 @@ export type PlayerSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   identityDoc?: boolean
   birthCert?: boolean
   status?: boolean
+  paymentStatus?: boolean
+  bordereauUrl?: boolean
+  sentToLinabAt?: boolean
+  forwardedToTreasurerAt?: boolean
+  createdById?: boolean
+  createdByName?: boolean
+  submittedById?: boolean
+  submittedByName?: boolean
+  provinceApprovedById?: boolean
+  provinceApprovedByName?: boolean
+  forwardedById?: boolean
+  forwardedByName?: boolean
+  paymentById?: boolean
+  paymentByName?: boolean
+  licensedById?: boolean
+  licensedByName?: boolean
   clubId?: boolean
   licenseId?: boolean
   createdAt?: boolean
@@ -1181,6 +1985,22 @@ export type PlayerSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   identityDoc?: boolean
   birthCert?: boolean
   status?: boolean
+  paymentStatus?: boolean
+  bordereauUrl?: boolean
+  sentToLinabAt?: boolean
+  forwardedToTreasurerAt?: boolean
+  createdById?: boolean
+  createdByName?: boolean
+  submittedById?: boolean
+  submittedByName?: boolean
+  provinceApprovedById?: boolean
+  provinceApprovedByName?: boolean
+  forwardedById?: boolean
+  forwardedByName?: boolean
+  paymentById?: boolean
+  paymentByName?: boolean
+  licensedById?: boolean
+  licensedByName?: boolean
   clubId?: boolean
   licenseId?: boolean
   createdAt?: boolean
@@ -1206,16 +2026,34 @@ export type PlayerSelectScalar = {
   identityDoc?: boolean
   birthCert?: boolean
   status?: boolean
+  paymentStatus?: boolean
+  bordereauUrl?: boolean
+  sentToLinabAt?: boolean
+  forwardedToTreasurerAt?: boolean
+  createdById?: boolean
+  createdByName?: boolean
+  submittedById?: boolean
+  submittedByName?: boolean
+  provinceApprovedById?: boolean
+  provinceApprovedByName?: boolean
+  forwardedById?: boolean
+  forwardedByName?: boolean
+  paymentById?: boolean
+  paymentByName?: boolean
+  licensedById?: boolean
+  licensedByName?: boolean
   clubId?: boolean
   licenseId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type PlayerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "immatriculation" | "firstName" | "lastName" | "dateOfBirth" | "nationality" | "category" | "qualificationDate" | "phone" | "email" | "position" | "height" | "weight" | "photoUrl" | "identityDoc" | "birthCert" | "status" | "clubId" | "licenseId" | "createdAt" | "updatedAt", ExtArgs["result"]["player"]>
+export type PlayerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "immatriculation" | "firstName" | "lastName" | "dateOfBirth" | "nationality" | "category" | "qualificationDate" | "phone" | "email" | "position" | "height" | "weight" | "photoUrl" | "identityDoc" | "birthCert" | "status" | "paymentStatus" | "bordereauUrl" | "sentToLinabAt" | "forwardedToTreasurerAt" | "createdById" | "createdByName" | "submittedById" | "submittedByName" | "provinceApprovedById" | "provinceApprovedByName" | "forwardedById" | "forwardedByName" | "paymentById" | "paymentByName" | "licensedById" | "licensedByName" | "clubId" | "licenseId" | "createdAt" | "updatedAt", ExtArgs["result"]["player"]>
 export type PlayerInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   club?: boolean | Prisma.ClubDefaultArgs<ExtArgs>
   license?: boolean | Prisma.Player$licenseArgs<ExtArgs>
+  matchStats?: boolean | Prisma.Player$matchStatsArgs<ExtArgs>
+  _count?: boolean | Prisma.PlayerCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type PlayerIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   club?: boolean | Prisma.ClubDefaultArgs<ExtArgs>
@@ -1229,6 +2067,7 @@ export type $PlayerPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
   objects: {
     club: Prisma.$ClubPayload<ExtArgs>
     license: Prisma.$LicensePayload<ExtArgs> | null
+    matchStats: Prisma.$PlayerMatchStatsPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1248,6 +2087,22 @@ export type $PlayerPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     identityDoc: string | null
     birthCert: string | null
     status: $Enums.PlayerStatus
+    paymentStatus: $Enums.PaymentStatus
+    bordereauUrl: string | null
+    sentToLinabAt: Date | null
+    forwardedToTreasurerAt: Date | null
+    createdById: string | null
+    createdByName: string | null
+    submittedById: string | null
+    submittedByName: string | null
+    provinceApprovedById: string | null
+    provinceApprovedByName: string | null
+    forwardedById: string | null
+    forwardedByName: string | null
+    paymentById: string | null
+    paymentByName: string | null
+    licensedById: string | null
+    licensedByName: string | null
     clubId: string
     licenseId: string | null
     createdAt: Date
@@ -1648,6 +2503,7 @@ export interface Prisma__PlayerClient<T, Null = never, ExtArgs extends runtime.T
   readonly [Symbol.toStringTag]: "PrismaPromise"
   club<T extends Prisma.ClubDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ClubDefaultArgs<ExtArgs>>): Prisma.Prisma__ClubClient<runtime.Types.Result.GetResult<Prisma.$ClubPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   license<T extends Prisma.Player$licenseArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Player$licenseArgs<ExtArgs>>): Prisma.Prisma__LicenseClient<runtime.Types.Result.GetResult<Prisma.$LicensePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  matchStats<T extends Prisma.Player$matchStatsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Player$matchStatsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlayerMatchStatsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1694,6 +2550,22 @@ export interface PlayerFieldRefs {
   readonly identityDoc: Prisma.FieldRef<"Player", 'String'>
   readonly birthCert: Prisma.FieldRef<"Player", 'String'>
   readonly status: Prisma.FieldRef<"Player", 'PlayerStatus'>
+  readonly paymentStatus: Prisma.FieldRef<"Player", 'PaymentStatus'>
+  readonly bordereauUrl: Prisma.FieldRef<"Player", 'String'>
+  readonly sentToLinabAt: Prisma.FieldRef<"Player", 'DateTime'>
+  readonly forwardedToTreasurerAt: Prisma.FieldRef<"Player", 'DateTime'>
+  readonly createdById: Prisma.FieldRef<"Player", 'String'>
+  readonly createdByName: Prisma.FieldRef<"Player", 'String'>
+  readonly submittedById: Prisma.FieldRef<"Player", 'String'>
+  readonly submittedByName: Prisma.FieldRef<"Player", 'String'>
+  readonly provinceApprovedById: Prisma.FieldRef<"Player", 'String'>
+  readonly provinceApprovedByName: Prisma.FieldRef<"Player", 'String'>
+  readonly forwardedById: Prisma.FieldRef<"Player", 'String'>
+  readonly forwardedByName: Prisma.FieldRef<"Player", 'String'>
+  readonly paymentById: Prisma.FieldRef<"Player", 'String'>
+  readonly paymentByName: Prisma.FieldRef<"Player", 'String'>
+  readonly licensedById: Prisma.FieldRef<"Player", 'String'>
+  readonly licensedByName: Prisma.FieldRef<"Player", 'String'>
   readonly clubId: Prisma.FieldRef<"Player", 'String'>
   readonly licenseId: Prisma.FieldRef<"Player", 'String'>
   readonly createdAt: Prisma.FieldRef<"Player", 'DateTime'>
@@ -2115,6 +2987,30 @@ export type Player$licenseArgs<ExtArgs extends runtime.Types.Extensions.Internal
    */
   include?: Prisma.LicenseInclude<ExtArgs> | null
   where?: Prisma.LicenseWhereInput
+}
+
+/**
+ * Player.matchStats
+ */
+export type Player$matchStatsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PlayerMatchStats
+   */
+  select?: Prisma.PlayerMatchStatsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PlayerMatchStats
+   */
+  omit?: Prisma.PlayerMatchStatsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PlayerMatchStatsInclude<ExtArgs> | null
+  where?: Prisma.PlayerMatchStatsWhereInput
+  orderBy?: Prisma.PlayerMatchStatsOrderByWithRelationInput | Prisma.PlayerMatchStatsOrderByWithRelationInput[]
+  cursor?: Prisma.PlayerMatchStatsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PlayerMatchStatsScalarFieldEnum | Prisma.PlayerMatchStatsScalarFieldEnum[]
 }
 
 /**

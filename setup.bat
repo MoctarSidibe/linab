@@ -100,11 +100,12 @@ echo.
 echo Accedez a l'application : http://localhost:3000
 echo.
 echo Comptes de demo (mot de passe: admin123) :
-echo   LINAB:       admin@linab.ga
-echo   Province:    admin@est.province.ga
-echo   Club:        admin@est_001.club.ga
-echo   Federation:  admin@fegabo.ga
-echo   Super Admin: admin@super.ga
+echo   Admin Technique:  admin@linab.ga
+echo   SG:               sg@linab.ga
+echo   President:        president@linab.ga
+echo   Province:         admin@est.province.ga
+echo   Club:             admin@est.001.club.ga
+echo   Tresorier:        tresorier@linab.ga
 echo.
 echo Appuyez sur Ctrl+C pour arreter le serveur.
 echo ============================================

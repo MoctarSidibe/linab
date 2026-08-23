@@ -29,6 +29,12 @@ export type ClubMinAggregateOutputType = {
   name: string | null
   code: string | null
   dataKey: string | null
+  logoUrl: string | null
+  presidentName: string | null
+  coachName: string | null
+  presidentId: string | null
+  coachId: string | null
+  championnatId: string | null
   provinceId: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -39,6 +45,12 @@ export type ClubMaxAggregateOutputType = {
   name: string | null
   code: string | null
   dataKey: string | null
+  logoUrl: string | null
+  presidentName: string | null
+  coachName: string | null
+  presidentId: string | null
+  coachId: string | null
+  championnatId: string | null
   provinceId: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -49,6 +61,12 @@ export type ClubCountAggregateOutputType = {
   name: number
   code: number
   dataKey: number
+  logoUrl: number
+  presidentName: number
+  coachName: number
+  presidentId: number
+  coachId: number
+  championnatId: number
   provinceId: number
   createdAt: number
   updatedAt: number
@@ -61,6 +79,12 @@ export type ClubMinAggregateInputType = {
   name?: true
   code?: true
   dataKey?: true
+  logoUrl?: true
+  presidentName?: true
+  coachName?: true
+  presidentId?: true
+  coachId?: true
+  championnatId?: true
   provinceId?: true
   createdAt?: true
   updatedAt?: true
@@ -71,6 +95,12 @@ export type ClubMaxAggregateInputType = {
   name?: true
   code?: true
   dataKey?: true
+  logoUrl?: true
+  presidentName?: true
+  coachName?: true
+  presidentId?: true
+  coachId?: true
+  championnatId?: true
   provinceId?: true
   createdAt?: true
   updatedAt?: true
@@ -81,6 +111,12 @@ export type ClubCountAggregateInputType = {
   name?: true
   code?: true
   dataKey?: true
+  logoUrl?: true
+  presidentName?: true
+  coachName?: true
+  presidentId?: true
+  coachId?: true
+  championnatId?: true
   provinceId?: true
   createdAt?: true
   updatedAt?: true
@@ -164,6 +200,12 @@ export type ClubGroupByOutputType = {
   name: string
   code: string
   dataKey: string
+  logoUrl: string | null
+  presidentName: string | null
+  coachName: string | null
+  presidentId: string | null
+  coachId: string | null
+  championnatId: string | null
   provinceId: string
   createdAt: Date
   updatedAt: Date
@@ -195,12 +237,23 @@ export type ClubWhereInput = {
   name?: Prisma.StringFilter<"Club"> | string
   code?: Prisma.StringFilter<"Club"> | string
   dataKey?: Prisma.StringFilter<"Club"> | string
+  logoUrl?: Prisma.StringNullableFilter<"Club"> | string | null
+  presidentName?: Prisma.StringNullableFilter<"Club"> | string | null
+  coachName?: Prisma.StringNullableFilter<"Club"> | string | null
+  presidentId?: Prisma.StringNullableFilter<"Club"> | string | null
+  coachId?: Prisma.StringNullableFilter<"Club"> | string | null
+  championnatId?: Prisma.StringNullableFilter<"Club"> | string | null
   provinceId?: Prisma.StringFilter<"Club"> | string
   createdAt?: Prisma.DateTimeFilter<"Club"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Club"> | Date | string
   province?: Prisma.XOR<Prisma.ProvinceScalarRelationFilter, Prisma.ProvinceWhereInput>
+  president?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  coach?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  championnat?: Prisma.XOR<Prisma.ChampionnatNullableScalarRelationFilter, Prisma.ChampionnatWhereInput> | null
   players?: Prisma.PlayerListRelationFilter
   users?: Prisma.UserListRelationFilter
+  matchesAsA?: Prisma.MatchListRelationFilter
+  matchesAsB?: Prisma.MatchListRelationFilter
 }
 
 export type ClubOrderByWithRelationInput = {
@@ -208,35 +261,63 @@ export type ClubOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   code?: Prisma.SortOrder
   dataKey?: Prisma.SortOrder
+  logoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  presidentName?: Prisma.SortOrderInput | Prisma.SortOrder
+  coachName?: Prisma.SortOrderInput | Prisma.SortOrder
+  presidentId?: Prisma.SortOrderInput | Prisma.SortOrder
+  coachId?: Prisma.SortOrderInput | Prisma.SortOrder
+  championnatId?: Prisma.SortOrderInput | Prisma.SortOrder
   provinceId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   province?: Prisma.ProvinceOrderByWithRelationInput
+  president?: Prisma.UserOrderByWithRelationInput
+  coach?: Prisma.UserOrderByWithRelationInput
+  championnat?: Prisma.ChampionnatOrderByWithRelationInput
   players?: Prisma.PlayerOrderByRelationAggregateInput
   users?: Prisma.UserOrderByRelationAggregateInput
+  matchesAsA?: Prisma.MatchOrderByRelationAggregateInput
+  matchesAsB?: Prisma.MatchOrderByRelationAggregateInput
 }
 
 export type ClubWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   code?: string
+  presidentId?: string
+  coachId?: string
   AND?: Prisma.ClubWhereInput | Prisma.ClubWhereInput[]
   OR?: Prisma.ClubWhereInput[]
   NOT?: Prisma.ClubWhereInput | Prisma.ClubWhereInput[]
   name?: Prisma.StringFilter<"Club"> | string
   dataKey?: Prisma.StringFilter<"Club"> | string
+  logoUrl?: Prisma.StringNullableFilter<"Club"> | string | null
+  presidentName?: Prisma.StringNullableFilter<"Club"> | string | null
+  coachName?: Prisma.StringNullableFilter<"Club"> | string | null
+  championnatId?: Prisma.StringNullableFilter<"Club"> | string | null
   provinceId?: Prisma.StringFilter<"Club"> | string
   createdAt?: Prisma.DateTimeFilter<"Club"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Club"> | Date | string
   province?: Prisma.XOR<Prisma.ProvinceScalarRelationFilter, Prisma.ProvinceWhereInput>
+  president?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  coach?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  championnat?: Prisma.XOR<Prisma.ChampionnatNullableScalarRelationFilter, Prisma.ChampionnatWhereInput> | null
   players?: Prisma.PlayerListRelationFilter
   users?: Prisma.UserListRelationFilter
-}, "id" | "code">
+  matchesAsA?: Prisma.MatchListRelationFilter
+  matchesAsB?: Prisma.MatchListRelationFilter
+}, "id" | "code" | "presidentId" | "coachId">
 
 export type ClubOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   code?: Prisma.SortOrder
   dataKey?: Prisma.SortOrder
+  logoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  presidentName?: Prisma.SortOrderInput | Prisma.SortOrder
+  coachName?: Prisma.SortOrderInput | Prisma.SortOrder
+  presidentId?: Prisma.SortOrderInput | Prisma.SortOrder
+  coachId?: Prisma.SortOrderInput | Prisma.SortOrder
+  championnatId?: Prisma.SortOrderInput | Prisma.SortOrder
   provinceId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -253,6 +334,12 @@ export type ClubScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"Club"> | string
   code?: Prisma.StringWithAggregatesFilter<"Club"> | string
   dataKey?: Prisma.StringWithAggregatesFilter<"Club"> | string
+  logoUrl?: Prisma.StringNullableWithAggregatesFilter<"Club"> | string | null
+  presidentName?: Prisma.StringNullableWithAggregatesFilter<"Club"> | string | null
+  coachName?: Prisma.StringNullableWithAggregatesFilter<"Club"> | string | null
+  presidentId?: Prisma.StringNullableWithAggregatesFilter<"Club"> | string | null
+  coachId?: Prisma.StringNullableWithAggregatesFilter<"Club"> | string | null
+  championnatId?: Prisma.StringNullableWithAggregatesFilter<"Club"> | string | null
   provinceId?: Prisma.StringWithAggregatesFilter<"Club"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Club"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Club"> | Date | string
@@ -263,11 +350,19 @@ export type ClubCreateInput = {
   name: string
   code: string
   dataKey: string
+  logoUrl?: string | null
+  presidentName?: string | null
+  coachName?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   province: Prisma.ProvinceCreateNestedOneWithoutClubsInput
+  president?: Prisma.UserCreateNestedOneWithoutPresidedClubInput
+  coach?: Prisma.UserCreateNestedOneWithoutCoachedClubInput
+  championnat?: Prisma.ChampionnatCreateNestedOneWithoutClubsInput
   players?: Prisma.PlayerCreateNestedManyWithoutClubInput
   users?: Prisma.UserCreateNestedManyWithoutClubInput
+  matchesAsA?: Prisma.MatchCreateNestedManyWithoutClubAInput
+  matchesAsB?: Prisma.MatchCreateNestedManyWithoutClubBInput
 }
 
 export type ClubUncheckedCreateInput = {
@@ -275,11 +370,19 @@ export type ClubUncheckedCreateInput = {
   name: string
   code: string
   dataKey: string
+  logoUrl?: string | null
+  presidentName?: string | null
+  coachName?: string | null
+  presidentId?: string | null
+  coachId?: string | null
+  championnatId?: string | null
   provinceId: string
   createdAt?: Date | string
   updatedAt?: Date | string
   players?: Prisma.PlayerUncheckedCreateNestedManyWithoutClubInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutClubInput
+  matchesAsA?: Prisma.MatchUncheckedCreateNestedManyWithoutClubAInput
+  matchesAsB?: Prisma.MatchUncheckedCreateNestedManyWithoutClubBInput
 }
 
 export type ClubUpdateInput = {
@@ -287,11 +390,19 @@ export type ClubUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   dataKey?: Prisma.StringFieldUpdateOperationsInput | string
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  presidentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coachName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   province?: Prisma.ProvinceUpdateOneRequiredWithoutClubsNestedInput
+  president?: Prisma.UserUpdateOneWithoutPresidedClubNestedInput
+  coach?: Prisma.UserUpdateOneWithoutCoachedClubNestedInput
+  championnat?: Prisma.ChampionnatUpdateOneWithoutClubsNestedInput
   players?: Prisma.PlayerUpdateManyWithoutClubNestedInput
   users?: Prisma.UserUpdateManyWithoutClubNestedInput
+  matchesAsA?: Prisma.MatchUpdateManyWithoutClubANestedInput
+  matchesAsB?: Prisma.MatchUpdateManyWithoutClubBNestedInput
 }
 
 export type ClubUncheckedUpdateInput = {
@@ -299,11 +410,19 @@ export type ClubUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   dataKey?: Prisma.StringFieldUpdateOperationsInput | string
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  presidentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coachName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  presidentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coachId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  championnatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   provinceId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   players?: Prisma.PlayerUncheckedUpdateManyWithoutClubNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutClubNestedInput
+  matchesAsA?: Prisma.MatchUncheckedUpdateManyWithoutClubANestedInput
+  matchesAsB?: Prisma.MatchUncheckedUpdateManyWithoutClubBNestedInput
 }
 
 export type ClubCreateManyInput = {
@@ -311,6 +430,12 @@ export type ClubCreateManyInput = {
   name: string
   code: string
   dataKey: string
+  logoUrl?: string | null
+  presidentName?: string | null
+  coachName?: string | null
+  presidentId?: string | null
+  coachId?: string | null
+  championnatId?: string | null
   provinceId: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -321,6 +446,9 @@ export type ClubUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   dataKey?: Prisma.StringFieldUpdateOperationsInput | string
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  presidentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coachName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -330,6 +458,12 @@ export type ClubUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   dataKey?: Prisma.StringFieldUpdateOperationsInput | string
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  presidentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coachName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  presidentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coachId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  championnatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   provinceId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -350,6 +484,12 @@ export type ClubCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   code?: Prisma.SortOrder
   dataKey?: Prisma.SortOrder
+  logoUrl?: Prisma.SortOrder
+  presidentName?: Prisma.SortOrder
+  coachName?: Prisma.SortOrder
+  presidentId?: Prisma.SortOrder
+  coachId?: Prisma.SortOrder
+  championnatId?: Prisma.SortOrder
   provinceId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -360,6 +500,12 @@ export type ClubMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   code?: Prisma.SortOrder
   dataKey?: Prisma.SortOrder
+  logoUrl?: Prisma.SortOrder
+  presidentName?: Prisma.SortOrder
+  coachName?: Prisma.SortOrder
+  presidentId?: Prisma.SortOrder
+  coachId?: Prisma.SortOrder
+  championnatId?: Prisma.SortOrder
   provinceId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -370,6 +516,12 @@ export type ClubMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   code?: Prisma.SortOrder
   dataKey?: Prisma.SortOrder
+  logoUrl?: Prisma.SortOrder
+  presidentName?: Prisma.SortOrder
+  coachName?: Prisma.SortOrder
+  presidentId?: Prisma.SortOrder
+  coachId?: Prisma.SortOrder
+  championnatId?: Prisma.SortOrder
   provinceId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -427,9 +579,107 @@ export type ClubUncheckedUpdateManyWithoutProvinceNestedInput = {
   deleteMany?: Prisma.ClubScalarWhereInput | Prisma.ClubScalarWhereInput[]
 }
 
+export type ClubCreateNestedManyWithoutChampionnatInput = {
+  create?: Prisma.XOR<Prisma.ClubCreateWithoutChampionnatInput, Prisma.ClubUncheckedCreateWithoutChampionnatInput> | Prisma.ClubCreateWithoutChampionnatInput[] | Prisma.ClubUncheckedCreateWithoutChampionnatInput[]
+  connectOrCreate?: Prisma.ClubCreateOrConnectWithoutChampionnatInput | Prisma.ClubCreateOrConnectWithoutChampionnatInput[]
+  createMany?: Prisma.ClubCreateManyChampionnatInputEnvelope
+  connect?: Prisma.ClubWhereUniqueInput | Prisma.ClubWhereUniqueInput[]
+}
+
+export type ClubUncheckedCreateNestedManyWithoutChampionnatInput = {
+  create?: Prisma.XOR<Prisma.ClubCreateWithoutChampionnatInput, Prisma.ClubUncheckedCreateWithoutChampionnatInput> | Prisma.ClubCreateWithoutChampionnatInput[] | Prisma.ClubUncheckedCreateWithoutChampionnatInput[]
+  connectOrCreate?: Prisma.ClubCreateOrConnectWithoutChampionnatInput | Prisma.ClubCreateOrConnectWithoutChampionnatInput[]
+  createMany?: Prisma.ClubCreateManyChampionnatInputEnvelope
+  connect?: Prisma.ClubWhereUniqueInput | Prisma.ClubWhereUniqueInput[]
+}
+
+export type ClubUpdateManyWithoutChampionnatNestedInput = {
+  create?: Prisma.XOR<Prisma.ClubCreateWithoutChampionnatInput, Prisma.ClubUncheckedCreateWithoutChampionnatInput> | Prisma.ClubCreateWithoutChampionnatInput[] | Prisma.ClubUncheckedCreateWithoutChampionnatInput[]
+  connectOrCreate?: Prisma.ClubCreateOrConnectWithoutChampionnatInput | Prisma.ClubCreateOrConnectWithoutChampionnatInput[]
+  upsert?: Prisma.ClubUpsertWithWhereUniqueWithoutChampionnatInput | Prisma.ClubUpsertWithWhereUniqueWithoutChampionnatInput[]
+  createMany?: Prisma.ClubCreateManyChampionnatInputEnvelope
+  set?: Prisma.ClubWhereUniqueInput | Prisma.ClubWhereUniqueInput[]
+  disconnect?: Prisma.ClubWhereUniqueInput | Prisma.ClubWhereUniqueInput[]
+  delete?: Prisma.ClubWhereUniqueInput | Prisma.ClubWhereUniqueInput[]
+  connect?: Prisma.ClubWhereUniqueInput | Prisma.ClubWhereUniqueInput[]
+  update?: Prisma.ClubUpdateWithWhereUniqueWithoutChampionnatInput | Prisma.ClubUpdateWithWhereUniqueWithoutChampionnatInput[]
+  updateMany?: Prisma.ClubUpdateManyWithWhereWithoutChampionnatInput | Prisma.ClubUpdateManyWithWhereWithoutChampionnatInput[]
+  deleteMany?: Prisma.ClubScalarWhereInput | Prisma.ClubScalarWhereInput[]
+}
+
+export type ClubUncheckedUpdateManyWithoutChampionnatNestedInput = {
+  create?: Prisma.XOR<Prisma.ClubCreateWithoutChampionnatInput, Prisma.ClubUncheckedCreateWithoutChampionnatInput> | Prisma.ClubCreateWithoutChampionnatInput[] | Prisma.ClubUncheckedCreateWithoutChampionnatInput[]
+  connectOrCreate?: Prisma.ClubCreateOrConnectWithoutChampionnatInput | Prisma.ClubCreateOrConnectWithoutChampionnatInput[]
+  upsert?: Prisma.ClubUpsertWithWhereUniqueWithoutChampionnatInput | Prisma.ClubUpsertWithWhereUniqueWithoutChampionnatInput[]
+  createMany?: Prisma.ClubCreateManyChampionnatInputEnvelope
+  set?: Prisma.ClubWhereUniqueInput | Prisma.ClubWhereUniqueInput[]
+  disconnect?: Prisma.ClubWhereUniqueInput | Prisma.ClubWhereUniqueInput[]
+  delete?: Prisma.ClubWhereUniqueInput | Prisma.ClubWhereUniqueInput[]
+  connect?: Prisma.ClubWhereUniqueInput | Prisma.ClubWhereUniqueInput[]
+  update?: Prisma.ClubUpdateWithWhereUniqueWithoutChampionnatInput | Prisma.ClubUpdateWithWhereUniqueWithoutChampionnatInput[]
+  updateMany?: Prisma.ClubUpdateManyWithWhereWithoutChampionnatInput | Prisma.ClubUpdateManyWithWhereWithoutChampionnatInput[]
+  deleteMany?: Prisma.ClubScalarWhereInput | Prisma.ClubScalarWhereInput[]
+}
+
+export type ClubCreateNestedOneWithoutMatchesAsAInput = {
+  create?: Prisma.XOR<Prisma.ClubCreateWithoutMatchesAsAInput, Prisma.ClubUncheckedCreateWithoutMatchesAsAInput>
+  connectOrCreate?: Prisma.ClubCreateOrConnectWithoutMatchesAsAInput
+  connect?: Prisma.ClubWhereUniqueInput
+}
+
+export type ClubCreateNestedOneWithoutMatchesAsBInput = {
+  create?: Prisma.XOR<Prisma.ClubCreateWithoutMatchesAsBInput, Prisma.ClubUncheckedCreateWithoutMatchesAsBInput>
+  connectOrCreate?: Prisma.ClubCreateOrConnectWithoutMatchesAsBInput
+  connect?: Prisma.ClubWhereUniqueInput
+}
+
+export type ClubUpdateOneWithoutMatchesAsANestedInput = {
+  create?: Prisma.XOR<Prisma.ClubCreateWithoutMatchesAsAInput, Prisma.ClubUncheckedCreateWithoutMatchesAsAInput>
+  connectOrCreate?: Prisma.ClubCreateOrConnectWithoutMatchesAsAInput
+  upsert?: Prisma.ClubUpsertWithoutMatchesAsAInput
+  disconnect?: Prisma.ClubWhereInput | boolean
+  delete?: Prisma.ClubWhereInput | boolean
+  connect?: Prisma.ClubWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ClubUpdateToOneWithWhereWithoutMatchesAsAInput, Prisma.ClubUpdateWithoutMatchesAsAInput>, Prisma.ClubUncheckedUpdateWithoutMatchesAsAInput>
+}
+
+export type ClubUpdateOneWithoutMatchesAsBNestedInput = {
+  create?: Prisma.XOR<Prisma.ClubCreateWithoutMatchesAsBInput, Prisma.ClubUncheckedCreateWithoutMatchesAsBInput>
+  connectOrCreate?: Prisma.ClubCreateOrConnectWithoutMatchesAsBInput
+  upsert?: Prisma.ClubUpsertWithoutMatchesAsBInput
+  disconnect?: Prisma.ClubWhereInput | boolean
+  delete?: Prisma.ClubWhereInput | boolean
+  connect?: Prisma.ClubWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ClubUpdateToOneWithWhereWithoutMatchesAsBInput, Prisma.ClubUpdateWithoutMatchesAsBInput>, Prisma.ClubUncheckedUpdateWithoutMatchesAsBInput>
+}
+
 export type ClubCreateNestedOneWithoutUsersInput = {
   create?: Prisma.XOR<Prisma.ClubCreateWithoutUsersInput, Prisma.ClubUncheckedCreateWithoutUsersInput>
   connectOrCreate?: Prisma.ClubCreateOrConnectWithoutUsersInput
+  connect?: Prisma.ClubWhereUniqueInput
+}
+
+export type ClubCreateNestedOneWithoutPresidentInput = {
+  create?: Prisma.XOR<Prisma.ClubCreateWithoutPresidentInput, Prisma.ClubUncheckedCreateWithoutPresidentInput>
+  connectOrCreate?: Prisma.ClubCreateOrConnectWithoutPresidentInput
+  connect?: Prisma.ClubWhereUniqueInput
+}
+
+export type ClubCreateNestedOneWithoutCoachInput = {
+  create?: Prisma.XOR<Prisma.ClubCreateWithoutCoachInput, Prisma.ClubUncheckedCreateWithoutCoachInput>
+  connectOrCreate?: Prisma.ClubCreateOrConnectWithoutCoachInput
+  connect?: Prisma.ClubWhereUniqueInput
+}
+
+export type ClubUncheckedCreateNestedOneWithoutPresidentInput = {
+  create?: Prisma.XOR<Prisma.ClubCreateWithoutPresidentInput, Prisma.ClubUncheckedCreateWithoutPresidentInput>
+  connectOrCreate?: Prisma.ClubCreateOrConnectWithoutPresidentInput
+  connect?: Prisma.ClubWhereUniqueInput
+}
+
+export type ClubUncheckedCreateNestedOneWithoutCoachInput = {
+  create?: Prisma.XOR<Prisma.ClubCreateWithoutCoachInput, Prisma.ClubUncheckedCreateWithoutCoachInput>
+  connectOrCreate?: Prisma.ClubCreateOrConnectWithoutCoachInput
   connect?: Prisma.ClubWhereUniqueInput
 }
 
@@ -441,6 +691,46 @@ export type ClubUpdateOneWithoutUsersNestedInput = {
   delete?: Prisma.ClubWhereInput | boolean
   connect?: Prisma.ClubWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.ClubUpdateToOneWithWhereWithoutUsersInput, Prisma.ClubUpdateWithoutUsersInput>, Prisma.ClubUncheckedUpdateWithoutUsersInput>
+}
+
+export type ClubUpdateOneWithoutPresidentNestedInput = {
+  create?: Prisma.XOR<Prisma.ClubCreateWithoutPresidentInput, Prisma.ClubUncheckedCreateWithoutPresidentInput>
+  connectOrCreate?: Prisma.ClubCreateOrConnectWithoutPresidentInput
+  upsert?: Prisma.ClubUpsertWithoutPresidentInput
+  disconnect?: Prisma.ClubWhereInput | boolean
+  delete?: Prisma.ClubWhereInput | boolean
+  connect?: Prisma.ClubWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ClubUpdateToOneWithWhereWithoutPresidentInput, Prisma.ClubUpdateWithoutPresidentInput>, Prisma.ClubUncheckedUpdateWithoutPresidentInput>
+}
+
+export type ClubUpdateOneWithoutCoachNestedInput = {
+  create?: Prisma.XOR<Prisma.ClubCreateWithoutCoachInput, Prisma.ClubUncheckedCreateWithoutCoachInput>
+  connectOrCreate?: Prisma.ClubCreateOrConnectWithoutCoachInput
+  upsert?: Prisma.ClubUpsertWithoutCoachInput
+  disconnect?: Prisma.ClubWhereInput | boolean
+  delete?: Prisma.ClubWhereInput | boolean
+  connect?: Prisma.ClubWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ClubUpdateToOneWithWhereWithoutCoachInput, Prisma.ClubUpdateWithoutCoachInput>, Prisma.ClubUncheckedUpdateWithoutCoachInput>
+}
+
+export type ClubUncheckedUpdateOneWithoutPresidentNestedInput = {
+  create?: Prisma.XOR<Prisma.ClubCreateWithoutPresidentInput, Prisma.ClubUncheckedCreateWithoutPresidentInput>
+  connectOrCreate?: Prisma.ClubCreateOrConnectWithoutPresidentInput
+  upsert?: Prisma.ClubUpsertWithoutPresidentInput
+  disconnect?: Prisma.ClubWhereInput | boolean
+  delete?: Prisma.ClubWhereInput | boolean
+  connect?: Prisma.ClubWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ClubUpdateToOneWithWhereWithoutPresidentInput, Prisma.ClubUpdateWithoutPresidentInput>, Prisma.ClubUncheckedUpdateWithoutPresidentInput>
+}
+
+export type ClubUncheckedUpdateOneWithoutCoachNestedInput = {
+  create?: Prisma.XOR<Prisma.ClubCreateWithoutCoachInput, Prisma.ClubUncheckedCreateWithoutCoachInput>
+  connectOrCreate?: Prisma.ClubCreateOrConnectWithoutCoachInput
+  upsert?: Prisma.ClubUpsertWithoutCoachInput
+  disconnect?: Prisma.ClubWhereInput | boolean
+  delete?: Prisma.ClubWhereInput | boolean
+  connect?: Prisma.ClubWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ClubUpdateToOneWithWhereWithoutCoachInput, Prisma.ClubUpdateWithoutCoachInput>, Prisma.ClubUncheckedUpdateWithoutCoachInput>
 }
 
 export type ClubCreateNestedOneWithoutPlayersInput = {
@@ -462,10 +752,18 @@ export type ClubCreateWithoutProvinceInput = {
   name: string
   code: string
   dataKey: string
+  logoUrl?: string | null
+  presidentName?: string | null
+  coachName?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  president?: Prisma.UserCreateNestedOneWithoutPresidedClubInput
+  coach?: Prisma.UserCreateNestedOneWithoutCoachedClubInput
+  championnat?: Prisma.ChampionnatCreateNestedOneWithoutClubsInput
   players?: Prisma.PlayerCreateNestedManyWithoutClubInput
   users?: Prisma.UserCreateNestedManyWithoutClubInput
+  matchesAsA?: Prisma.MatchCreateNestedManyWithoutClubAInput
+  matchesAsB?: Prisma.MatchCreateNestedManyWithoutClubBInput
 }
 
 export type ClubUncheckedCreateWithoutProvinceInput = {
@@ -473,10 +771,18 @@ export type ClubUncheckedCreateWithoutProvinceInput = {
   name: string
   code: string
   dataKey: string
+  logoUrl?: string | null
+  presidentName?: string | null
+  coachName?: string | null
+  presidentId?: string | null
+  coachId?: string | null
+  championnatId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   players?: Prisma.PlayerUncheckedCreateNestedManyWithoutClubInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutClubInput
+  matchesAsA?: Prisma.MatchUncheckedCreateNestedManyWithoutClubAInput
+  matchesAsB?: Prisma.MatchUncheckedCreateNestedManyWithoutClubBInput
 }
 
 export type ClubCreateOrConnectWithoutProvinceInput = {
@@ -513,9 +819,263 @@ export type ClubScalarWhereInput = {
   name?: Prisma.StringFilter<"Club"> | string
   code?: Prisma.StringFilter<"Club"> | string
   dataKey?: Prisma.StringFilter<"Club"> | string
+  logoUrl?: Prisma.StringNullableFilter<"Club"> | string | null
+  presidentName?: Prisma.StringNullableFilter<"Club"> | string | null
+  coachName?: Prisma.StringNullableFilter<"Club"> | string | null
+  presidentId?: Prisma.StringNullableFilter<"Club"> | string | null
+  coachId?: Prisma.StringNullableFilter<"Club"> | string | null
+  championnatId?: Prisma.StringNullableFilter<"Club"> | string | null
   provinceId?: Prisma.StringFilter<"Club"> | string
   createdAt?: Prisma.DateTimeFilter<"Club"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Club"> | Date | string
+}
+
+export type ClubCreateWithoutChampionnatInput = {
+  id?: string
+  name: string
+  code: string
+  dataKey: string
+  logoUrl?: string | null
+  presidentName?: string | null
+  coachName?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  province: Prisma.ProvinceCreateNestedOneWithoutClubsInput
+  president?: Prisma.UserCreateNestedOneWithoutPresidedClubInput
+  coach?: Prisma.UserCreateNestedOneWithoutCoachedClubInput
+  players?: Prisma.PlayerCreateNestedManyWithoutClubInput
+  users?: Prisma.UserCreateNestedManyWithoutClubInput
+  matchesAsA?: Prisma.MatchCreateNestedManyWithoutClubAInput
+  matchesAsB?: Prisma.MatchCreateNestedManyWithoutClubBInput
+}
+
+export type ClubUncheckedCreateWithoutChampionnatInput = {
+  id?: string
+  name: string
+  code: string
+  dataKey: string
+  logoUrl?: string | null
+  presidentName?: string | null
+  coachName?: string | null
+  presidentId?: string | null
+  coachId?: string | null
+  provinceId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  players?: Prisma.PlayerUncheckedCreateNestedManyWithoutClubInput
+  users?: Prisma.UserUncheckedCreateNestedManyWithoutClubInput
+  matchesAsA?: Prisma.MatchUncheckedCreateNestedManyWithoutClubAInput
+  matchesAsB?: Prisma.MatchUncheckedCreateNestedManyWithoutClubBInput
+}
+
+export type ClubCreateOrConnectWithoutChampionnatInput = {
+  where: Prisma.ClubWhereUniqueInput
+  create: Prisma.XOR<Prisma.ClubCreateWithoutChampionnatInput, Prisma.ClubUncheckedCreateWithoutChampionnatInput>
+}
+
+export type ClubCreateManyChampionnatInputEnvelope = {
+  data: Prisma.ClubCreateManyChampionnatInput | Prisma.ClubCreateManyChampionnatInput[]
+  skipDuplicates?: boolean
+}
+
+export type ClubUpsertWithWhereUniqueWithoutChampionnatInput = {
+  where: Prisma.ClubWhereUniqueInput
+  update: Prisma.XOR<Prisma.ClubUpdateWithoutChampionnatInput, Prisma.ClubUncheckedUpdateWithoutChampionnatInput>
+  create: Prisma.XOR<Prisma.ClubCreateWithoutChampionnatInput, Prisma.ClubUncheckedCreateWithoutChampionnatInput>
+}
+
+export type ClubUpdateWithWhereUniqueWithoutChampionnatInput = {
+  where: Prisma.ClubWhereUniqueInput
+  data: Prisma.XOR<Prisma.ClubUpdateWithoutChampionnatInput, Prisma.ClubUncheckedUpdateWithoutChampionnatInput>
+}
+
+export type ClubUpdateManyWithWhereWithoutChampionnatInput = {
+  where: Prisma.ClubScalarWhereInput
+  data: Prisma.XOR<Prisma.ClubUpdateManyMutationInput, Prisma.ClubUncheckedUpdateManyWithoutChampionnatInput>
+}
+
+export type ClubCreateWithoutMatchesAsAInput = {
+  id?: string
+  name: string
+  code: string
+  dataKey: string
+  logoUrl?: string | null
+  presidentName?: string | null
+  coachName?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  province: Prisma.ProvinceCreateNestedOneWithoutClubsInput
+  president?: Prisma.UserCreateNestedOneWithoutPresidedClubInput
+  coach?: Prisma.UserCreateNestedOneWithoutCoachedClubInput
+  championnat?: Prisma.ChampionnatCreateNestedOneWithoutClubsInput
+  players?: Prisma.PlayerCreateNestedManyWithoutClubInput
+  users?: Prisma.UserCreateNestedManyWithoutClubInput
+  matchesAsB?: Prisma.MatchCreateNestedManyWithoutClubBInput
+}
+
+export type ClubUncheckedCreateWithoutMatchesAsAInput = {
+  id?: string
+  name: string
+  code: string
+  dataKey: string
+  logoUrl?: string | null
+  presidentName?: string | null
+  coachName?: string | null
+  presidentId?: string | null
+  coachId?: string | null
+  championnatId?: string | null
+  provinceId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  players?: Prisma.PlayerUncheckedCreateNestedManyWithoutClubInput
+  users?: Prisma.UserUncheckedCreateNestedManyWithoutClubInput
+  matchesAsB?: Prisma.MatchUncheckedCreateNestedManyWithoutClubBInput
+}
+
+export type ClubCreateOrConnectWithoutMatchesAsAInput = {
+  where: Prisma.ClubWhereUniqueInput
+  create: Prisma.XOR<Prisma.ClubCreateWithoutMatchesAsAInput, Prisma.ClubUncheckedCreateWithoutMatchesAsAInput>
+}
+
+export type ClubCreateWithoutMatchesAsBInput = {
+  id?: string
+  name: string
+  code: string
+  dataKey: string
+  logoUrl?: string | null
+  presidentName?: string | null
+  coachName?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  province: Prisma.ProvinceCreateNestedOneWithoutClubsInput
+  president?: Prisma.UserCreateNestedOneWithoutPresidedClubInput
+  coach?: Prisma.UserCreateNestedOneWithoutCoachedClubInput
+  championnat?: Prisma.ChampionnatCreateNestedOneWithoutClubsInput
+  players?: Prisma.PlayerCreateNestedManyWithoutClubInput
+  users?: Prisma.UserCreateNestedManyWithoutClubInput
+  matchesAsA?: Prisma.MatchCreateNestedManyWithoutClubAInput
+}
+
+export type ClubUncheckedCreateWithoutMatchesAsBInput = {
+  id?: string
+  name: string
+  code: string
+  dataKey: string
+  logoUrl?: string | null
+  presidentName?: string | null
+  coachName?: string | null
+  presidentId?: string | null
+  coachId?: string | null
+  championnatId?: string | null
+  provinceId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  players?: Prisma.PlayerUncheckedCreateNestedManyWithoutClubInput
+  users?: Prisma.UserUncheckedCreateNestedManyWithoutClubInput
+  matchesAsA?: Prisma.MatchUncheckedCreateNestedManyWithoutClubAInput
+}
+
+export type ClubCreateOrConnectWithoutMatchesAsBInput = {
+  where: Prisma.ClubWhereUniqueInput
+  create: Prisma.XOR<Prisma.ClubCreateWithoutMatchesAsBInput, Prisma.ClubUncheckedCreateWithoutMatchesAsBInput>
+}
+
+export type ClubUpsertWithoutMatchesAsAInput = {
+  update: Prisma.XOR<Prisma.ClubUpdateWithoutMatchesAsAInput, Prisma.ClubUncheckedUpdateWithoutMatchesAsAInput>
+  create: Prisma.XOR<Prisma.ClubCreateWithoutMatchesAsAInput, Prisma.ClubUncheckedCreateWithoutMatchesAsAInput>
+  where?: Prisma.ClubWhereInput
+}
+
+export type ClubUpdateToOneWithWhereWithoutMatchesAsAInput = {
+  where?: Prisma.ClubWhereInput
+  data: Prisma.XOR<Prisma.ClubUpdateWithoutMatchesAsAInput, Prisma.ClubUncheckedUpdateWithoutMatchesAsAInput>
+}
+
+export type ClubUpdateWithoutMatchesAsAInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  dataKey?: Prisma.StringFieldUpdateOperationsInput | string
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  presidentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coachName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  province?: Prisma.ProvinceUpdateOneRequiredWithoutClubsNestedInput
+  president?: Prisma.UserUpdateOneWithoutPresidedClubNestedInput
+  coach?: Prisma.UserUpdateOneWithoutCoachedClubNestedInput
+  championnat?: Prisma.ChampionnatUpdateOneWithoutClubsNestedInput
+  players?: Prisma.PlayerUpdateManyWithoutClubNestedInput
+  users?: Prisma.UserUpdateManyWithoutClubNestedInput
+  matchesAsB?: Prisma.MatchUpdateManyWithoutClubBNestedInput
+}
+
+export type ClubUncheckedUpdateWithoutMatchesAsAInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  dataKey?: Prisma.StringFieldUpdateOperationsInput | string
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  presidentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coachName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  presidentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coachId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  championnatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provinceId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  players?: Prisma.PlayerUncheckedUpdateManyWithoutClubNestedInput
+  users?: Prisma.UserUncheckedUpdateManyWithoutClubNestedInput
+  matchesAsB?: Prisma.MatchUncheckedUpdateManyWithoutClubBNestedInput
+}
+
+export type ClubUpsertWithoutMatchesAsBInput = {
+  update: Prisma.XOR<Prisma.ClubUpdateWithoutMatchesAsBInput, Prisma.ClubUncheckedUpdateWithoutMatchesAsBInput>
+  create: Prisma.XOR<Prisma.ClubCreateWithoutMatchesAsBInput, Prisma.ClubUncheckedCreateWithoutMatchesAsBInput>
+  where?: Prisma.ClubWhereInput
+}
+
+export type ClubUpdateToOneWithWhereWithoutMatchesAsBInput = {
+  where?: Prisma.ClubWhereInput
+  data: Prisma.XOR<Prisma.ClubUpdateWithoutMatchesAsBInput, Prisma.ClubUncheckedUpdateWithoutMatchesAsBInput>
+}
+
+export type ClubUpdateWithoutMatchesAsBInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  dataKey?: Prisma.StringFieldUpdateOperationsInput | string
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  presidentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coachName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  province?: Prisma.ProvinceUpdateOneRequiredWithoutClubsNestedInput
+  president?: Prisma.UserUpdateOneWithoutPresidedClubNestedInput
+  coach?: Prisma.UserUpdateOneWithoutCoachedClubNestedInput
+  championnat?: Prisma.ChampionnatUpdateOneWithoutClubsNestedInput
+  players?: Prisma.PlayerUpdateManyWithoutClubNestedInput
+  users?: Prisma.UserUpdateManyWithoutClubNestedInput
+  matchesAsA?: Prisma.MatchUpdateManyWithoutClubANestedInput
+}
+
+export type ClubUncheckedUpdateWithoutMatchesAsBInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  dataKey?: Prisma.StringFieldUpdateOperationsInput | string
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  presidentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coachName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  presidentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coachId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  championnatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provinceId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  players?: Prisma.PlayerUncheckedUpdateManyWithoutClubNestedInput
+  users?: Prisma.UserUncheckedUpdateManyWithoutClubNestedInput
+  matchesAsA?: Prisma.MatchUncheckedUpdateManyWithoutClubANestedInput
 }
 
 export type ClubCreateWithoutUsersInput = {
@@ -523,10 +1083,18 @@ export type ClubCreateWithoutUsersInput = {
   name: string
   code: string
   dataKey: string
+  logoUrl?: string | null
+  presidentName?: string | null
+  coachName?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   province: Prisma.ProvinceCreateNestedOneWithoutClubsInput
+  president?: Prisma.UserCreateNestedOneWithoutPresidedClubInput
+  coach?: Prisma.UserCreateNestedOneWithoutCoachedClubInput
+  championnat?: Prisma.ChampionnatCreateNestedOneWithoutClubsInput
   players?: Prisma.PlayerCreateNestedManyWithoutClubInput
+  matchesAsA?: Prisma.MatchCreateNestedManyWithoutClubAInput
+  matchesAsB?: Prisma.MatchCreateNestedManyWithoutClubBInput
 }
 
 export type ClubUncheckedCreateWithoutUsersInput = {
@@ -534,15 +1102,109 @@ export type ClubUncheckedCreateWithoutUsersInput = {
   name: string
   code: string
   dataKey: string
+  logoUrl?: string | null
+  presidentName?: string | null
+  coachName?: string | null
+  presidentId?: string | null
+  coachId?: string | null
+  championnatId?: string | null
   provinceId: string
   createdAt?: Date | string
   updatedAt?: Date | string
   players?: Prisma.PlayerUncheckedCreateNestedManyWithoutClubInput
+  matchesAsA?: Prisma.MatchUncheckedCreateNestedManyWithoutClubAInput
+  matchesAsB?: Prisma.MatchUncheckedCreateNestedManyWithoutClubBInput
 }
 
 export type ClubCreateOrConnectWithoutUsersInput = {
   where: Prisma.ClubWhereUniqueInput
   create: Prisma.XOR<Prisma.ClubCreateWithoutUsersInput, Prisma.ClubUncheckedCreateWithoutUsersInput>
+}
+
+export type ClubCreateWithoutPresidentInput = {
+  id?: string
+  name: string
+  code: string
+  dataKey: string
+  logoUrl?: string | null
+  presidentName?: string | null
+  coachName?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  province: Prisma.ProvinceCreateNestedOneWithoutClubsInput
+  coach?: Prisma.UserCreateNestedOneWithoutCoachedClubInput
+  championnat?: Prisma.ChampionnatCreateNestedOneWithoutClubsInput
+  players?: Prisma.PlayerCreateNestedManyWithoutClubInput
+  users?: Prisma.UserCreateNestedManyWithoutClubInput
+  matchesAsA?: Prisma.MatchCreateNestedManyWithoutClubAInput
+  matchesAsB?: Prisma.MatchCreateNestedManyWithoutClubBInput
+}
+
+export type ClubUncheckedCreateWithoutPresidentInput = {
+  id?: string
+  name: string
+  code: string
+  dataKey: string
+  logoUrl?: string | null
+  presidentName?: string | null
+  coachName?: string | null
+  coachId?: string | null
+  championnatId?: string | null
+  provinceId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  players?: Prisma.PlayerUncheckedCreateNestedManyWithoutClubInput
+  users?: Prisma.UserUncheckedCreateNestedManyWithoutClubInput
+  matchesAsA?: Prisma.MatchUncheckedCreateNestedManyWithoutClubAInput
+  matchesAsB?: Prisma.MatchUncheckedCreateNestedManyWithoutClubBInput
+}
+
+export type ClubCreateOrConnectWithoutPresidentInput = {
+  where: Prisma.ClubWhereUniqueInput
+  create: Prisma.XOR<Prisma.ClubCreateWithoutPresidentInput, Prisma.ClubUncheckedCreateWithoutPresidentInput>
+}
+
+export type ClubCreateWithoutCoachInput = {
+  id?: string
+  name: string
+  code: string
+  dataKey: string
+  logoUrl?: string | null
+  presidentName?: string | null
+  coachName?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  province: Prisma.ProvinceCreateNestedOneWithoutClubsInput
+  president?: Prisma.UserCreateNestedOneWithoutPresidedClubInput
+  championnat?: Prisma.ChampionnatCreateNestedOneWithoutClubsInput
+  players?: Prisma.PlayerCreateNestedManyWithoutClubInput
+  users?: Prisma.UserCreateNestedManyWithoutClubInput
+  matchesAsA?: Prisma.MatchCreateNestedManyWithoutClubAInput
+  matchesAsB?: Prisma.MatchCreateNestedManyWithoutClubBInput
+}
+
+export type ClubUncheckedCreateWithoutCoachInput = {
+  id?: string
+  name: string
+  code: string
+  dataKey: string
+  logoUrl?: string | null
+  presidentName?: string | null
+  coachName?: string | null
+  presidentId?: string | null
+  championnatId?: string | null
+  provinceId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  players?: Prisma.PlayerUncheckedCreateNestedManyWithoutClubInput
+  users?: Prisma.UserUncheckedCreateNestedManyWithoutClubInput
+  matchesAsA?: Prisma.MatchUncheckedCreateNestedManyWithoutClubAInput
+  matchesAsB?: Prisma.MatchUncheckedCreateNestedManyWithoutClubBInput
+}
+
+export type ClubCreateOrConnectWithoutCoachInput = {
+  where: Prisma.ClubWhereUniqueInput
+  create: Prisma.XOR<Prisma.ClubCreateWithoutCoachInput, Prisma.ClubUncheckedCreateWithoutCoachInput>
 }
 
 export type ClubUpsertWithoutUsersInput = {
@@ -561,10 +1223,18 @@ export type ClubUpdateWithoutUsersInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   dataKey?: Prisma.StringFieldUpdateOperationsInput | string
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  presidentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coachName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   province?: Prisma.ProvinceUpdateOneRequiredWithoutClubsNestedInput
+  president?: Prisma.UserUpdateOneWithoutPresidedClubNestedInput
+  coach?: Prisma.UserUpdateOneWithoutCoachedClubNestedInput
+  championnat?: Prisma.ChampionnatUpdateOneWithoutClubsNestedInput
   players?: Prisma.PlayerUpdateManyWithoutClubNestedInput
+  matchesAsA?: Prisma.MatchUpdateManyWithoutClubANestedInput
+  matchesAsB?: Prisma.MatchUpdateManyWithoutClubBNestedInput
 }
 
 export type ClubUncheckedUpdateWithoutUsersInput = {
@@ -572,10 +1242,116 @@ export type ClubUncheckedUpdateWithoutUsersInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   dataKey?: Prisma.StringFieldUpdateOperationsInput | string
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  presidentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coachName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  presidentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coachId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  championnatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   provinceId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   players?: Prisma.PlayerUncheckedUpdateManyWithoutClubNestedInput
+  matchesAsA?: Prisma.MatchUncheckedUpdateManyWithoutClubANestedInput
+  matchesAsB?: Prisma.MatchUncheckedUpdateManyWithoutClubBNestedInput
+}
+
+export type ClubUpsertWithoutPresidentInput = {
+  update: Prisma.XOR<Prisma.ClubUpdateWithoutPresidentInput, Prisma.ClubUncheckedUpdateWithoutPresidentInput>
+  create: Prisma.XOR<Prisma.ClubCreateWithoutPresidentInput, Prisma.ClubUncheckedCreateWithoutPresidentInput>
+  where?: Prisma.ClubWhereInput
+}
+
+export type ClubUpdateToOneWithWhereWithoutPresidentInput = {
+  where?: Prisma.ClubWhereInput
+  data: Prisma.XOR<Prisma.ClubUpdateWithoutPresidentInput, Prisma.ClubUncheckedUpdateWithoutPresidentInput>
+}
+
+export type ClubUpdateWithoutPresidentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  dataKey?: Prisma.StringFieldUpdateOperationsInput | string
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  presidentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coachName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  province?: Prisma.ProvinceUpdateOneRequiredWithoutClubsNestedInput
+  coach?: Prisma.UserUpdateOneWithoutCoachedClubNestedInput
+  championnat?: Prisma.ChampionnatUpdateOneWithoutClubsNestedInput
+  players?: Prisma.PlayerUpdateManyWithoutClubNestedInput
+  users?: Prisma.UserUpdateManyWithoutClubNestedInput
+  matchesAsA?: Prisma.MatchUpdateManyWithoutClubANestedInput
+  matchesAsB?: Prisma.MatchUpdateManyWithoutClubBNestedInput
+}
+
+export type ClubUncheckedUpdateWithoutPresidentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  dataKey?: Prisma.StringFieldUpdateOperationsInput | string
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  presidentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coachName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coachId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  championnatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provinceId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  players?: Prisma.PlayerUncheckedUpdateManyWithoutClubNestedInput
+  users?: Prisma.UserUncheckedUpdateManyWithoutClubNestedInput
+  matchesAsA?: Prisma.MatchUncheckedUpdateManyWithoutClubANestedInput
+  matchesAsB?: Prisma.MatchUncheckedUpdateManyWithoutClubBNestedInput
+}
+
+export type ClubUpsertWithoutCoachInput = {
+  update: Prisma.XOR<Prisma.ClubUpdateWithoutCoachInput, Prisma.ClubUncheckedUpdateWithoutCoachInput>
+  create: Prisma.XOR<Prisma.ClubCreateWithoutCoachInput, Prisma.ClubUncheckedCreateWithoutCoachInput>
+  where?: Prisma.ClubWhereInput
+}
+
+export type ClubUpdateToOneWithWhereWithoutCoachInput = {
+  where?: Prisma.ClubWhereInput
+  data: Prisma.XOR<Prisma.ClubUpdateWithoutCoachInput, Prisma.ClubUncheckedUpdateWithoutCoachInput>
+}
+
+export type ClubUpdateWithoutCoachInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  dataKey?: Prisma.StringFieldUpdateOperationsInput | string
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  presidentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coachName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  province?: Prisma.ProvinceUpdateOneRequiredWithoutClubsNestedInput
+  president?: Prisma.UserUpdateOneWithoutPresidedClubNestedInput
+  championnat?: Prisma.ChampionnatUpdateOneWithoutClubsNestedInput
+  players?: Prisma.PlayerUpdateManyWithoutClubNestedInput
+  users?: Prisma.UserUpdateManyWithoutClubNestedInput
+  matchesAsA?: Prisma.MatchUpdateManyWithoutClubANestedInput
+  matchesAsB?: Prisma.MatchUpdateManyWithoutClubBNestedInput
+}
+
+export type ClubUncheckedUpdateWithoutCoachInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  dataKey?: Prisma.StringFieldUpdateOperationsInput | string
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  presidentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coachName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  presidentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  championnatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provinceId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  players?: Prisma.PlayerUncheckedUpdateManyWithoutClubNestedInput
+  users?: Prisma.UserUncheckedUpdateManyWithoutClubNestedInput
+  matchesAsA?: Prisma.MatchUncheckedUpdateManyWithoutClubANestedInput
+  matchesAsB?: Prisma.MatchUncheckedUpdateManyWithoutClubBNestedInput
 }
 
 export type ClubCreateWithoutPlayersInput = {
@@ -583,10 +1359,18 @@ export type ClubCreateWithoutPlayersInput = {
   name: string
   code: string
   dataKey: string
+  logoUrl?: string | null
+  presidentName?: string | null
+  coachName?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   province: Prisma.ProvinceCreateNestedOneWithoutClubsInput
+  president?: Prisma.UserCreateNestedOneWithoutPresidedClubInput
+  coach?: Prisma.UserCreateNestedOneWithoutCoachedClubInput
+  championnat?: Prisma.ChampionnatCreateNestedOneWithoutClubsInput
   users?: Prisma.UserCreateNestedManyWithoutClubInput
+  matchesAsA?: Prisma.MatchCreateNestedManyWithoutClubAInput
+  matchesAsB?: Prisma.MatchCreateNestedManyWithoutClubBInput
 }
 
 export type ClubUncheckedCreateWithoutPlayersInput = {
@@ -594,10 +1378,18 @@ export type ClubUncheckedCreateWithoutPlayersInput = {
   name: string
   code: string
   dataKey: string
+  logoUrl?: string | null
+  presidentName?: string | null
+  coachName?: string | null
+  presidentId?: string | null
+  coachId?: string | null
+  championnatId?: string | null
   provinceId: string
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserUncheckedCreateNestedManyWithoutClubInput
+  matchesAsA?: Prisma.MatchUncheckedCreateNestedManyWithoutClubAInput
+  matchesAsB?: Prisma.MatchUncheckedCreateNestedManyWithoutClubBInput
 }
 
 export type ClubCreateOrConnectWithoutPlayersInput = {
@@ -621,10 +1413,18 @@ export type ClubUpdateWithoutPlayersInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   dataKey?: Prisma.StringFieldUpdateOperationsInput | string
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  presidentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coachName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   province?: Prisma.ProvinceUpdateOneRequiredWithoutClubsNestedInput
+  president?: Prisma.UserUpdateOneWithoutPresidedClubNestedInput
+  coach?: Prisma.UserUpdateOneWithoutCoachedClubNestedInput
+  championnat?: Prisma.ChampionnatUpdateOneWithoutClubsNestedInput
   users?: Prisma.UserUpdateManyWithoutClubNestedInput
+  matchesAsA?: Prisma.MatchUpdateManyWithoutClubANestedInput
+  matchesAsB?: Prisma.MatchUpdateManyWithoutClubBNestedInput
 }
 
 export type ClubUncheckedUpdateWithoutPlayersInput = {
@@ -632,10 +1432,18 @@ export type ClubUncheckedUpdateWithoutPlayersInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   dataKey?: Prisma.StringFieldUpdateOperationsInput | string
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  presidentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coachName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  presidentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coachId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  championnatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   provinceId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUncheckedUpdateManyWithoutClubNestedInput
+  matchesAsA?: Prisma.MatchUncheckedUpdateManyWithoutClubANestedInput
+  matchesAsB?: Prisma.MatchUncheckedUpdateManyWithoutClubBNestedInput
 }
 
 export type ClubCreateManyProvinceInput = {
@@ -643,6 +1451,12 @@ export type ClubCreateManyProvinceInput = {
   name: string
   code: string
   dataKey: string
+  logoUrl?: string | null
+  presidentName?: string | null
+  coachName?: string | null
+  presidentId?: string | null
+  coachId?: string | null
+  championnatId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -652,10 +1466,18 @@ export type ClubUpdateWithoutProvinceInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   dataKey?: Prisma.StringFieldUpdateOperationsInput | string
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  presidentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coachName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  president?: Prisma.UserUpdateOneWithoutPresidedClubNestedInput
+  coach?: Prisma.UserUpdateOneWithoutCoachedClubNestedInput
+  championnat?: Prisma.ChampionnatUpdateOneWithoutClubsNestedInput
   players?: Prisma.PlayerUpdateManyWithoutClubNestedInput
   users?: Prisma.UserUpdateManyWithoutClubNestedInput
+  matchesAsA?: Prisma.MatchUpdateManyWithoutClubANestedInput
+  matchesAsB?: Prisma.MatchUpdateManyWithoutClubBNestedInput
 }
 
 export type ClubUncheckedUpdateWithoutProvinceInput = {
@@ -663,10 +1485,18 @@ export type ClubUncheckedUpdateWithoutProvinceInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   dataKey?: Prisma.StringFieldUpdateOperationsInput | string
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  presidentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coachName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  presidentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coachId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  championnatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   players?: Prisma.PlayerUncheckedUpdateManyWithoutClubNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutClubNestedInput
+  matchesAsA?: Prisma.MatchUncheckedUpdateManyWithoutClubANestedInput
+  matchesAsB?: Prisma.MatchUncheckedUpdateManyWithoutClubBNestedInput
 }
 
 export type ClubUncheckedUpdateManyWithoutProvinceInput = {
@@ -674,6 +1504,80 @@ export type ClubUncheckedUpdateManyWithoutProvinceInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   dataKey?: Prisma.StringFieldUpdateOperationsInput | string
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  presidentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coachName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  presidentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coachId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  championnatId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ClubCreateManyChampionnatInput = {
+  id?: string
+  name: string
+  code: string
+  dataKey: string
+  logoUrl?: string | null
+  presidentName?: string | null
+  coachName?: string | null
+  presidentId?: string | null
+  coachId?: string | null
+  provinceId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ClubUpdateWithoutChampionnatInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  dataKey?: Prisma.StringFieldUpdateOperationsInput | string
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  presidentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coachName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  province?: Prisma.ProvinceUpdateOneRequiredWithoutClubsNestedInput
+  president?: Prisma.UserUpdateOneWithoutPresidedClubNestedInput
+  coach?: Prisma.UserUpdateOneWithoutCoachedClubNestedInput
+  players?: Prisma.PlayerUpdateManyWithoutClubNestedInput
+  users?: Prisma.UserUpdateManyWithoutClubNestedInput
+  matchesAsA?: Prisma.MatchUpdateManyWithoutClubANestedInput
+  matchesAsB?: Prisma.MatchUpdateManyWithoutClubBNestedInput
+}
+
+export type ClubUncheckedUpdateWithoutChampionnatInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  dataKey?: Prisma.StringFieldUpdateOperationsInput | string
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  presidentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coachName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  presidentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coachId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provinceId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  players?: Prisma.PlayerUncheckedUpdateManyWithoutClubNestedInput
+  users?: Prisma.UserUncheckedUpdateManyWithoutClubNestedInput
+  matchesAsA?: Prisma.MatchUncheckedUpdateManyWithoutClubANestedInput
+  matchesAsB?: Prisma.MatchUncheckedUpdateManyWithoutClubBNestedInput
+}
+
+export type ClubUncheckedUpdateManyWithoutChampionnatInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  dataKey?: Prisma.StringFieldUpdateOperationsInput | string
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  presidentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coachName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  presidentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coachId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provinceId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -686,11 +1590,15 @@ export type ClubUncheckedUpdateManyWithoutProvinceInput = {
 export type ClubCountOutputType = {
   players: number
   users: number
+  matchesAsA: number
+  matchesAsB: number
 }
 
 export type ClubCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   players?: boolean | ClubCountOutputTypeCountPlayersArgs
   users?: boolean | ClubCountOutputTypeCountUsersArgs
+  matchesAsA?: boolean | ClubCountOutputTypeCountMatchesAsAArgs
+  matchesAsB?: boolean | ClubCountOutputTypeCountMatchesAsBArgs
 }
 
 /**
@@ -717,18 +1625,43 @@ export type ClubCountOutputTypeCountUsersArgs<ExtArgs extends runtime.Types.Exte
   where?: Prisma.UserWhereInput
 }
 
+/**
+ * ClubCountOutputType without action
+ */
+export type ClubCountOutputTypeCountMatchesAsAArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MatchWhereInput
+}
+
+/**
+ * ClubCountOutputType without action
+ */
+export type ClubCountOutputTypeCountMatchesAsBArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MatchWhereInput
+}
+
 
 export type ClubSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
   code?: boolean
   dataKey?: boolean
+  logoUrl?: boolean
+  presidentName?: boolean
+  coachName?: boolean
+  presidentId?: boolean
+  coachId?: boolean
+  championnatId?: boolean
   provinceId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   province?: boolean | Prisma.ProvinceDefaultArgs<ExtArgs>
+  president?: boolean | Prisma.Club$presidentArgs<ExtArgs>
+  coach?: boolean | Prisma.Club$coachArgs<ExtArgs>
+  championnat?: boolean | Prisma.Club$championnatArgs<ExtArgs>
   players?: boolean | Prisma.Club$playersArgs<ExtArgs>
   users?: boolean | Prisma.Club$usersArgs<ExtArgs>
+  matchesAsA?: boolean | Prisma.Club$matchesAsAArgs<ExtArgs>
+  matchesAsB?: boolean | Prisma.Club$matchesAsBArgs<ExtArgs>
   _count?: boolean | Prisma.ClubCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["club"]>
 
@@ -737,10 +1670,19 @@ export type ClubSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   name?: boolean
   code?: boolean
   dataKey?: boolean
+  logoUrl?: boolean
+  presidentName?: boolean
+  coachName?: boolean
+  presidentId?: boolean
+  coachId?: boolean
+  championnatId?: boolean
   provinceId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   province?: boolean | Prisma.ProvinceDefaultArgs<ExtArgs>
+  president?: boolean | Prisma.Club$presidentArgs<ExtArgs>
+  coach?: boolean | Prisma.Club$coachArgs<ExtArgs>
+  championnat?: boolean | Prisma.Club$championnatArgs<ExtArgs>
 }, ExtArgs["result"]["club"]>
 
 export type ClubSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -748,10 +1690,19 @@ export type ClubSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   name?: boolean
   code?: boolean
   dataKey?: boolean
+  logoUrl?: boolean
+  presidentName?: boolean
+  coachName?: boolean
+  presidentId?: boolean
+  coachId?: boolean
+  championnatId?: boolean
   provinceId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   province?: boolean | Prisma.ProvinceDefaultArgs<ExtArgs>
+  president?: boolean | Prisma.Club$presidentArgs<ExtArgs>
+  coach?: boolean | Prisma.Club$coachArgs<ExtArgs>
+  championnat?: boolean | Prisma.Club$championnatArgs<ExtArgs>
 }, ExtArgs["result"]["club"]>
 
 export type ClubSelectScalar = {
@@ -759,37 +1710,65 @@ export type ClubSelectScalar = {
   name?: boolean
   code?: boolean
   dataKey?: boolean
+  logoUrl?: boolean
+  presidentName?: boolean
+  coachName?: boolean
+  presidentId?: boolean
+  coachId?: boolean
+  championnatId?: boolean
   provinceId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ClubOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "code" | "dataKey" | "provinceId" | "createdAt" | "updatedAt", ExtArgs["result"]["club"]>
+export type ClubOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "code" | "dataKey" | "logoUrl" | "presidentName" | "coachName" | "presidentId" | "coachId" | "championnatId" | "provinceId" | "createdAt" | "updatedAt", ExtArgs["result"]["club"]>
 export type ClubInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   province?: boolean | Prisma.ProvinceDefaultArgs<ExtArgs>
+  president?: boolean | Prisma.Club$presidentArgs<ExtArgs>
+  coach?: boolean | Prisma.Club$coachArgs<ExtArgs>
+  championnat?: boolean | Prisma.Club$championnatArgs<ExtArgs>
   players?: boolean | Prisma.Club$playersArgs<ExtArgs>
   users?: boolean | Prisma.Club$usersArgs<ExtArgs>
+  matchesAsA?: boolean | Prisma.Club$matchesAsAArgs<ExtArgs>
+  matchesAsB?: boolean | Prisma.Club$matchesAsBArgs<ExtArgs>
   _count?: boolean | Prisma.ClubCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ClubIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   province?: boolean | Prisma.ProvinceDefaultArgs<ExtArgs>
+  president?: boolean | Prisma.Club$presidentArgs<ExtArgs>
+  coach?: boolean | Prisma.Club$coachArgs<ExtArgs>
+  championnat?: boolean | Prisma.Club$championnatArgs<ExtArgs>
 }
 export type ClubIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   province?: boolean | Prisma.ProvinceDefaultArgs<ExtArgs>
+  president?: boolean | Prisma.Club$presidentArgs<ExtArgs>
+  coach?: boolean | Prisma.Club$coachArgs<ExtArgs>
+  championnat?: boolean | Prisma.Club$championnatArgs<ExtArgs>
 }
 
 export type $ClubPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Club"
   objects: {
     province: Prisma.$ProvincePayload<ExtArgs>
+    president: Prisma.$UserPayload<ExtArgs> | null
+    coach: Prisma.$UserPayload<ExtArgs> | null
+    championnat: Prisma.$ChampionnatPayload<ExtArgs> | null
     players: Prisma.$PlayerPayload<ExtArgs>[]
     users: Prisma.$UserPayload<ExtArgs>[]
+    matchesAsA: Prisma.$MatchPayload<ExtArgs>[]
+    matchesAsB: Prisma.$MatchPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     name: string
     code: string
     dataKey: string
+    logoUrl: string | null
+    presidentName: string | null
+    coachName: string | null
+    presidentId: string | null
+    coachId: string | null
+    championnatId: string | null
     provinceId: string
     createdAt: Date
     updatedAt: Date
@@ -1188,8 +2167,13 @@ readonly fields: ClubFieldRefs;
 export interface Prisma__ClubClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   province<T extends Prisma.ProvinceDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProvinceDefaultArgs<ExtArgs>>): Prisma.Prisma__ProvinceClient<runtime.Types.Result.GetResult<Prisma.$ProvincePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  president<T extends Prisma.Club$presidentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Club$presidentArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  coach<T extends Prisma.Club$coachArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Club$coachArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  championnat<T extends Prisma.Club$championnatArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Club$championnatArgs<ExtArgs>>): Prisma.Prisma__ChampionnatClient<runtime.Types.Result.GetResult<Prisma.$ChampionnatPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   players<T extends Prisma.Club$playersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Club$playersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlayerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   users<T extends Prisma.Club$usersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Club$usersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  matchesAsA<T extends Prisma.Club$matchesAsAArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Club$matchesAsAArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  matchesAsB<T extends Prisma.Club$matchesAsBArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Club$matchesAsBArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1223,6 +2207,12 @@ export interface ClubFieldRefs {
   readonly name: Prisma.FieldRef<"Club", 'String'>
   readonly code: Prisma.FieldRef<"Club", 'String'>
   readonly dataKey: Prisma.FieldRef<"Club", 'String'>
+  readonly logoUrl: Prisma.FieldRef<"Club", 'String'>
+  readonly presidentName: Prisma.FieldRef<"Club", 'String'>
+  readonly coachName: Prisma.FieldRef<"Club", 'String'>
+  readonly presidentId: Prisma.FieldRef<"Club", 'String'>
+  readonly coachId: Prisma.FieldRef<"Club", 'String'>
+  readonly championnatId: Prisma.FieldRef<"Club", 'String'>
   readonly provinceId: Prisma.FieldRef<"Club", 'String'>
   readonly createdAt: Prisma.FieldRef<"Club", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Club", 'DateTime'>
@@ -1627,6 +2617,63 @@ export type ClubDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
 }
 
 /**
+ * Club.president
+ */
+export type Club$presidentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
+}
+
+/**
+ * Club.coach
+ */
+export type Club$coachArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
+}
+
+/**
+ * Club.championnat
+ */
+export type Club$championnatArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Championnat
+   */
+  select?: Prisma.ChampionnatSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Championnat
+   */
+  omit?: Prisma.ChampionnatOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ChampionnatInclude<ExtArgs> | null
+  where?: Prisma.ChampionnatWhereInput
+}
+
+/**
  * Club.players
  */
 export type Club$playersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1672,6 +2719,54 @@ export type Club$usersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
   take?: number
   skip?: number
   distinct?: Prisma.UserScalarFieldEnum | Prisma.UserScalarFieldEnum[]
+}
+
+/**
+ * Club.matchesAsA
+ */
+export type Club$matchesAsAArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Match
+   */
+  select?: Prisma.MatchSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Match
+   */
+  omit?: Prisma.MatchOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MatchInclude<ExtArgs> | null
+  where?: Prisma.MatchWhereInput
+  orderBy?: Prisma.MatchOrderByWithRelationInput | Prisma.MatchOrderByWithRelationInput[]
+  cursor?: Prisma.MatchWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MatchScalarFieldEnum | Prisma.MatchScalarFieldEnum[]
+}
+
+/**
+ * Club.matchesAsB
+ */
+export type Club$matchesAsBArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Match
+   */
+  select?: Prisma.MatchSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Match
+   */
+  omit?: Prisma.MatchOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MatchInclude<ExtArgs> | null
+  where?: Prisma.MatchWhereInput
+  orderBy?: Prisma.MatchOrderByWithRelationInput | Prisma.MatchOrderByWithRelationInput[]
+  cursor?: Prisma.MatchWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MatchScalarFieldEnum | Prisma.MatchScalarFieldEnum[]
 }
 
 /**

@@ -28,7 +28,11 @@ export type ProvinceMinAggregateOutputType = {
   id: string | null
   name: string | null
   code: string | null
+  gCode: string | null
   dataKey: string | null
+  description: string | null
+  logoUrl: string | null
+  presidentId: string | null
   ligueId: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -38,7 +42,11 @@ export type ProvinceMaxAggregateOutputType = {
   id: string | null
   name: string | null
   code: string | null
+  gCode: string | null
   dataKey: string | null
+  description: string | null
+  logoUrl: string | null
+  presidentId: string | null
   ligueId: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -48,7 +56,11 @@ export type ProvinceCountAggregateOutputType = {
   id: number
   name: number
   code: number
+  gCode: number
   dataKey: number
+  description: number
+  logoUrl: number
+  presidentId: number
   ligueId: number
   createdAt: number
   updatedAt: number
@@ -60,7 +72,11 @@ export type ProvinceMinAggregateInputType = {
   id?: true
   name?: true
   code?: true
+  gCode?: true
   dataKey?: true
+  description?: true
+  logoUrl?: true
+  presidentId?: true
   ligueId?: true
   createdAt?: true
   updatedAt?: true
@@ -70,7 +86,11 @@ export type ProvinceMaxAggregateInputType = {
   id?: true
   name?: true
   code?: true
+  gCode?: true
   dataKey?: true
+  description?: true
+  logoUrl?: true
+  presidentId?: true
   ligueId?: true
   createdAt?: true
   updatedAt?: true
@@ -80,7 +100,11 @@ export type ProvinceCountAggregateInputType = {
   id?: true
   name?: true
   code?: true
+  gCode?: true
   dataKey?: true
+  description?: true
+  logoUrl?: true
+  presidentId?: true
   ligueId?: true
   createdAt?: true
   updatedAt?: true
@@ -163,7 +187,11 @@ export type ProvinceGroupByOutputType = {
   id: string
   name: string
   code: string
+  gCode: string | null
   dataKey: string
+  description: string | null
+  logoUrl: string | null
+  presidentId: string | null
   ligueId: string
   createdAt: Date
   updatedAt: Date
@@ -194,11 +222,16 @@ export type ProvinceWhereInput = {
   id?: Prisma.StringFilter<"Province"> | string
   name?: Prisma.StringFilter<"Province"> | string
   code?: Prisma.StringFilter<"Province"> | string
+  gCode?: Prisma.StringNullableFilter<"Province"> | string | null
   dataKey?: Prisma.StringFilter<"Province"> | string
+  description?: Prisma.StringNullableFilter<"Province"> | string | null
+  logoUrl?: Prisma.StringNullableFilter<"Province"> | string | null
+  presidentId?: Prisma.StringNullableFilter<"Province"> | string | null
   ligueId?: Prisma.StringFilter<"Province"> | string
   createdAt?: Prisma.DateTimeFilter<"Province"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Province"> | Date | string
   ligue?: Prisma.XOR<Prisma.LigueScalarRelationFilter, Prisma.LigueWhereInput>
+  president?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   clubs?: Prisma.ClubListRelationFilter
   users?: Prisma.UserListRelationFilter
 }
@@ -207,11 +240,16 @@ export type ProvinceOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   code?: Prisma.SortOrder
+  gCode?: Prisma.SortOrderInput | Prisma.SortOrder
   dataKey?: Prisma.SortOrder
+  description?: Prisma.SortOrderInput | Prisma.SortOrder
+  logoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  presidentId?: Prisma.SortOrderInput | Prisma.SortOrder
   ligueId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   ligue?: Prisma.LigueOrderByWithRelationInput
+  president?: Prisma.UserOrderByWithRelationInput
   clubs?: Prisma.ClubOrderByRelationAggregateInput
   users?: Prisma.UserOrderByRelationAggregateInput
 }
@@ -219,24 +257,33 @@ export type ProvinceOrderByWithRelationInput = {
 export type ProvinceWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   code?: string
+  presidentId?: string
   AND?: Prisma.ProvinceWhereInput | Prisma.ProvinceWhereInput[]
   OR?: Prisma.ProvinceWhereInput[]
   NOT?: Prisma.ProvinceWhereInput | Prisma.ProvinceWhereInput[]
   name?: Prisma.StringFilter<"Province"> | string
+  gCode?: Prisma.StringNullableFilter<"Province"> | string | null
   dataKey?: Prisma.StringFilter<"Province"> | string
+  description?: Prisma.StringNullableFilter<"Province"> | string | null
+  logoUrl?: Prisma.StringNullableFilter<"Province"> | string | null
   ligueId?: Prisma.StringFilter<"Province"> | string
   createdAt?: Prisma.DateTimeFilter<"Province"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Province"> | Date | string
   ligue?: Prisma.XOR<Prisma.LigueScalarRelationFilter, Prisma.LigueWhereInput>
+  president?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   clubs?: Prisma.ClubListRelationFilter
   users?: Prisma.UserListRelationFilter
-}, "id" | "code">
+}, "id" | "code" | "presidentId">
 
 export type ProvinceOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   code?: Prisma.SortOrder
+  gCode?: Prisma.SortOrderInput | Prisma.SortOrder
   dataKey?: Prisma.SortOrder
+  description?: Prisma.SortOrderInput | Prisma.SortOrder
+  logoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  presidentId?: Prisma.SortOrderInput | Prisma.SortOrder
   ligueId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -252,7 +299,11 @@ export type ProvinceScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"Province"> | string
   name?: Prisma.StringWithAggregatesFilter<"Province"> | string
   code?: Prisma.StringWithAggregatesFilter<"Province"> | string
+  gCode?: Prisma.StringNullableWithAggregatesFilter<"Province"> | string | null
   dataKey?: Prisma.StringWithAggregatesFilter<"Province"> | string
+  description?: Prisma.StringNullableWithAggregatesFilter<"Province"> | string | null
+  logoUrl?: Prisma.StringNullableWithAggregatesFilter<"Province"> | string | null
+  presidentId?: Prisma.StringNullableWithAggregatesFilter<"Province"> | string | null
   ligueId?: Prisma.StringWithAggregatesFilter<"Province"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Province"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Province"> | Date | string
@@ -262,10 +313,14 @@ export type ProvinceCreateInput = {
   id?: string
   name: string
   code: string
+  gCode?: string | null
   dataKey: string
+  description?: string | null
+  logoUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   ligue: Prisma.LigueCreateNestedOneWithoutProvincesInput
+  president?: Prisma.UserCreateNestedOneWithoutPresidedProvinceInput
   clubs?: Prisma.ClubCreateNestedManyWithoutProvinceInput
   users?: Prisma.UserCreateNestedManyWithoutProvinceInput
 }
@@ -274,7 +329,11 @@ export type ProvinceUncheckedCreateInput = {
   id?: string
   name: string
   code: string
+  gCode?: string | null
   dataKey: string
+  description?: string | null
+  logoUrl?: string | null
+  presidentId?: string | null
   ligueId: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -286,10 +345,14 @@ export type ProvinceUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
+  gCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dataKey?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ligue?: Prisma.LigueUpdateOneRequiredWithoutProvincesNestedInput
+  president?: Prisma.UserUpdateOneWithoutPresidedProvinceNestedInput
   clubs?: Prisma.ClubUpdateManyWithoutProvinceNestedInput
   users?: Prisma.UserUpdateManyWithoutProvinceNestedInput
 }
@@ -298,7 +361,11 @@ export type ProvinceUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
+  gCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dataKey?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  presidentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ligueId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -310,7 +377,11 @@ export type ProvinceCreateManyInput = {
   id?: string
   name: string
   code: string
+  gCode?: string | null
   dataKey: string
+  description?: string | null
+  logoUrl?: string | null
+  presidentId?: string | null
   ligueId: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -320,7 +391,10 @@ export type ProvinceUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
+  gCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dataKey?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -329,7 +403,11 @@ export type ProvinceUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
+  gCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dataKey?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  presidentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ligueId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -349,7 +427,11 @@ export type ProvinceCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   code?: Prisma.SortOrder
+  gCode?: Prisma.SortOrder
   dataKey?: Prisma.SortOrder
+  description?: Prisma.SortOrder
+  logoUrl?: Prisma.SortOrder
+  presidentId?: Prisma.SortOrder
   ligueId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -359,7 +441,11 @@ export type ProvinceMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   code?: Prisma.SortOrder
+  gCode?: Prisma.SortOrder
   dataKey?: Prisma.SortOrder
+  description?: Prisma.SortOrder
+  logoUrl?: Prisma.SortOrder
+  presidentId?: Prisma.SortOrder
   ligueId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -369,7 +455,11 @@ export type ProvinceMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   code?: Prisma.SortOrder
+  gCode?: Prisma.SortOrder
   dataKey?: Prisma.SortOrder
+  description?: Prisma.SortOrder
+  logoUrl?: Prisma.SortOrder
+  presidentId?: Prisma.SortOrder
   ligueId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -447,6 +537,18 @@ export type ProvinceCreateNestedOneWithoutUsersInput = {
   connect?: Prisma.ProvinceWhereUniqueInput
 }
 
+export type ProvinceCreateNestedOneWithoutPresidentInput = {
+  create?: Prisma.XOR<Prisma.ProvinceCreateWithoutPresidentInput, Prisma.ProvinceUncheckedCreateWithoutPresidentInput>
+  connectOrCreate?: Prisma.ProvinceCreateOrConnectWithoutPresidentInput
+  connect?: Prisma.ProvinceWhereUniqueInput
+}
+
+export type ProvinceUncheckedCreateNestedOneWithoutPresidentInput = {
+  create?: Prisma.XOR<Prisma.ProvinceCreateWithoutPresidentInput, Prisma.ProvinceUncheckedCreateWithoutPresidentInput>
+  connectOrCreate?: Prisma.ProvinceCreateOrConnectWithoutPresidentInput
+  connect?: Prisma.ProvinceWhereUniqueInput
+}
+
 export type ProvinceUpdateOneWithoutUsersNestedInput = {
   create?: Prisma.XOR<Prisma.ProvinceCreateWithoutUsersInput, Prisma.ProvinceUncheckedCreateWithoutUsersInput>
   connectOrCreate?: Prisma.ProvinceCreateOrConnectWithoutUsersInput
@@ -457,13 +559,37 @@ export type ProvinceUpdateOneWithoutUsersNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProvinceUpdateToOneWithWhereWithoutUsersInput, Prisma.ProvinceUpdateWithoutUsersInput>, Prisma.ProvinceUncheckedUpdateWithoutUsersInput>
 }
 
+export type ProvinceUpdateOneWithoutPresidentNestedInput = {
+  create?: Prisma.XOR<Prisma.ProvinceCreateWithoutPresidentInput, Prisma.ProvinceUncheckedCreateWithoutPresidentInput>
+  connectOrCreate?: Prisma.ProvinceCreateOrConnectWithoutPresidentInput
+  upsert?: Prisma.ProvinceUpsertWithoutPresidentInput
+  disconnect?: Prisma.ProvinceWhereInput | boolean
+  delete?: Prisma.ProvinceWhereInput | boolean
+  connect?: Prisma.ProvinceWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProvinceUpdateToOneWithWhereWithoutPresidentInput, Prisma.ProvinceUpdateWithoutPresidentInput>, Prisma.ProvinceUncheckedUpdateWithoutPresidentInput>
+}
+
+export type ProvinceUncheckedUpdateOneWithoutPresidentNestedInput = {
+  create?: Prisma.XOR<Prisma.ProvinceCreateWithoutPresidentInput, Prisma.ProvinceUncheckedCreateWithoutPresidentInput>
+  connectOrCreate?: Prisma.ProvinceCreateOrConnectWithoutPresidentInput
+  upsert?: Prisma.ProvinceUpsertWithoutPresidentInput
+  disconnect?: Prisma.ProvinceWhereInput | boolean
+  delete?: Prisma.ProvinceWhereInput | boolean
+  connect?: Prisma.ProvinceWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProvinceUpdateToOneWithWhereWithoutPresidentInput, Prisma.ProvinceUpdateWithoutPresidentInput>, Prisma.ProvinceUncheckedUpdateWithoutPresidentInput>
+}
+
 export type ProvinceCreateWithoutLigueInput = {
   id?: string
   name: string
   code: string
+  gCode?: string | null
   dataKey: string
+  description?: string | null
+  logoUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  president?: Prisma.UserCreateNestedOneWithoutPresidedProvinceInput
   clubs?: Prisma.ClubCreateNestedManyWithoutProvinceInput
   users?: Prisma.UserCreateNestedManyWithoutProvinceInput
 }
@@ -472,7 +598,11 @@ export type ProvinceUncheckedCreateWithoutLigueInput = {
   id?: string
   name: string
   code: string
+  gCode?: string | null
   dataKey: string
+  description?: string | null
+  logoUrl?: string | null
+  presidentId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   clubs?: Prisma.ClubUncheckedCreateNestedManyWithoutProvinceInput
@@ -512,7 +642,11 @@ export type ProvinceScalarWhereInput = {
   id?: Prisma.StringFilter<"Province"> | string
   name?: Prisma.StringFilter<"Province"> | string
   code?: Prisma.StringFilter<"Province"> | string
+  gCode?: Prisma.StringNullableFilter<"Province"> | string | null
   dataKey?: Prisma.StringFilter<"Province"> | string
+  description?: Prisma.StringNullableFilter<"Province"> | string | null
+  logoUrl?: Prisma.StringNullableFilter<"Province"> | string | null
+  presidentId?: Prisma.StringNullableFilter<"Province"> | string | null
   ligueId?: Prisma.StringFilter<"Province"> | string
   createdAt?: Prisma.DateTimeFilter<"Province"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Province"> | Date | string
@@ -522,10 +656,14 @@ export type ProvinceCreateWithoutClubsInput = {
   id?: string
   name: string
   code: string
+  gCode?: string | null
   dataKey: string
+  description?: string | null
+  logoUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   ligue: Prisma.LigueCreateNestedOneWithoutProvincesInput
+  president?: Prisma.UserCreateNestedOneWithoutPresidedProvinceInput
   users?: Prisma.UserCreateNestedManyWithoutProvinceInput
 }
 
@@ -533,7 +671,11 @@ export type ProvinceUncheckedCreateWithoutClubsInput = {
   id?: string
   name: string
   code: string
+  gCode?: string | null
   dataKey: string
+  description?: string | null
+  logoUrl?: string | null
+  presidentId?: string | null
   ligueId: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -560,10 +702,14 @@ export type ProvinceUpdateWithoutClubsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
+  gCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dataKey?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ligue?: Prisma.LigueUpdateOneRequiredWithoutProvincesNestedInput
+  president?: Prisma.UserUpdateOneWithoutPresidedProvinceNestedInput
   users?: Prisma.UserUpdateManyWithoutProvinceNestedInput
 }
 
@@ -571,7 +717,11 @@ export type ProvinceUncheckedUpdateWithoutClubsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
+  gCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dataKey?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  presidentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ligueId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -582,10 +732,14 @@ export type ProvinceCreateWithoutUsersInput = {
   id?: string
   name: string
   code: string
+  gCode?: string | null
   dataKey: string
+  description?: string | null
+  logoUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   ligue: Prisma.LigueCreateNestedOneWithoutProvincesInput
+  president?: Prisma.UserCreateNestedOneWithoutPresidedProvinceInput
   clubs?: Prisma.ClubCreateNestedManyWithoutProvinceInput
 }
 
@@ -593,7 +747,11 @@ export type ProvinceUncheckedCreateWithoutUsersInput = {
   id?: string
   name: string
   code: string
+  gCode?: string | null
   dataKey: string
+  description?: string | null
+  logoUrl?: string | null
+  presidentId?: string | null
   ligueId: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -603,6 +761,41 @@ export type ProvinceUncheckedCreateWithoutUsersInput = {
 export type ProvinceCreateOrConnectWithoutUsersInput = {
   where: Prisma.ProvinceWhereUniqueInput
   create: Prisma.XOR<Prisma.ProvinceCreateWithoutUsersInput, Prisma.ProvinceUncheckedCreateWithoutUsersInput>
+}
+
+export type ProvinceCreateWithoutPresidentInput = {
+  id?: string
+  name: string
+  code: string
+  gCode?: string | null
+  dataKey: string
+  description?: string | null
+  logoUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  ligue: Prisma.LigueCreateNestedOneWithoutProvincesInput
+  clubs?: Prisma.ClubCreateNestedManyWithoutProvinceInput
+  users?: Prisma.UserCreateNestedManyWithoutProvinceInput
+}
+
+export type ProvinceUncheckedCreateWithoutPresidentInput = {
+  id?: string
+  name: string
+  code: string
+  gCode?: string | null
+  dataKey: string
+  description?: string | null
+  logoUrl?: string | null
+  ligueId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  clubs?: Prisma.ClubUncheckedCreateNestedManyWithoutProvinceInput
+  users?: Prisma.UserUncheckedCreateNestedManyWithoutProvinceInput
+}
+
+export type ProvinceCreateOrConnectWithoutPresidentInput = {
+  where: Prisma.ProvinceWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProvinceCreateWithoutPresidentInput, Prisma.ProvinceUncheckedCreateWithoutPresidentInput>
 }
 
 export type ProvinceUpsertWithoutUsersInput = {
@@ -620,10 +813,14 @@ export type ProvinceUpdateWithoutUsersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
+  gCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dataKey?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ligue?: Prisma.LigueUpdateOneRequiredWithoutProvincesNestedInput
+  president?: Prisma.UserUpdateOneWithoutPresidedProvinceNestedInput
   clubs?: Prisma.ClubUpdateManyWithoutProvinceNestedInput
 }
 
@@ -631,18 +828,67 @@ export type ProvinceUncheckedUpdateWithoutUsersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
+  gCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dataKey?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  presidentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ligueId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   clubs?: Prisma.ClubUncheckedUpdateManyWithoutProvinceNestedInput
 }
 
+export type ProvinceUpsertWithoutPresidentInput = {
+  update: Prisma.XOR<Prisma.ProvinceUpdateWithoutPresidentInput, Prisma.ProvinceUncheckedUpdateWithoutPresidentInput>
+  create: Prisma.XOR<Prisma.ProvinceCreateWithoutPresidentInput, Prisma.ProvinceUncheckedCreateWithoutPresidentInput>
+  where?: Prisma.ProvinceWhereInput
+}
+
+export type ProvinceUpdateToOneWithWhereWithoutPresidentInput = {
+  where?: Prisma.ProvinceWhereInput
+  data: Prisma.XOR<Prisma.ProvinceUpdateWithoutPresidentInput, Prisma.ProvinceUncheckedUpdateWithoutPresidentInput>
+}
+
+export type ProvinceUpdateWithoutPresidentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  gCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dataKey?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ligue?: Prisma.LigueUpdateOneRequiredWithoutProvincesNestedInput
+  clubs?: Prisma.ClubUpdateManyWithoutProvinceNestedInput
+  users?: Prisma.UserUpdateManyWithoutProvinceNestedInput
+}
+
+export type ProvinceUncheckedUpdateWithoutPresidentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  gCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dataKey?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ligueId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  clubs?: Prisma.ClubUncheckedUpdateManyWithoutProvinceNestedInput
+  users?: Prisma.UserUncheckedUpdateManyWithoutProvinceNestedInput
+}
+
 export type ProvinceCreateManyLigueInput = {
   id?: string
   name: string
   code: string
+  gCode?: string | null
   dataKey: string
+  description?: string | null
+  logoUrl?: string | null
+  presidentId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -651,9 +897,13 @@ export type ProvinceUpdateWithoutLigueInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
+  gCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dataKey?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  president?: Prisma.UserUpdateOneWithoutPresidedProvinceNestedInput
   clubs?: Prisma.ClubUpdateManyWithoutProvinceNestedInput
   users?: Prisma.UserUpdateManyWithoutProvinceNestedInput
 }
@@ -662,7 +912,11 @@ export type ProvinceUncheckedUpdateWithoutLigueInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
+  gCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dataKey?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  presidentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   clubs?: Prisma.ClubUncheckedUpdateManyWithoutProvinceNestedInput
@@ -673,7 +927,11 @@ export type ProvinceUncheckedUpdateManyWithoutLigueInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
+  gCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dataKey?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  presidentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -722,11 +980,16 @@ export type ProvinceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   id?: boolean
   name?: boolean
   code?: boolean
+  gCode?: boolean
   dataKey?: boolean
+  description?: boolean
+  logoUrl?: boolean
+  presidentId?: boolean
   ligueId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   ligue?: boolean | Prisma.LigueDefaultArgs<ExtArgs>
+  president?: boolean | Prisma.Province$presidentArgs<ExtArgs>
   clubs?: boolean | Prisma.Province$clubsArgs<ExtArgs>
   users?: boolean | Prisma.Province$usersArgs<ExtArgs>
   _count?: boolean | Prisma.ProvinceCountOutputTypeDefaultArgs<ExtArgs>
@@ -736,52 +999,70 @@ export type ProvinceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   id?: boolean
   name?: boolean
   code?: boolean
+  gCode?: boolean
   dataKey?: boolean
+  description?: boolean
+  logoUrl?: boolean
+  presidentId?: boolean
   ligueId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   ligue?: boolean | Prisma.LigueDefaultArgs<ExtArgs>
+  president?: boolean | Prisma.Province$presidentArgs<ExtArgs>
 }, ExtArgs["result"]["province"]>
 
 export type ProvinceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
   code?: boolean
+  gCode?: boolean
   dataKey?: boolean
+  description?: boolean
+  logoUrl?: boolean
+  presidentId?: boolean
   ligueId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   ligue?: boolean | Prisma.LigueDefaultArgs<ExtArgs>
+  president?: boolean | Prisma.Province$presidentArgs<ExtArgs>
 }, ExtArgs["result"]["province"]>
 
 export type ProvinceSelectScalar = {
   id?: boolean
   name?: boolean
   code?: boolean
+  gCode?: boolean
   dataKey?: boolean
+  description?: boolean
+  logoUrl?: boolean
+  presidentId?: boolean
   ligueId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ProvinceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "code" | "dataKey" | "ligueId" | "createdAt" | "updatedAt", ExtArgs["result"]["province"]>
+export type ProvinceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "code" | "gCode" | "dataKey" | "description" | "logoUrl" | "presidentId" | "ligueId" | "createdAt" | "updatedAt", ExtArgs["result"]["province"]>
 export type ProvinceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   ligue?: boolean | Prisma.LigueDefaultArgs<ExtArgs>
+  president?: boolean | Prisma.Province$presidentArgs<ExtArgs>
   clubs?: boolean | Prisma.Province$clubsArgs<ExtArgs>
   users?: boolean | Prisma.Province$usersArgs<ExtArgs>
   _count?: boolean | Prisma.ProvinceCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ProvinceIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   ligue?: boolean | Prisma.LigueDefaultArgs<ExtArgs>
+  president?: boolean | Prisma.Province$presidentArgs<ExtArgs>
 }
 export type ProvinceIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   ligue?: boolean | Prisma.LigueDefaultArgs<ExtArgs>
+  president?: boolean | Prisma.Province$presidentArgs<ExtArgs>
 }
 
 export type $ProvincePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Province"
   objects: {
     ligue: Prisma.$LiguePayload<ExtArgs>
+    president: Prisma.$UserPayload<ExtArgs> | null
     clubs: Prisma.$ClubPayload<ExtArgs>[]
     users: Prisma.$UserPayload<ExtArgs>[]
   }
@@ -789,7 +1070,11 @@ export type $ProvincePayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     id: string
     name: string
     code: string
+    gCode: string | null
     dataKey: string
+    description: string | null
+    logoUrl: string | null
+    presidentId: string | null
     ligueId: string
     createdAt: Date
     updatedAt: Date
@@ -1188,6 +1473,7 @@ readonly fields: ProvinceFieldRefs;
 export interface Prisma__ProvinceClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   ligue<T extends Prisma.LigueDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LigueDefaultArgs<ExtArgs>>): Prisma.Prisma__LigueClient<runtime.Types.Result.GetResult<Prisma.$LiguePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  president<T extends Prisma.Province$presidentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Province$presidentArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   clubs<T extends Prisma.Province$clubsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Province$clubsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClubPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   users<T extends Prisma.Province$usersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Province$usersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -1222,7 +1508,11 @@ export interface ProvinceFieldRefs {
   readonly id: Prisma.FieldRef<"Province", 'String'>
   readonly name: Prisma.FieldRef<"Province", 'String'>
   readonly code: Prisma.FieldRef<"Province", 'String'>
+  readonly gCode: Prisma.FieldRef<"Province", 'String'>
   readonly dataKey: Prisma.FieldRef<"Province", 'String'>
+  readonly description: Prisma.FieldRef<"Province", 'String'>
+  readonly logoUrl: Prisma.FieldRef<"Province", 'String'>
+  readonly presidentId: Prisma.FieldRef<"Province", 'String'>
   readonly ligueId: Prisma.FieldRef<"Province", 'String'>
   readonly createdAt: Prisma.FieldRef<"Province", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Province", 'DateTime'>
@@ -1624,6 +1914,25 @@ export type ProvinceDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Limit how many Provinces to delete.
    */
   limit?: number
+}
+
+/**
+ * Province.president
+ */
+export type Province$presidentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
 }
 
 /**

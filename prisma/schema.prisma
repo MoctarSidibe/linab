@@ -8,11 +8,23 @@ datasource db {
 }
 
 enum Role {
-  super_admin
-  linab_admin
+  admin_technique
+  secretaire_general
+  president_linab
   province_admin
   club_admin
-  federation_admin
+  treasurer
+  vice_president
+  secretaire_general_adjoint
+  treasurer_adjoint
+  communication
+}
+
+enum PaymentStatus {
+  pending
+  paid
+  rejected
+  exempted
 }
 
 enum PlayerStatus {
@@ -28,99 +40,279 @@ model Federation {
   id        String   @id @default(cuid())
   name      String
   code      String   @unique
+  logoUrl   String?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  ligues    Ligue[]
-  users     User[]
+  ligues Ligue[]
+  users  User[]
 }
 
 model Ligue {
   id           String   @id @default(cuid())
   name         String
   code         String   @unique
-  dataKey      String   // hierarchical key: "federationId|ligueId"
+  dataKey      String // hierarchical key: "federationId|ligueId"
+  logoUrl      String?
   federationId String
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
-  federation   Federation @relation(fields: [federationId], references: [id])
-  provinces    Province[]
-  users        User[]
+  federation Federation @relation(fields: [federationId], references: [id])
+  provinces  Province[]
+  users      User[]
 }
 
 model Province {
-  id        String   @id @default(cuid())
-  name      String
-  code      String   @unique
-  dataKey   String   // hierarchical key: "federationId|ligueId|provinceId"
-  ligueId   String
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id          String   @id @default(cuid())
+  name        String
+  code        String   @unique
+  gCode       String? // Codification: G1=Estuaire, G2=Haut-Ogooué, etc.
+  dataKey     String // hierarchical key: "federationId|ligueId|provinceId"
+  description String?
+  logoUrl     String?
+  presidentId String?  @unique
+  ligueId     String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 
-  ligue      Ligue    @relation(fields: [ligueId], references: [id])
-  clubs      Club[]
-  users      User[]
+  ligue     Ligue  @relation(fields: [ligueId], references: [id])
+  president User?  @relation("ProvincePresident", fields: [presidentId], references: [id])
+  clubs     Club[]
+  users     User[]
 }
 
 model Club {
-  id         String   @id @default(cuid())
-  name       String
-  code       String   @unique
-  dataKey    String   // hierarchical key: "federationId|ligueId|provinceId|clubId"
-  provinceId String
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
+  id            String   @id @default(cuid())
+  name          String
+  code          String   @unique
+  dataKey       String // hierarchical key: "federationId|ligueId|provinceId|clubId"
+  logoUrl       String?
+  presidentName String?
+  coachName     String?
+  presidentId   String?  @unique
+  coachId       String?  @unique
+  championnatId String?
+  provinceId    String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
 
-  province   Province @relation(fields: [provinceId], references: [id])
-  players    Player[]
-  users      User[]
+  province    Province     @relation(fields: [provinceId], references: [id])
+  president   User?        @relation("ClubPresident", fields: [presidentId], references: [id])
+  coach       User?        @relation("ClubCoach", fields: [coachId], references: [id])
+  championnat Championnat? @relation(fields: [championnatId], references: [id])
+  players     Player[]
+  users       User[]
+  matchesAsA  Match[]      @relation("MatchClubA")
+  matchesAsB  Match[]      @relation("MatchClubB")
+}
+
+// Championships are gendered: separate competitions for men and women
+enum Gender {
+  HOMME
+  FEMME
+}
+
+model Saison {
+  id        String   @id @default(cuid())
+  label     String   @unique
+  active    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  championnats Championnat[]
+}
+
+model Championnat {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  gender    Gender
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  saisonId String?
+  saison   Saison? @relation(fields: [saisonId], references: [id])
+
+  clubs   Club[]
+  matches Match[]
+}
+
+model Match {
+  id            String      @id @default(cuid())
+  championnatId String
+  championnat   Championnat @relation(fields: [championnatId], references: [id])
+  numero        Int?
+  journee       String?
+  phase         String?
+  date          DateTime    @db.Date
+  heure         String?
+  lieu          String?
+  equipeA       String
+  equipeB       String
+  scoreA        Int?
+  scoreB        Int?
+  vainqueur     String?
+  objectif      String?
+  // Real club links (null when a side is a play-off placeholder)
+  clubAId       String?
+  clubBId       String?
+  clubA         Club?       @relation("MatchClubA", fields: [clubAId], references: [id])
+  clubB         Club?       @relation("MatchClubB", fields: [clubBId], references: [id])
+  stats         MatchStats?
+  playerStats   PlayerMatchStats[]
+
+  @@index([championnatId, date])
+}
+
+// NBA/FIBA-style player stat line, unique per player per match (all fields optional).
+// Points are never stored — always computed as 2*twoMade + 3*threeMade + ftMade.
+model PlayerMatchStats {
+  id       String @id @default(cuid())
+  matchId  String
+  playerId String
+  match    Match  @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  player   Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  minutes Int?
+  started Boolean?
+
+  twoMade   Int?
+  twoAtt    Int?
+  threeMade Int?
+  threeAtt  Int?
+  ftMade    Int?
+  ftAtt     Int?
+
+  orb Int?
+  drb Int?
+  ast Int?
+  stl Int?
+  blk Int?
+  tov Int?
+  fouls Int?
+
+  @@unique([matchId, playerId])
+  @@index([playerId])
+}
+
+// NBA-style team box score, one per match (all fields optional)
+model MatchStats {
+  id      String @id @default(cuid())
+  matchId String @unique
+  match   Match  @relation(fields: [matchId], references: [id], onDelete: Cascade)
+
+  // Score par quart-temps
+  q1A Int?
+  q2A Int?
+  q3A Int?
+  q4A Int?
+  q1B Int?
+  q2B Int?
+  q3B Int?
+  q4B Int?
+
+  // Tirs (marqués / tentés séparés)
+  twoMadeA   Int?
+  twoAttA    Int?
+  threeMadeA Int?
+  threeAttA  Int?
+  ftMadeA    Int?
+  ftAttA     Int?
+  twoMadeB   Int?
+  twoAttB    Int?
+  threeMadeB Int?
+  threeAttB  Int?
+  ftMadeB    Int?
+  ftAttB     Int?
+
+  // Rebonds
+  orbA Int?
+  drbA Int?
+  orbB Int?
+  drbB Int?
+
+  // Compteurs
+  astA   Int?
+  stlA   Int?
+  blkA   Int?
+  tovA   Int?
+  foulsA Int?
+  astB   Int?
+  stlB   Int?
+  blkB   Int?
+  tovB   Int?
+  foulsB Int?
 }
 
 model User {
-  id           String   @id @default(cuid())
-  email        String   @unique
-  password     String
-  name         String
-  role         Role
-  federationId String?
-  ligueId      String?
-  provinceId   String?
-  clubId       String?
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  canManageCalendar Boolean  @default(false)
+  id                String   @id @default(cuid())
+  email             String   @unique
+  password          String
+  name              String
+  role              Role
+  federationId      String?
+  ligueId           String?
+  provinceId        String?
+  clubId            String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
 
-  federation   Federation? @relation(fields: [federationId], references: [id])
-  ligue        Ligue?      @relation(fields: [ligueId], references: [id])
-  province     Province?   @relation(fields: [provinceId], references: [id])
-  club         Club?       @relation(fields: [clubId], references: [id])
+  federation Federation? @relation(fields: [federationId], references: [id])
+  ligue      Ligue?      @relation(fields: [ligueId], references: [id])
+  province   Province?   @relation(fields: [provinceId], references: [id])
+  club       Club?       @relation(fields: [clubId], references: [id])
+
+  presidedProvince Province? @relation("ProvincePresident")
+  presidedClub     Club?     @relation("ClubPresident")
+  coachedClub      Club?     @relation("ClubCoach")
 }
 
 model Player {
-  id                String       @id @default(cuid())
-  immatriculation   String?      @unique
-  firstName         String
-  lastName          String
-  dateOfBirth       DateTime
-  nationality       String       @default("Gabonaise")
-  category          String?      // Senior, Junior U20, Cadet U18, Minime U16, Poussin U14
-  qualificationDate DateTime?
-  phone             String?
-  email             String?
-  position          String?      // Meneur, Arrière, Ailier, Ailier-fort, Pivot
-  height            Float?       // cm
-  weight            Float?       // kg
-  photoUrl          String?
-  identityDoc       String?
-  birthCert         String?
-  status            PlayerStatus @default(draft)
-  clubId            String
-  licenseId         String?      @unique
-  createdAt         DateTime     @default(now())
-  updatedAt         DateTime     @updatedAt
+  id                     String        @id @default(cuid())
+  immatriculation        String?       @unique
+  firstName              String
+  lastName               String
+  dateOfBirth            DateTime
+  nationality            String        @default("Gabonaise")
+  category               String? // Senior, Junior U20, Cadet U18, Minime U16, Poussin U14
+  qualificationDate      DateTime?
+  phone                  String?
+  email                  String?
+  position               String? // Meneur, Arrière, Ailier, Ailier-fort, Pivot
+  height                 Float? // cm
+  weight                 Float? // kg
+  photoUrl               String?
+  identityDoc            String?
+  birthCert              String?
+  status                 PlayerStatus  @default(draft)
+  paymentStatus          PaymentStatus @default(pending)
+  bordereauUrl           String?
+  sentToLinabAt          DateTime?
+  forwardedToTreasurerAt DateTime?
 
-  club          Club     @relation(fields: [clubId], references: [id])
-  license       License?
+  // Audit attribution — who acted at each workflow step.
+  // Plain strings (no FK): names survive title removal AND account deletion.
+  createdById            String?
+  createdByName          String?
+  submittedById          String?
+  submittedByName        String?
+  provinceApprovedById   String?
+  provinceApprovedByName String?
+  forwardedById          String?
+  forwardedByName        String?
+  paymentById            String?
+  paymentByName          String?
+  licensedById           String?
+  licensedByName         String?
+
+  clubId    String
+  licenseId String?  @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  club    Club     @relation(fields: [clubId], references: [id])
+  license License?
+  matchStats PlayerMatchStats[]
 
   @@index([clubId])
   @@index([status])
@@ -128,9 +320,9 @@ model Player {
 
 model ActivityLog {
   id        String   @id @default(cuid())
-  action    String   // create_player, update_status, create_user, etc.
-  detail    String   // Human-readable description
-  entity    String   // Player, User, Club, etc.
+  action    String // create_player, update_status, create_user, etc.
+  detail    String // Human-readable description
+  entity    String // Player, User, Club, etc.
   entityId  String?
   userId    String?
   userEmail String?
@@ -140,16 +332,29 @@ model ActivityLog {
 }
 
 model License {
-  id              String   @id @default(cuid())
-  number          String   @unique
-  playerId        String   @unique
-  issuedAt        DateTime @default(now())
-  expiresAt       DateTime
-  pdfUrl          String?  // Path to generated license PDF
-  issuedByLigueId String?
+  id                   String   @id @default(cuid())
+  number               String   @unique
+  playerId             String   @unique
+  issuedAt             DateTime @default(now())
+  expiresAt            DateTime
+  pdfUrl               String? // Path to generated license PDF
+  issuedByLigueId      String?
   issuedByFederationId String?
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
 
-  player          Player   @relation(fields: [playerId], references: [id])
+  player Player @relation(fields: [playerId], references: [id])
+}
+
+// Editable role×permission matrix (backoffice Permissions page).
+// Source of truth for can() checks; seeded with the historical defaults.
+model RolePermission {
+  id            String  @id @default(cuid())
+  role          Role
+  permissionKey String
+  granted       Boolean @default(false)
+  updatedAt     DateTime @updatedAt
+
+  @@unique([role, permissionKey])
+  @@index([permissionKey])
 }

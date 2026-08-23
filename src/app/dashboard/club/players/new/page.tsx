@@ -1,6 +1,6 @@
-"use client"
+﻿"use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -13,11 +13,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { ArrowLeft, Save, Upload } from "lucide-react"
+import { ArrowLeft, Save, Upload, FileText, X } from "lucide-react"
 import { useToast } from "@/components/ui/toast"
 import Link from "next/link"
 
-export const dynamic = 'force-dynamic'
+export const dynamic = "force-dynamic"
 
 const positions = [
   { value: "Meneur", label: "Meneur (PG)" },
@@ -27,7 +27,7 @@ const positions = [
   { value: "Pivot", label: "Pivot (C)" },
 ]
 
-const categories = ["Senior", "Junior U20", "Cadet U18", "Minime U16", "Poussin U14"]
+const categories = ["Senior Men", "Senior Women", "Junior U20", "Cadet U18", "Minime U16", "Poussin U14"]
 
 async function uploadFile(file: File): Promise<string> {
   const fd = new FormData()
@@ -47,6 +47,9 @@ export default function NewPlayerPage() {
   const [identityDoc, setIdentityDoc] = useState<File | null>(null)
   const [birthCert, setBirthCert] = useState<File | null>(null)
   const [photo, setPhoto] = useState<File | null>(null)
+  const [photoPreview, setPhotoPreview] = useState<string | null>(null)
+  const [identityDocPreview, setIdentityDocPreview] = useState<string | null>(null)
+  const [birthCertPreview, setBirthCertPreview] = useState<string | null>(null)
   const [form, setForm] = useState({
     firstName: "",
     lastName: "",
@@ -60,6 +63,35 @@ export default function NewPlayerPage() {
     height: "",
     weight: "",
   })
+
+  useEffect(() => {
+    return () => {
+      if (photoPreview) URL.revokeObjectURL(photoPreview)
+      if (identityDocPreview) URL.revokeObjectURL(identityDocPreview)
+      if (birthCertPreview) URL.revokeObjectURL(birthCertPreview)
+    }
+  }, [photoPreview, identityDocPreview, birthCertPreview])
+
+  function handlePhoto(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0] || null
+    setPhoto(file)
+    if (photoPreview) URL.revokeObjectURL(photoPreview)
+    setPhotoPreview(file ? URL.createObjectURL(file) : null)
+  }
+
+  function handleIdentityDoc(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0] || null
+    setIdentityDoc(file)
+    if (identityDocPreview) URL.revokeObjectURL(identityDocPreview)
+    setIdentityDocPreview(file ? URL.createObjectURL(file) : null)
+  }
+
+  function handleBirthCert(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0] || null
+    setBirthCert(file)
+    if (birthCertPreview) URL.revokeObjectURL(birthCertPreview)
+    setBirthCertPreview(file ? URL.createObjectURL(file) : null)
+  }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -115,7 +147,7 @@ export default function NewPlayerPage() {
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label htmlFor="firstName">Prenom *</Label>
                 <Input
@@ -136,7 +168,7 @@ export default function NewPlayerPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label htmlFor="dateOfBirth">Date de naissance *</Label>
                 <Input
@@ -157,7 +189,7 @@ export default function NewPlayerPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label htmlFor="category">Categorie</Label>
                 <Select value={form.category} onValueChange={(v) => setForm({ ...form, category: v })}>
@@ -198,7 +230,7 @@ export default function NewPlayerPage() {
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label htmlFor="phone">Telephone</Label>
                 <Input
@@ -219,7 +251,7 @@ export default function NewPlayerPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label htmlFor="height">Taille (cm)</Label>
                 <Input
@@ -244,48 +276,88 @@ export default function NewPlayerPage() {
 
             <CardTitle className="text-lg pt-4">Photo & Documents</CardTitle>
 
-            <div className="space-y-2">
-              <Label htmlFor="photo">Photo d'identite (demi carte photo)</Label>
-              <div className="flex items-center gap-2">
-                <Input
-                  id="photo"
-                  type="file"
-                  accept="image/*"
-                  onChange={(e) => setPhoto(e.target.files?.[0] || null)}
-                  className="text-sm file:mr-2 file:py-1 file:px-3 file:rounded file:border-0 file:bg-blue-50 file:text-blue-700"
-                />
-                {photo && <Upload className="h-4 w-4 text-green-600 shrink-0" />}
+            <div className="space-y-3">
+              <Label>Photo d'identite (demi carte photo)</Label>
+              <div className="flex items-start gap-4">
+                <div className="flex-1">
+                  <Input
+                    type="file"
+                    accept="image/*"
+                    onChange={handlePhoto}
+                    className="text-sm file:mr-2 file:py-1 file:px-3 file:rounded file:border-0 file:bg-blue-50 file:text-blue-700"
+                  />
+                </div>
+                {photoPreview && (
+                  <div className="relative shrink-0">
+                    <img src={photoPreview} alt="Photo preview" className="w-20 h-24 object-cover rounded border" />
+                    <button
+                      type="button"
+                      onClick={() => { setPhoto(null); if (photoPreview) URL.revokeObjectURL(photoPreview); setPhotoPreview(null) }}
+                      className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full p-0.5"
+                    >
+                      <X className="h-3 w-3" />
+                    </button>
+                  </div>
+                )}
               </div>
             </div>
 
-            <div className="h-4"></div>
-
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="identityDoc">Piece d'identite</Label>
-                <div className="flex items-center gap-2">
-                  <Input
-                    id="identityDoc"
-                    type="file"
-                    accept="image/*,.pdf"
-                    onChange={(e) => setIdentityDoc(e.target.files?.[0] || null)}
-                    className="text-sm file:mr-2 file:py-1 file:px-3 file:rounded file:border-0 file:bg-blue-50 file:text-blue-700"
-                  />
-                  {identityDoc && <Upload className="h-4 w-4 text-green-600 shrink-0" />}
-                </div>
+                <Label>Piece d'identite</Label>
+                <Input
+                  type="file"
+                  accept="image/*,.pdf"
+                  onChange={handleIdentityDoc}
+                  className="text-sm file:mr-2 file:py-1 file:px-3 file:rounded file:border-0 file:bg-blue-50 file:text-blue-700"
+                />
+                {identityDocPreview && (
+                  <div className="relative w-fit">
+                    {identityDoc?.type.startsWith("image/") ? (
+                      <img src={identityDocPreview} alt="ID preview" className="h-16 w-16 object-cover rounded border" />
+                    ) : (
+                      <div className="flex items-center gap-2 text-sm text-gray-600 bg-gray-50 rounded border p-2">
+                        <FileText className="h-5 w-5 text-blue-500" />
+                        <span className="truncate max-w-[100px]">{identityDoc?.name}</span>
+                      </div>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => { setIdentityDoc(null); if (identityDocPreview) URL.revokeObjectURL(identityDocPreview); setIdentityDocPreview(null) }}
+                      className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full p-0.5"
+                    >
+                      <X className="h-3 w-3" />
+                    </button>
+                  </div>
+                )}
               </div>
               <div className="space-y-2">
-                <Label htmlFor="birthCert">Acte de naissance</Label>
-                <div className="flex items-center gap-2">
-                  <Input
-                    id="birthCert"
-                    type="file"
-                    accept="image/*,.pdf"
-                    onChange={(e) => setBirthCert(e.target.files?.[0] || null)}
-                    className="text-sm file:mr-2 file:py-1 file:px-3 file:rounded file:border-0 file:bg-blue-50 file:text-blue-700"
-                  />
-                  {birthCert && <Upload className="h-4 w-4 text-green-600 shrink-0" />}
-                </div>
+                <Label>Acte de naissance</Label>
+                <Input
+                  type="file"
+                  accept="image/*,.pdf"
+                  onChange={handleBirthCert}
+                  className="text-sm file:mr-2 file:py-1 file:px-3 file:rounded file:border-0 file:bg-blue-50 file:text-blue-700"
+                />
+                {birthCertPreview && (
+                  <div className="relative w-fit">
+                    {birthCert?.type.startsWith("image/") ? (
+                      <img src={birthCertPreview} alt="Birth cert preview" className="h-16 w-16 object-cover rounded border" />
+                    ) : (
+                      <div className="flex items-center gap-2 text-sm text-gray-600 bg-gray-50 rounded border p-2">
+                        <FileText className="h-5 w-5 text-blue-500" />
+                        <span className="truncate max-w-[100px]">{birthCert?.name}</span>
+                      </div>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => { setBirthCert(null); if (birthCertPreview) URL.revokeObjectURL(birthCertPreview); setBirthCertPreview(null) }}
+                      className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full p-0.5"
+                    >
+                      <X className="h-3 w-3" />
+                    </button>
+                  </div>
+                )}
               </div>
             </div>
 

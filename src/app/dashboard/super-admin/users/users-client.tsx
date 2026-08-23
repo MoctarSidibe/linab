@@ -9,7 +9,9 @@ import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Badge } from "@/components/ui/badge"
 import { useToast } from "@/components/ui/toast"
-import { Plus, UserCheck, X, Key, Eye } from "lucide-react"
+import { Plus, UserCheck, X, Key, Eye, Pencil, Trash2 } from "lucide-react"
+import { RoleBadge } from "@/components/role-badge"
+import { roleLabels } from "@/lib/role-labels"
 
 interface Province {
   id: string; name: string; code: string
@@ -40,15 +42,7 @@ interface Props {
   provinces: Province[]
   clubs: Club[]
   ligues: Ligue[]
-  federations: Federation[]
-}
-
-const roleLabels: Record<string, string> = {
-  super_admin: "Super Admin",
-  linab_admin: "LINAB Admin",
-  province_admin: "Province Admin",
-  club_admin: "Club Admin",
-  federation_admin: "Fédération Admin",
+  currentUserId: string
 }
 
 function getEntityName(user: User): string {
@@ -56,7 +50,7 @@ function getEntityName(user: User): string {
   if (user.club) return user.club.name
   if (user.ligue) return user.ligue.name
   if (user.federation) return user.federation.name
-  if (user.role === "super_admin") return "Super Admin"
+  if (user.role === "admin_technique") return "LINAB"
   return "—"
 }
 
@@ -68,7 +62,7 @@ function getEntityType(user: User): string {
   return "—"
 }
 
-export function UsersClient({ users, provinces, clubs, ligues, federations }: Props) {
+export function UsersClient({ users, provinces, clubs, ligues, currentUserId }: Props) {
   const router = useRouter()
   const { addToast } = useToast()
   const [showForm, setShowForm] = useState(false)
@@ -82,6 +76,12 @@ export function UsersClient({ users, provinces, clubs, ligues, federations }: Pr
   const [selectedUser, setSelectedUser] = useState<User | null>(null)
   const [resetLoading, setResetLoading] = useState(false)
   const [resetResult, setResetResult] = useState<{ email: string; password: string } | null>(null)
+  const [editingUser, setEditingUser] = useState<User | null>(null)
+  const [editName, setEditName] = useState("")
+  const [editRole, setEditRole] = useState("")
+  const [editEntityId, setEditEntityId] = useState("")
+  const [editLoading, setEditLoading] = useState(false)
+  const [deletingUserId, setDeletingUserId] = useState<string | null>(null)
 
   function resetForm() {
     setEmail("")
@@ -140,10 +140,63 @@ export function UsersClient({ users, provinces, clubs, ligues, federations }: Pr
     }
   }
 
-  function renderEntitySelector() {
-    if (role === "province_admin") {
+  function openEdit(user: User) {
+    setSelectedUser(null)
+    setResetResult(null)
+    setEditingUser(user)
+    setEditName(user.name)
+    setEditRole(user.role)
+    setEditEntityId(user.province?.id || user.club?.id || user.ligue?.id || "")
+  }
+
+  async function handleEditSubmit(e: React.FormEvent) {
+    e.preventDefault()
+    if (!editingUser) return
+    setEditLoading(true)
+
+    try {
+      const res = await fetch(`/api/admin/users/${editingUser.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: editName, role: editRole, entityId: editEntityId || null }),
+      })
+      if (!res.ok) {
+        const data = await res.json()
+        throw new Error(data.error || "Erreur")
+      }
+      addToast("Utilisateur modifié avec succès", "success")
+      setEditingUser(null)
+      router.refresh()
+    } catch (err: unknown) {
+      addToast(err instanceof Error ? err.message : "Erreur", "error")
+    } finally {
+      setEditLoading(false)
+    }
+  }
+
+  async function handleDeleteUser(user: User) {
+    if (!confirm(`Supprimer le compte de ${user.name} (${user.email}) ? Cette action est irréversible.`)) return
+    setDeletingUserId(user.id)
+
+    try {
+      const res = await fetch(`/api/admin/users/${user.id}`, { method: "DELETE" })
+      if (!res.ok) {
+        const data = await res.json()
+        throw new Error(data.error || "Erreur")
+      }
+      addToast("Utilisateur supprimé", "success")
+      router.refresh()
+    } catch (err: unknown) {
+      addToast(err instanceof Error ? err.message : "Erreur lors de la suppression", "error")
+    } finally {
+      setDeletingUserId(null)
+    }
+  }
+
+  function renderEntitySelector(roleValue: string, entityIdValue: string, onEntityChange: (v: string) => void) {
+    if (roleValue === "province_admin") {
       return (
-        <Select value={entityId} onValueChange={setEntityId} required>
+        <Select value={entityIdValue} onValueChange={onEntityChange} required>
           <SelectTrigger><SelectValue placeholder="Sélectionner une province" /></SelectTrigger>
           <SelectContent>
             {provinces.map((p) => (
@@ -153,9 +206,9 @@ export function UsersClient({ users, provinces, clubs, ligues, federations }: Pr
         </Select>
       )
     }
-    if (role === "club_admin") {
+    if (roleValue === "club_admin") {
       return (
-        <Select value={entityId} onValueChange={setEntityId} required>
+        <Select value={entityIdValue} onValueChange={onEntityChange} required>
           <SelectTrigger><SelectValue placeholder="Sélectionner un club" /></SelectTrigger>
           <SelectContent>
             {clubs.map((c) => (
@@ -165,21 +218,21 @@ export function UsersClient({ users, provinces, clubs, ligues, federations }: Pr
         </Select>
       )
     }
-    if (role === "federation_admin") {
+    if (roleValue === "secretaire_general" || roleValue === "secretaire_general_adjoint" || roleValue === "president_linab" || roleValue === "vice_president" || roleValue === "treasurer" || roleValue === "treasurer_adjoint" || roleValue === "communication") {
       return (
-        <Select value={entityId} onValueChange={setEntityId} required>
-          <SelectTrigger><SelectValue placeholder="Sélectionner une fédération" /></SelectTrigger>
+        <Select value={entityIdValue} onValueChange={onEntityChange} required>
+          <SelectTrigger><SelectValue placeholder="Sélectionner une ligue" /></SelectTrigger>
           <SelectContent>
-            {federations.map((f) => (
-              <SelectItem key={f.id} value={f.id}>{f.name} ({f.code})</SelectItem>
+            {ligues.map((l) => (
+              <SelectItem key={l.id} value={l.id}>{l.name} ({l.code})</SelectItem>
             ))}
           </SelectContent>
         </Select>
       )
     }
-    if (role === "linab_admin") {
+    if (roleValue === "admin_technique") {
       return (
-        <Select value={entityId} onValueChange={setEntityId}>
+        <Select value={entityIdValue} onValueChange={onEntityChange}>
           <SelectTrigger><SelectValue placeholder="Sélectionner une ligue (optionnel)" /></SelectTrigger>
           <SelectContent>
             {ligues.map((l) => (
@@ -195,7 +248,7 @@ export function UsersClient({ users, provinces, clubs, ligues, federations }: Pr
   return (
     <>
       <Card>
-        <CardHeader className="flex flex-row items-center justify-between">
+        <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-2">
           <CardTitle className="text-lg text-[#4f46e5]">Liste des Utilisateurs</CardTitle>
           <Button onClick={() => setShowForm(!showForm)} className="bg-[#4f46e5] hover:bg-[#4f46e5]/90">
             <Plus className="h-4 w-4 mr-1" />
@@ -235,7 +288,7 @@ export function UsersClient({ users, provinces, clubs, ligues, federations }: Pr
                   {role && (
                     <div className="space-y-2">
                       <Label>Entité associée</Label>
-                      {renderEntitySelector()}
+                      {renderEntitySelector(role, entityId, setEntityId)}
                     </div>
                   )}
                 </div>
@@ -248,57 +301,96 @@ export function UsersClient({ users, provinces, clubs, ligues, federations }: Pr
           )}
 
           <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b text-left">
-                  <th className="pb-3 font-medium text-gray-500">Email</th>
-                  <th className="pb-3 font-medium text-gray-500">Nom</th>
-                  <th className="pb-3 font-medium text-gray-500">Rôle</th>
-                  <th className="pb-3 font-medium text-gray-500">Entité</th>
-                  <th className="pb-3 font-medium text-gray-500">Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {users.map((user) => (
-                  <tr
-                    key={user.id}
-                    className="border-b last:border-0 hover:bg-gray-50 cursor-pointer"
-                    onClick={() => { setSelectedUser(user); setResetResult(null) }}
-                  >
-                    <td className="py-3">{user.email}</td>
-                    <td className="py-3">{user.name}</td>
-                    <td className="py-3">
-                      <Badge variant="secondary" className="text-xs">
-                        {roleLabels[user.role] || user.role}
-                      </Badge>
-                    </td>
-                    <td className="py-3 text-gray-600">{getEntityName(user)}</td>
-                    <td className="py-3">
+          <table className="w-full text-sm [&_td]:align-middle [&_th]:align-middle">
+            <thead>
+              <tr className="border-b border-gray-200 text-left">
+                <th className="pb-2 px-3 font-medium text-gray-400 text-xs uppercase tracking-wider">Email</th>
+                <th className="pb-2 px-3 font-medium text-gray-400 text-xs uppercase tracking-wider">Nom</th>
+                <th className="pb-2 px-3 font-medium text-gray-400 text-xs uppercase tracking-wider">Rôle</th>
+                <th className="pb-2 px-3 font-medium text-gray-400 text-xs uppercase tracking-wider">Entité</th>
+                <th className="pb-2 px-3 font-medium text-gray-400 text-xs uppercase tracking-wider">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {users.map((user) => (
+                <tr
+                  key={user.id}
+                  className="border-b border-gray-100 hover:bg-gray-50/60 cursor-pointer"
+                  onClick={() => { setSelectedUser(user); setResetResult(null) }}
+                >
+                  <td className="py-2 px-3 text-xs text-gray-600">{user.email}</td>
+                  <td className="py-2 px-3 text-xs font-medium text-gray-800">{user.name}</td>
+                  <td className="py-2 px-3">
+                    <RoleBadge role={user.role} />
+                  </td>
+                  <td className="py-2 px-3 text-xs text-gray-500">{getEntityName(user)}</td>
+                  <td className="py-2 px-3">
+                    <div className="flex items-center gap-1">
                       <Button
                         size="sm"
                         variant="ghost"
+                        className="h-7 w-7 p-0"
+                        title="Voir les détails"
                         onClick={(e) => { e.stopPropagation(); setSelectedUser(user); setResetResult(null) }}
                       >
-                        <Eye className="h-4 w-4" />
+                        <Eye className="h-3.5 w-3.5" />
                       </Button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        className="h-7 w-7 p-0"
+                        title="Modifier"
+                        onClick={(e) => { e.stopPropagation(); openEdit(user) }}
+                      >
+                        <Pencil className="h-3.5 w-3.5" />
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        className="h-7 w-7 p-0 text-[#4f46e5] hover:text-[#4f46e5] hover:bg-indigo-50"
+                        title="Regénérer le mot de passe"
+                        disabled={resetLoading}
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          if (!confirm(`Regénérer le mot de passe de ${user.name} (${user.email}) ? L'ancien mot de passe deviendra invalide.`)) return
+                          setSelectedUser(user)
+                          setResetResult(null)
+                          handleResetPassword(user.id)
+                        }}
+                      >
+                        <Key className="h-3.5 w-3.5" />
+                      </Button>
+                      {user.id !== currentUserId && (
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          className="h-7 w-7 p-0 text-red-600 hover:text-red-700 hover:bg-red-50"
+                          title="Supprimer"
+                          disabled={deletingUserId === user.id}
+                          onClick={(e) => { e.stopPropagation(); handleDeleteUser(user) }}
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </Button>
+                      )}
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
           </div>
         </CardContent>
       </Card>
 
       {credentialModal && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-          <Card className="w-full max-w-md mx-4">
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+          <Card className="w-full max-w-md mx-4 max-h-[90vh] overflow-y-auto">
             <CardHeader>
               <CardTitle className="text-lg text-[#4f46e5]">Identifiants de Connexion</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <p className="text-sm text-gray-600">
-                Les identifiants ci-dessous ne seront plus affichés. Veuillez les partager avec l'utilisateur.
+                Les identifiants ci-dessous ne seront plus affichés. Veuillez les partager avec l&apos;utilisateur.
               </p>
               <div className="p-3 bg-indigo-50 rounded-md space-y-2">
                 <div className="text-sm">
@@ -315,7 +407,7 @@ export function UsersClient({ users, provinces, clubs, ligues, federations }: Pr
                 onClick={() => setCredentialModal(null)}
               >
                 <UserCheck className="h-4 w-4 mr-1" />
-                J'ai noté les identifiants
+                J&apos;ai noté les identifiants
               </Button>
             </CardContent>
           </Card>
@@ -323,10 +415,10 @@ export function UsersClient({ users, provinces, clubs, ligues, federations }: Pr
       )}
 
       {selectedUser && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-          <Card className="w-full max-w-md mx-4">
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+          <Card className="w-full max-w-md mx-4 max-h-[90vh] overflow-y-auto">
             <CardHeader className="flex flex-row items-center justify-between">
-              <CardTitle className="text-lg text-[#4f46e5]">Détails de l'Utilisateur</CardTitle>
+              <CardTitle className="text-lg text-[#4f46e5]">Détails de l&apos;Utilisateur</CardTitle>
               <Button variant="ghost" size="sm" onClick={() => { setSelectedUser(null); setResetResult(null) }}>
                 <X className="h-4 w-4" />
               </Button>
@@ -372,6 +464,66 @@ export function UsersClient({ users, provinces, clubs, ligues, federations }: Pr
               >
                 Fermer
               </Button>
+            </CardContent>
+          </Card>
+        </div>
+      )}
+
+      {editingUser && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+          <Card className="w-full max-w-md mx-4 max-h-[90vh] overflow-y-auto">
+            <CardHeader className="flex flex-row items-center justify-between">
+              <CardTitle className="text-lg text-[#4f46e5]">Modifier l&apos;Utilisateur</CardTitle>
+              <Button variant="ghost" size="sm" onClick={() => setEditingUser(null)}>
+                <X className="h-4 w-4" />
+              </Button>
+            </CardHeader>
+            <CardContent>
+              <form onSubmit={handleEditSubmit} className="space-y-4">
+                <div className="p-3 bg-indigo-50 rounded-md text-sm">
+                  <span className="font-medium">Email: </span>{editingUser.email}
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="edit-name">Nom</Label>
+                  <Input id="edit-name" value={editName} onChange={(e) => setEditName(e.target.value)} required />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="edit-role">Rôle</Label>
+                  {editingUser.id === currentUserId ? (
+                    <div className="space-y-1">
+                      <Input id="edit-role" value={roleLabels[editRole] || editRole} disabled />
+                      <p className="text-xs text-gray-500">Vous ne pouvez pas modifier votre propre rôle.</p>
+                    </div>
+                  ) : (
+                    <Select value={editRole} onValueChange={(v) => { setEditRole(v); setEditEntityId("") }}>
+                      <SelectTrigger id="edit-role"><SelectValue /></SelectTrigger>
+                      <SelectContent>
+                        {Object.entries(roleLabels).map(([key, label]) => (
+                          <SelectItem key={key} value={key}>{label}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  )}
+                </div>
+                {editRole && (
+                  <div className="space-y-2">
+                    <Label>Entité associée</Label>
+                    {renderEntitySelector(editRole, editEntityId, setEditEntityId)}
+                  </div>
+                )}
+                <div className="flex gap-2 pt-2">
+                  <Button
+                    type="submit"
+                    disabled={editLoading}
+                    className="flex-1 bg-[#4f46e5] hover:bg-[#4f46e5]/90"
+                  >
+                    {editLoading ? "Enregistrement..." : "Enregistrer"}
+                  </Button>
+                  <Button type="button" variant="outline" onClick={() => setEditingUser(null)}>
+                    Annuler
+                  </Button>
+                </div>
+              </form>
             </CardContent>
           </Card>
         </div>

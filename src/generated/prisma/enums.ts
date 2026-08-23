@@ -10,14 +10,29 @@
 */
 
 export const Role = {
-  super_admin: 'super_admin',
-  linab_admin: 'linab_admin',
+  admin_technique: 'admin_technique',
+  secretaire_general: 'secretaire_general',
+  president_linab: 'president_linab',
   province_admin: 'province_admin',
   club_admin: 'club_admin',
-  federation_admin: 'federation_admin'
+  treasurer: 'treasurer',
+  vice_president: 'vice_president',
+  secretaire_general_adjoint: 'secretaire_general_adjoint',
+  treasurer_adjoint: 'treasurer_adjoint',
+  communication: 'communication'
 } as const
 
 export type Role = (typeof Role)[keyof typeof Role]
+
+
+export const PaymentStatus = {
+  pending: 'pending',
+  paid: 'paid',
+  rejected: 'rejected',
+  exempted: 'exempted'
+} as const
+
+export type PaymentStatus = (typeof PaymentStatus)[keyof typeof PaymentStatus]
 
 
 export const PlayerStatus = {
@@ -30,3 +45,11 @@ export const PlayerStatus = {
 } as const
 
 export type PlayerStatus = (typeof PlayerStatus)[keyof typeof PlayerStatus]
+
+
+export const Gender = {
+  HOMME: 'HOMME',
+  FEMME: 'FEMME'
+} as const
+
+export type Gender = (typeof Gender)[keyof typeof Gender]

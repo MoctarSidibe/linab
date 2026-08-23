@@ -15,99 +15,119 @@ interface Player {
   club: { name: string; province: { name: string } }
 }
 
+interface License {
+  number: string
+  issuedAt: Date
+  expiresAt: Date
+}
+
 interface Props {
   player: Player | null
+  license?: License | null
   open: boolean
   onClose: () => void
   onConfirm: () => void
   loading?: boolean
 }
 
-export function LicensePreviewModal({ player, open, onClose, onConfirm, loading }: Props) {
+export function LicensePreviewModal({ player, license, open, onClose, onConfirm, loading }: Props) {
   if (!open || !player) return null
+
+  const today = new Date()
+  const licNumber = license?.number || player.immatriculation || "_____"
+  const issuedDate = license?.issuedAt ? new Date(license.issuedAt) : today
+  const expiresDate = license?.expiresAt ? new Date(license.expiresAt) : new Date(today.getFullYear() + 1, 8, 30)
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4" onClick={onClose}>
-      <div className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full p-6 relative" onClick={(e) => e.stopPropagation()}>
-        <button onClick={onClose} className="absolute top-3 right-3 text-gray-400 hover:text-gray-700">
+      <div className="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-6 relative" onClick={(e) => e.stopPropagation()}>
+        <button onClick={onClose} className="absolute top-3 right-3 text-gray-400 hover:text-gray-700 z-10">
           <X className="h-5 w-5" />
         </button>
 
         <h2 className="text-lg font-bold text-gray-800 mb-4">Aperçu de la Licence</h2>
 
-        {/* License Card Preview */}
+        {/* License Card Preview — CR80 */}
         <div
           className="relative w-full overflow-hidden rounded-xl shadow-lg border mx-auto"
           style={{
-            aspectRatio: "600 / 400",
-            background: "linear-gradient(135deg, #008000 0%, #FFD700 40%, #0033CC 70%, #1a4a8a 100%)",
+            aspectRatio: "634 / 400",
+            background: "linear-gradient(180deg, #0a4d25 0%, #0d5e2e 100%)",
           }}
         >
-          {/* Watermark logo */}
-          <div className="absolute inset-0 flex items-center justify-center opacity-[0.08] pointer-events-none">
-            <div className="w-48 h-48 rounded-full bg-white" />
+          {/* Gold accent line */}
+          <div className="absolute inset-x-0 top-0 h-[3px]" style={{ background: "#d4a017" }} />
+
+          {/* Top bar */}
+          <div className="absolute inset-x-0 top-0 h-[48px] bg-black/25" />
+
+          {/* LINAB logo top-left */}
+          <div className="absolute top-[8px] left-[14px] w-[32px] h-[32px] rounded-full bg-white/20 flex items-center justify-center overflow-hidden">
+            <img src="/linab-logo.png" alt="LINAB" className="w-full h-full object-cover" />
           </div>
 
-          {/* Top-left logo */}
-          <div className="absolute top-3 left-4 w-14 h-14 rounded-full bg-white/20 flex items-center justify-center text-white text-xs font-bold">
-            LOGO
+          {/* FEGABAB logo top-right */}
+          <div className="absolute top-[8px] right-[14px] w-[32px] h-[32px] rounded-full bg-white/20 flex items-center justify-center overflow-hidden">
+            <img src="/fegabo-logo.png" alt="FEGABAB" className="w-full h-full object-cover" />
           </div>
 
-          {/* Title */}
-          <div className="absolute top-3 left-20">
-            <div className="text-white font-bold text-sm">LICENCE OFFICIELLE</div>
-            <div className="text-white/80 text-[10px]">FAGABAB - LINAB</div>
+          {/* Title centered */}
+          <div className="absolute inset-x-0 top-[9px] text-center">
+            <div className="text-white font-bold text-[14px] tracking-wide">LICENCE OFFICIELLE</div>
+            <div className="text-white/80 text-[7px] tracking-wider">FEGABAB — LINAB</div>
           </div>
 
-          {/* Photo */}
-          <div className="absolute top-14 left-4 w-[100px] h-[130px] rounded-lg overflow-hidden border-2 border-white">
-            {player.photoUrl ? (
-              <img src={player.photoUrl} alt="" className="w-full h-full object-cover" />
-            ) : (
-              <div className="w-full h-full bg-white/20 flex items-center justify-center text-white/60 text-[10px]">PHOTO</div>
-            )}
+          {/* Photo left */}
+          <div className="absolute top-[62px] left-[22px]">
+            <div className="w-[95px] h-[125px] rounded overflow-hidden border border-white bg-black/10">
+              {player.photoUrl ? (
+                <img src={player.photoUrl} alt="" className="w-full h-full object-cover" />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center text-white/40 text-[9px]">—</div>
+              )}
+            </div>
           </div>
 
-          {/* Data fields */}
-          <div className="absolute top-14 left-[125px] right-4 space-y-[3px]">
+          {/* Data fields — clean 2-column */}
+          <div className="absolute top-[62px] left-[138px] right-[12px]">
             {[
-              { label: "NOM", value: player.lastName.toUpperCase() },
-              { label: "PRENOM", value: player.firstName },
-              { label: "IMMATRICULATION", value: player.immatriculation || "N/A" },
-              { label: "DATE NAISSANCE", value: new Date(player.dateOfBirth).toLocaleDateString("fr-FR") },
-              { label: "NATIONALITE", value: player.nationality },
-              { label: "CATEGORIE", value: player.category || "N/A" },
-              { label: "POSTE", value: player.position || "N/A" },
-              { label: "CLUB", value: player.club.name },
-            ].map((field) => (
-              <div key={field.label} className="bg-white/15 rounded px-2 py-[2px] flex justify-between">
-                <span className="text-[8px] text-white/70 uppercase tracking-wider">{field.label}</span>
-                <span className="text-[10px] text-white font-semibold">{field.value}</span>
+              ["NOM", player.lastName.toUpperCase(), "PRÉNOM", player.firstName],
+              ["NÉ(E) LE", new Date(player.dateOfBirth).toLocaleDateString("fr-FR"), "NATIONALITÉ", player.nationality],
+              ["CLUB", player.club.name, "CATÉGORIE", player.category || "—"],
+              ["IMMATRICULATION", player.immatriculation || "—", "POSTE", player.position || "—"],
+            ].map(([l1, v1, l2, v2], i) => (
+              <div key={i} className="mb-[6px]">
+                <div className="flex">
+                  <div className="w-[48%]">
+                    <div className="text-[5.5px] text-green-300/70 uppercase tracking-wider">{l1}</div>
+                    <div className="text-[10px] text-white font-bold truncate">{v1}</div>
+                  </div>
+                  <div className="w-[48%] ml-[4%]">
+                    <div className="text-[5.5px] text-green-300/70 uppercase tracking-wider">{l2}</div>
+                    <div className="text-[10px] text-white font-bold truncate">{v2}</div>
+                  </div>
+                </div>
               </div>
             ))}
           </div>
 
-          {/* License number & dates */}
-          <div className="absolute bottom-8 left-4">
-            <div className="text-[9px] text-white font-bold">
-              Licence N°: {player.immatriculation ? `${player.immatriculation}-LIC` : "_____"}
-            </div>
-            <div className="text-[7px] text-white/70">
-              Valable du: {new Date().toLocaleDateString("fr-FR")} au:{" "}
-              {new Date(new Date().setFullYear(new Date().getFullYear() + 1)).toLocaleDateString("fr-FR")}
+          {/* License info line */}
+          <div className="absolute bottom-[44px] left-[22px] right-[22px]">
+            <div className="h-px bg-white/20 mb-[6px]" />
+            <div className="text-[9px] text-white font-bold">Licence N°: {licNumber}</div>
+            <div className="text-[7px] text-green-300/70">
+              Valable du: {issuedDate.toLocaleDateString("fr-FR")} au: {expiresDate.toLocaleDateString("fr-FR")}
             </div>
           </div>
 
-          {/* QR code placeholder */}
-          <div className="absolute bottom-3 right-3 w-[60px] h-[60px] bg-white/20 rounded flex items-center justify-center text-white/50 text-[6px] text-center leading-tight">
-            QR
-            <br />
-            CODE
+          {/* QR placeholder bottom-right */}
+          <div className="absolute bottom-[12px] right-[14px] w-[52px] h-[52px] bg-white/10 rounded flex items-center justify-center text-white/30 text-[5px] text-center leading-tight">
+            QR<br />CODE
           </div>
 
-          {/* Footer date */}
-          <div className="absolute bottom-3 left-4 text-[6px] text-white/60">
-            Emis le: {new Date().toLocaleDateString("fr-FR")}
+          {/* Footer */}
+          <div className="absolute bottom-[14px] left-[22px] text-[6px] text-green-300/60">
+            Émis le: {issuedDate.toLocaleDateString("fr-FR")}
           </div>
         </div>
 
