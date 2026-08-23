@@ -13,7 +13,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
 
   const player = await prisma.player.findUnique({
     where: { id },
-    include: { club: true, license: true },
+    include: { club: { include: { province: true } }, license: true },
   })
 
   if (!player) return NextResponse.json({ error: "Joueur introuvable" }, { status: 404 })
@@ -24,6 +24,10 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   }
 
   try {
+    const saison =
+      (await prisma.saison.findFirst({ where: { active: true }, select: { label: true } })) ??
+      (await prisma.saison.findFirst({ orderBy: { label: "desc" }, select: { label: true } }))
+
     const pdfBytes = await generateLicensePdf(
       {
         id: player.id,
@@ -35,7 +39,10 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
         category: player.category,
         position: player.position,
         photoUrl: player.photoUrl,
-        club: { name: player.club.name },
+        club: { name: player.club.name, logoUrl: player.club.logoUrl },
+        league: player.club.province
+          ? { name: player.club.province.name, logoUrl: player.club.province.logoUrl }
+          : null,
       },
       {
         number: player.license.number,
@@ -43,6 +50,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
         expiresAt: player.license.expiresAt,
       },
       process.env.NEXTAUTH_URL || "http://localhost:3000",
+      saison?.label ?? null,
     )
 
     const pdfFilename = `license-${player.immatriculation || player.id}-${Date.now()}.pdf`

@@ -123,7 +123,7 @@ export default function FederationLicensesPage() {
                           {regenerating === license.player.id ? "..." : "PDF"}
                         </Button>
                         {license.pdfUrl && (
-                          <a href={license.pdfUrl} target="_blank">
+                          <a href={`/api/players/${license.player.id}/license-pdf`} target="_blank">
                             <Button size="sm" variant="ghost" className="h-7 w-7 p-0">
                               <Download className="h-3 w-3" />
                             </Button>

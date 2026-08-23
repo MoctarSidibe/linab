@@ -12,7 +12,7 @@ interface Player {
   category?: string | null
   position?: string | null
   photoUrl?: string | null
-  club: { name: string; province: { name: string } }
+  club: { name: string; logoUrl?: string | null; province: { name: string; logoUrl?: string | null } }
 }
 
 interface License {
@@ -28,9 +28,10 @@ interface Props {
   onClose: () => void
   onConfirm: () => void
   loading?: boolean
+  seasonLabel?: string | null
 }
 
-export function LicensePreviewModal({ player, license, open, onClose, onConfirm, loading }: Props) {
+export function LicensePreviewModal({ player, license, open, onClose, onConfirm, loading, seasonLabel }: Props) {
   if (!open || !player) return null
 
   const today = new Date()
@@ -66,19 +67,34 @@ export function LicensePreviewModal({ player, license, open, onClose, onConfirm,
             <img src="/linab-logo.png" alt="LINAB" className="w-full h-full object-cover" />
           </div>
 
-          {/* FEGABAB logo top-right */}
-          <div className="absolute top-[8px] right-[14px] w-[32px] h-[32px] rounded-full bg-white/20 flex items-center justify-center overflow-hidden">
+          {/* FEGABAB logo top-right + FF juste après */}
+          <div className="absolute top-[8px] right-[60px] w-[32px] h-[32px] rounded-full bg-white/20 flex items-center justify-center overflow-hidden">
             <img src="/fegabo-logo.png" alt="FEGABAB" className="w-full h-full object-cover" />
+          </div>
+          <div className="absolute top-[7px] right-[14px] h-[34px] flex items-center">
+            <img src="/ff.png?v=1" alt="FF" className="h-full w-auto object-contain" />
           </div>
 
           {/* Title centered */}
           <div className="absolute inset-x-0 top-[9px] text-center">
             <div className="text-white font-bold text-[14px] tracking-wide">LICENCE OFFICIELLE</div>
-            <div className="text-white/80 text-[7px] tracking-wider">FEGABAB — LINAB</div>
+            <div className="text-white/80 text-[7px] tracking-wider">LIGUE NATIONALE DE BASKETBALL</div>
           </div>
 
+          {/* Saison — badge doré mis en évidence sous le titre */}
+          {seasonLabel && (
+            <div className="absolute inset-x-0 top-[54px] flex justify-center">
+              <div
+                className="px-2.5 py-[2px] rounded-sm text-[9px] font-bold tracking-wide"
+                style={{ background: "#d4a017", color: "#0a4d25", border: "1px solid rgba(255,255,255,0.85)" }}
+              >
+                SAISON {seasonLabel}
+              </div>
+            </div>
+          )}
+
           {/* Photo left */}
-          <div className="absolute top-[62px] left-[22px]">
+          <div className="absolute top-[78px] left-[22px]">
             <div className="w-[95px] h-[125px] rounded overflow-hidden border border-white bg-black/10">
               {player.photoUrl ? (
                 <img src={player.photoUrl} alt="" className="w-full h-full object-cover" />
@@ -89,7 +105,7 @@ export function LicensePreviewModal({ player, license, open, onClose, onConfirm,
           </div>
 
           {/* Data fields — clean 2-column */}
-          <div className="absolute top-[62px] left-[138px] right-[12px]">
+          <div className="absolute top-[78px] left-[138px] right-[12px]">
             {[
               ["NOM", player.lastName.toUpperCase(), "PRÉNOM", player.firstName],
               ["NÉ(E) LE", new Date(player.dateOfBirth).toLocaleDateString("fr-FR"), "NATIONALITÉ", player.nationality],
@@ -111,18 +127,33 @@ export function LicensePreviewModal({ player, license, open, onClose, onConfirm,
             ))}
           </div>
 
-          {/* License info line */}
-          <div className="absolute bottom-[44px] left-[22px] right-[22px]">
-            <div className="h-px bg-white/20 mb-[6px]" />
+          {/* License info line — s'arrête avant la rangée QR/logos */}
+          <div className="absolute bottom-[44px] left-[22px] right-[200px]">
             <div className="text-[9px] text-white font-bold">Licence N°: {licNumber}</div>
             <div className="text-[7px] text-green-300/70">
               Valable du: {issuedDate.toLocaleDateString("fr-FR")} au: {expiresDate.toLocaleDateString("fr-FR")}
             </div>
           </div>
 
-          {/* QR placeholder bottom-right */}
-          <div className="absolute bottom-[12px] right-[14px] w-[52px] h-[52px] bg-white/10 rounded flex items-center justify-center text-white/30 text-[5px] text-center leading-tight">
-            QR<br />CODE
+          {/* QR agrandi + logos ligue & club sur la même rangée */}
+          <div className="absolute bottom-[14px] right-[14px] flex items-center gap-[10px]">
+            {player.club.province.logoUrl ? (
+              <img
+                src={player.club.province.logoUrl}
+                alt=""
+                className="w-[44px] h-[44px] rounded-full object-cover ring-1 ring-white/60"
+              />
+            ) : null}
+            {player.club.logoUrl ? (
+              <img
+                src={player.club.logoUrl}
+                alt=""
+                className="w-[52px] h-[52px] rounded-full object-cover ring-1 ring-white/60"
+              />
+            ) : null}
+            <div className="w-[68px] h-[68px] bg-white rounded flex items-center justify-center text-gray-400 text-[6px] text-center leading-tight">
+              QR<br />CODE
+            </div>
           </div>
 
           {/* Footer */}

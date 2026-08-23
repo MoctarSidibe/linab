@@ -312,7 +312,7 @@ export function PlayersTable({ players, userRole }: PlayersTableProps) {
                           )}
                           {player.bordereauUrl && (
                             <a
-                              href={player.bordereauUrl}
+                              href={`/api/players/${player.id}/bordereau`}
                               target="_blank"
                               className="inline-flex items-center gap-0.5 text-[11px] text-blue-600 hover:underline"
                             >
@@ -322,7 +322,7 @@ export function PlayersTable({ players, userRole }: PlayersTableProps) {
                           )}
                           {player.status === "licensed" && player.license?.pdfUrl && (
                             <a
-                              href={player.license.pdfUrl}
+                              href={`/api/players/${player.id}/license-pdf`}
                               target="_blank"
                               className="inline-flex items-center gap-0.5 text-[11px] text-green-600 hover:underline"
                             >

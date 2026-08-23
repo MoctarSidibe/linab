@@ -2,6 +2,9 @@ import { auth } from "@/lib/auth"
 import { prisma } from "@/lib/prisma"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { RecentActivity } from "@/components/recent-activity"
+import { NameBadge } from "@/components/name-badge"
+import { PendingTasksCards } from "@/components/pending-tasks-cards"
+import { getPendingTasks } from "@/lib/tasks"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Users, Plus, FileText, CheckCircle2, DollarSign, Clock } from "lucide-react"
@@ -30,19 +33,34 @@ export default async function ClubDashboard() {
     prisma.player.count({ where: { clubId, status: { in: ["linab_approved", "licensed"] } } }),
     prisma.player.count({ where: { clubId, status: "submitted", paymentStatus: "pending" } }),
   ])
+  const pendingTasks = await getPendingTasks(session?.user)
 
   return (
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-blue-700">Mon Club</h1>
         <p className="text-gray-500">{club?.name} — {club?.province.name}</p>
-        <p className={`text-sm mt-1 ${club?.president || club?.coach ? "text-gray-500" : "text-gray-400 italic"}`}>
-          {club?.president && <>Président : {club.president.name}</>}
-          {club?.president && club?.coach && <span className="mx-2">·</span>}
-          {club?.coach && <>Entraîneur : {club.coach.name}</>}
-          {!club?.president && !club?.coach && "Aucun président ou entraîneur désigné"}
-        </p>
+        <div className="flex items-center gap-2 mt-1 flex-wrap min-w-0">
+          {club?.president && (
+            <>
+              <span className="text-sm text-gray-500">Président :</span>
+              <NameBadge name={club.president.name} tone="blue" />
+            </>
+          )}
+          {club?.coach && (
+            <>
+              {club?.president && <span className="text-gray-300">·</span>}
+              <span className="text-sm text-gray-500">Entraîneur :</span>
+              <NameBadge name={club.coach.name} tone="sky" />
+            </>
+          )}
+          {!club?.president && !club?.coach && (
+            <span className="text-sm text-gray-400 italic">Aucun président ou entraîneur désigné</span>
+          )}
+        </div>
       </div>
+
+      <PendingTasksCards tasks={pendingTasks} />
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
         <Card>

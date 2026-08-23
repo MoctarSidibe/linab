@@ -28,6 +28,7 @@ import { useState } from "react"
 import { signOut } from "next-auth/react"
 import { RoleBadge } from "@/components/role-badge"
 import { EntityLogo } from "@/components/entity-logo"
+import { NotificationBell } from "@/components/notification-bell"
 
 interface SidebarProps {
   role: string
@@ -133,7 +134,7 @@ const roleConfig: Record<string, { title: string; color: string; nav: { label: s
     },
 }
 
-export function Sidebar({ role, entityLogo, ligueTitle }: SidebarProps) {
+export function Sidebar({ role, userName, entityLogo, ligueTitle }: SidebarProps) {
   const pathname = usePathname()
   const [collapsed, setCollapsed] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -182,7 +183,7 @@ export function Sidebar({ role, entityLogo, ligueTitle }: SidebarProps) {
         {/* Header */}
         <div
           className={cn(
-            "relative bg-gradient-to-b from-white/[0.08] to-transparent border-b border-white/10 px-4 py-2.5",
+            "relative bg-gradient-to-b from-white/[0.08] to-transparent border-b border-white/10 px-4 py-2",
             collapsed && "lg:px-2 lg:py-3"
           )}
         >
@@ -198,7 +199,7 @@ export function Sidebar({ role, entityLogo, ligueTitle }: SidebarProps) {
               src={entityLogo}
               alt={ligueTitle || "LINAB"}
               size="md"
-              className={cn("ring-1 ring-white/20 shadow-lg", collapsed ? "lg:!w-9 lg:!h-9" : "!w-14 !h-14")}
+              className={cn("ring-1 ring-white/20 shadow-lg", collapsed ? "lg:!w-9 lg:!h-9" : "!w-12 !h-12")}
             />
             <div className={cn("min-w-0", collapsed && "lg:hidden")}>
               <div className="text-xs font-bold leading-snug truncate">Ligue Nationale de Basket-Ball</div>
@@ -213,12 +214,21 @@ export function Sidebar({ role, entityLogo, ligueTitle }: SidebarProps) {
                 </span>
                 <RoleBadge role={role} />
               </div>
+              {userName && (
+                <div
+                  className={cn("mt-1 flex items-start gap-1.5 min-w-0", collapsed && "lg:hidden")}
+                  title={userName}
+                >
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shrink-0 mt-1 shadow-[0_0_4px_rgba(52,211,153,0.8)]" aria-hidden="true" />
+                  <span className="text-[11px] font-semibold text-white/85 leading-snug whitespace-normal break-words">{userName}</span>
+                </div>
+              )}
             </div>
           </div>
         </div>
 
         {/* Navigation */}
-        <nav className="flex-1 px-3 py-1 space-y-0 overflow-y-auto">
+        <nav className="flex-1 min-h-0 px-3 py-1 space-y-0 overflow-y-auto">
           {config.nav.map((item) => {
             const Icon = item.icon
             const isActive = bestMatchHref === item.href
@@ -227,13 +237,13 @@ export function Sidebar({ role, entityLogo, ligueTitle }: SidebarProps) {
                 <Button
                   variant="ghost"
                   className={cn(
-                    "w-full justify-start text-white/70 hover:text-white hover:bg-white/10 h-8 px-3 text-[13px]",
+                    "w-full justify-start text-white/70 hover:text-white hover:bg-white/10 h-7 px-3 text-xs",
                     collapsed && "lg:justify-center lg:px-2",
                     isActive && "bg-white/15 text-white font-medium"
                   )}
                 >
                   <Icon className="h-4 w-4 shrink-0" />
-                  <span className={cn("ml-3", collapsed && "lg:hidden")}>{item.label}</span>
+                  <span className={cn("ml-2.5", collapsed && "lg:hidden")}>{item.label}</span>
                 </Button>
               </Link>
             )
@@ -244,6 +254,7 @@ export function Sidebar({ role, entityLogo, ligueTitle }: SidebarProps) {
 
         {/* Footer — actions */}
         <div className="px-1.5 pb-1.5 space-y-0">
+          <NotificationBell collapsed={collapsed} />
           <Button
             variant="ghost"
             className={cn(

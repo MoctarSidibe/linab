@@ -2,6 +2,7 @@ import { auth } from "@/lib/auth"
 import { prisma } from "@/lib/prisma"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Shield, Users } from "lucide-react"
+import { EntityLogo } from "@/components/entity-logo"
 
 export const dynamic = 'force-dynamic'
 
@@ -33,9 +34,13 @@ export default async function ProvinceClubsPage() {
         {province?.clubs.map((club) => (
           <Card key={club.id} className="hover:shadow-md transition-shadow">
             <CardHeader className="flex flex-row items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center">
-                <Shield className="h-5 w-5 text-blue-600" />
-              </div>
+              {club.logoUrl ? (
+                <EntityLogo src={club.logoUrl} alt={club.name} size="xs" />
+              ) : (
+                <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center">
+                  <Shield className="h-5 w-5 text-blue-600" />
+                </div>
+              )}
               <div>
                 <CardTitle className="text-base">{club.name}</CardTitle>
                 <p className="text-xs text-gray-400">Code: {club.code}</p>

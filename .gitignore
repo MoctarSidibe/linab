@@ -17,3 +17,8 @@ query
 
 # Runtime uploads (user content, not source)
 public/uploads/
+
+# PDF/PNG test artifacts (local design iterations)
+test-license.pdf
+LICENCE_RENDU_REFERENCE.png
+licence-*.pdf

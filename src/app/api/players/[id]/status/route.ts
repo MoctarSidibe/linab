@@ -112,6 +112,10 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
 
     // Generate PDF license card (always overwrite)
     try {
+      const saison =
+        (await prisma.saison.findFirst({ where: { active: true }, select: { label: true } })) ??
+        (await prisma.saison.findFirst({ orderBy: { label: "desc" }, select: { label: true } }))
+
       const pdfBytes = await generateLicensePdf(
         {
           id: player.id,
@@ -123,7 +127,10 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
           category: player.category,
           position: player.position,
           photoUrl: player.photoUrl,
-          club: { name: updated.club.name },
+          club: { name: updated.club.name, logoUrl: updated.club.logoUrl },
+          league: updated.club.province
+            ? { name: updated.club.province.name, logoUrl: updated.club.province.logoUrl }
+            : null,
         },
         {
           number: license.number,
@@ -131,6 +138,7 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
           expiresAt: license.expiresAt,
         },
         process.env.NEXTAUTH_URL || "http://localhost:3000",
+        saison?.label ?? null,
       )
 
       const pdfFilename = `license-${player.immatriculation || player.id}-${Date.now()}.pdf`

@@ -1,9 +1,10 @@
-import { PDFDocument, rgb, StandardFonts } from "pdf-lib"
+import { PDFDocument, rgb, StandardFonts, pushGraphicsState, popGraphicsState, moveTo, lineTo, appendBezierCurve, closePath, clip, endPath, scale } from "pdf-lib"
+import type { PDFImage, PDFPage } from "pdf-lib"
 import * as QRCode from "qrcode"
 import fs from "fs/promises"
 import path from "path"
 
-// CR80 card: 85.6mm x 54mm
+// CR80 card LANDSCAPE : 85.6mm x 53.98mm (dessin en unités 634x400, mis à l'échelle à l'impression)
 const WIDTH = 634
 const HEIGHT = 400
 
@@ -16,6 +17,7 @@ function hexToRgb(hex: string) {
 
 const GREEN_DARK = { r: 0.039, g: 0.302, b: 0.145 }
 const GREEN_MID = { r: 0.051, g: 0.369, b: 0.180 }
+const GREEN_DARK_RAW = rgb(GREEN_DARK.r, GREEN_DARK.g, GREEN_DARK.b)
 
 async function embedImage(pdfDoc: PDFDocument, filePath: string) {
   try {
@@ -25,6 +27,37 @@ async function embedImage(pdfDoc: PDFDocument, filePath: string) {
   } catch {
     return null
   }
+}
+
+/** Embeds a local public asset (e.g. "/uploads/x.jpg", "/provinces/y.png") if it is a supported image. */
+async function embedPublicImage(pdfDoc: PDFDocument, url?: string | null) {
+  if (!url || !url.startsWith("/") || url.startsWith("//")) return null
+  const ext = path.extname(url.split("?")[0]).toLowerCase()
+  if (![".png", ".jpg", ".jpeg"].includes(ext)) return null
+  return embedImage(pdfDoc, path.join(process.cwd(), "public", url))
+}
+
+/** Draws an image cropped to a circle (optionally with a ring), comme sur le bordereau. */
+function drawCircularLogo(page: PDFPage, img: PDFImage, centerX: number, centerY: number, diameter: number, ringColor?: ReturnType<typeof rgb>) {
+  if (ringColor) page.drawCircle({ x: centerX, y: centerY, size: diameter / 2 + 1.5, color: ringColor })
+  const r = diameter / 2
+  const k = r * 0.5523
+  page.pushOperators(
+    pushGraphicsState(),
+    moveTo(centerX + r, centerY),
+    appendBezierCurve(centerX + r, centerY + k, centerX + k, centerY + r, centerX, centerY + r),
+    appendBezierCurve(centerX - k, centerY + r, centerX - r, centerY + k, centerX - r, centerY),
+    appendBezierCurve(centerX - r, centerY - k, centerX - k, centerY - r, centerX, centerY - r),
+    appendBezierCurve(centerX + k, centerY - r, centerX + r, centerY - k, centerX + r, centerY),
+    closePath(),
+    clip(),
+    endPath(),
+  )
+  const s = Math.max(diameter / img.width, diameter / img.height)
+  const w = img.width * s
+  const h = img.height * s
+  page.drawImage(img, { x: centerX - w / 2, y: centerY - h / 2, width: w, height: h })
+  page.pushOperators(popGraphicsState())
 }
 
 export async function generateLicensePdf(
@@ -38,7 +71,8 @@ export async function generateLicensePdf(
     category?: string | null
     position?: string | null
     photoUrl?: string | null
-    club: { name: string }
+    club: { name: string; logoUrl?: string | null }
+    league?: { name: string; logoUrl?: string | null } | null
   },
   license: {
     number: string
@@ -46,9 +80,20 @@ export async function generateLicensePdf(
     expiresAt: Date
   },
   baseUrl: string,
+  seasonLabel?: string | null,
 ): Promise<Uint8Array> {
   const pdfDoc = await PDFDocument.create()
-  const page = pdfDoc.addPage([WIDTH, HEIGHT])
+  // Page aux dimensions CR80 paysage exactes ; tout le dessin se fait dans le
+  // repère 634×400 via une matrice de mise à l'échelle globale (transform unique).
+  const CR80_W = (85.6 / 25.4) * 72
+  const CR80_H = (53.98 / 25.4) * 72
+  const page = pdfDoc.addPage([CR80_W, CR80_H])
+  const sx = CR80_W / WIDTH
+  const sy = CR80_H / HEIGHT
+  page.pushOperators(
+    pushGraphicsState(),
+    scale(sx, sy),
+  )
   const font = await pdfDoc.embedFont(StandardFonts.Helvetica)
   const fontBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold)
 
@@ -74,56 +119,99 @@ export async function generateLicensePdf(
   // Load logos
   const logoPath = path.join(process.cwd(), "public", "fegabo-logo.png")
   const linabLogoPath = path.join(process.cwd(), "public", "linab-logo.png")
+  const ffLogoPath = path.join(process.cwd(), "public", "ff.png")
   const logoImage = await embedImage(pdfDoc, logoPath)
   const linabLogo = await embedImage(pdfDoc, linabLogoPath)
+  const ffLogo = await embedImage(pdfDoc, ffLogoPath)
+
+  // Logos du club et de la ligue (rangée du QR code)
+  const clubLogo = await embedPublicImage(pdfDoc, player.club.logoUrl)
+  const leagueLogo = await embedPublicImage(pdfDoc, player.league?.logoUrl)
 
   // Top bar background
   page.drawRectangle({ x: 0, y: HEIGHT - 48, width: WIDTH, height: 48, color: rgb(0, 0, 0), opacity: 0.25 })
 
-  // LINAB logo left
+  // LINAB logo left — cercle avec liseré blanc (corrigé, plus de carré blanc)
   if (linabLogo) {
-    const llScale = 32 / Math.max(linabLogo.width, linabLogo.height)
-    page.drawImage(linabLogo, {
-      x: 14, y: HEIGHT - 42,
-      width: linabLogo.width * llScale,
-      height: linabLogo.height * llScale,
-    })
+    drawCircularLogo(page, linabLogo, 34, HEIGHT - 24, 36, rgb(1, 1, 1))
   }
 
-  // FEGABAB logo right
+  // FEGABAB logo right — cercle
   if (logoImage) {
-    const flScale = 32 / Math.max(logoImage.width, logoImage.height)
-    page.drawImage(logoImage, {
-      x: WIDTH - 14 - logoImage.width * flScale, y: HEIGHT - 42,
-      width: logoImage.width * flScale,
-      height: logoImage.height * flScale,
-    })
+    drawCircularLogo(page, logoImage, WIDTH - 34, HEIGHT - 24, 32)
+  }
+  // FF wordmark juste à gauche du FEGABAB
+  if (ffLogo) {
+    const ffScale = 20 / ffLogo.height
+    const ffW = ffLogo.width * ffScale
+    page.drawImage(ffLogo, { x: WIDTH - 64 - ffW, y: HEIGHT - 34, width: ffW, height: 20 })
   }
 
   // Title
-  page.drawText("LICENCE OFFICIELLE", {
-    x: WIDTH / 2 - 62, y: HEIGHT - 28,
-    size: 14, font: fontBold, color: rgb(1, 1, 1),
+  const titleText = "LICENCE OFFICIELLE"
+  page.drawText(titleText, {
+    x: WIDTH / 2 - fontBold.widthOfTextAtSize(titleText, 13) / 2,
+    y: HEIGHT - 21,
+    size: 13, font: fontBold, color: rgb(1, 1, 1),
   })
-  page.drawText("FEGABAB — LINAB", {
-    x: WIDTH / 2 - 38, y: HEIGHT - 41,
-    size: 7, font, color: rgb(0.75, 0.8, 0.75),
+  const subtitleText = "LIGUE NATIONALE DE BASKETBALL"
+  page.drawText(subtitleText, {
+    x: WIDTH / 2 - font.widthOfTextAtSize(subtitleText, 6.5) / 2,
+    y: HEIGHT - 34,
+    size: 6.5, font, color: rgb(0.75, 0.8, 0.75),
   })
+
+  // Saison — badge doré sous l'en-tête
+  if (seasonLabel) {
+    const seasonText = `SAISON ${seasonLabel}`
+    const stw = fontBold.widthOfTextAtSize(seasonText, 8)
+    const badgeW = stw + 18
+    page.drawRectangle({
+      x: WIDTH / 2 - badgeW / 2, y: HEIGHT - 64,
+      width: badgeW, height: 14,
+      color: GOLD, borderColor: rgb(1, 1, 1), borderWidth: 0.75,
+    })
+    page.drawText(seasonText, {
+      x: WIDTH / 2 - stw / 2, y: HEIGHT - 60,
+      size: 8, font: fontBold, color: GREEN_DARK_RAW,
+    })
+  }
 
   // === PHOTO ===
   const photoX = 22
-  const photoTop = HEIGHT - 70
-  const photoW = 95
-  const photoH = 125
+  const photoTop = HEIGHT - 76
+  const photoW = 120
+  const photoH = 190
 
   if (player.photoUrl) {
     const photoFsPath = path.join(process.cwd(), "public", player.photoUrl.replace(/^\//, ""))
     const photoImage = await embedImage(pdfDoc, photoFsPath)
     if (photoImage) {
+      // Cover-crop : remplit le cadre sans déformer la photo (comme sur le bordereau)
+      const fx = photoX + 2
+      const fy = photoTop - photoH + 2
+      const fw = photoW - 4
+      const fh = photoH - 4
+      const s = Math.max(fw / photoImage.width, fh / photoImage.height)
+      const pw = photoImage.width * s
+      const ph = photoImage.height * s
+      page.pushOperators(
+        pushGraphicsState(),
+        moveTo(fx, fy),
+        lineTo(fx + fw, fy),
+        lineTo(fx + fw, fy + fh),
+        lineTo(fx, fy + fh),
+        closePath(),
+        clip(),
+        endPath(),
+      )
       page.drawImage(photoImage, {
-        x: photoX + 2, y: photoTop - photoH + 2,
-        width: photoW - 4, height: photoH - 4,
+        x: fx + (fw - pw) / 2,
+        y: fy + (fh - ph) / 2,
+        width: pw,
+        height: ph,
       })
+      page.pushOperators(popGraphicsState())
     }
   }
   page.drawRectangle({
@@ -133,72 +221,70 @@ export async function generateLicensePdf(
     color: rgb(0, 0, 0), opacity: 0.1,
   })
 
-  // === DATA FIELDS (clean 2-column) ===
-  const dataX = 138
-  let cy = HEIGHT - 72
+  // === DATA FIELDS — grille 3 colonnes pleine largeur ===
+  const cols = [150, 325, 492]
+  let cy = HEIGHT - 86
 
-  // Helper
-  function drawField(label: string, value: string, labelColor: [number, number, number] = [0.6, 0.75, 0.55]) {
-    page.drawText(label, { x: dataX + (cy === HEIGHT - 72 ? 0 : 0), y: cy - 7, size: 5.5, font, color: rgb(...labelColor) })
-    page.drawText(value || "—", { x: dataX, y: cy - 20, size: 10, font: fontBold, color: rgb(1, 1, 1) })
+  function drawCell(label: string, value: string, x: number, opts?: { size?: number; color?: ReturnType<typeof rgb> }) {
+    page.drawText(label, { x, y: cy - 7, size: 6, font, color: rgb(0.6, 0.75, 0.55) })
+    page.drawText(value || "—", {
+      x, y: cy - 19, size: opts?.size ?? 9, font: fontBold,
+      color: opts?.color ?? rgb(1, 1, 1),
+    })
   }
 
-  function drawFieldPair(label1: string, value1: string, label2: string, value2: string) {
-    page.drawText(label1, { x: dataX, y: cy - 7, size: 5.5, font, color: rgb(0.6, 0.75, 0.55) })
-    page.drawText(value1 || "—", { x: dataX, y: cy - 20, size: 10, font: fontBold, color: rgb(1, 1, 1) })
-    page.drawText(label2, { x: dataX + 155, y: cy - 7, size: 5.5, font, color: rgb(0.6, 0.75, 0.55) })
-    page.drawText(value2 || "—", { x: dataX + 155, y: cy - 20, size: 10, font: fontBold, color: rgb(1, 1, 1) })
-  }
+  drawCell("NOM", player.lastName.toUpperCase(), cols[0])
+  drawCell("PRÉNOM", player.firstName, cols[1])
+  drawCell("NÉ(E) LE", player.dateOfBirth.toLocaleDateString("fr-FR"), cols[2])
+  cy -= 30
 
-  drawFieldPair("NOM", player.lastName.toUpperCase(), "PRÉNOM", player.firstName)
-  cy -= 32
+  drawCell("NATIONALITÉ", player.nationality, cols[0])
+  drawCell("CATÉGORIE", player.category || "—", cols[1])
+  drawCell("POSTE", player.position || "—", cols[2])
+  cy -= 30
 
-  drawFieldPair("NÉ(E) LE", player.dateOfBirth.toLocaleDateString("fr-FR"), "NATIONALITÉ", player.nationality)
-  cy -= 32
-
-  drawFieldPair("CLUB", player.club.name, "CATÉGORIE", player.category || "—")
-  cy -= 32
-
-  drawFieldPair("IMMATRICULATION", player.immatriculation || "—", "POSTE", player.position || "—")
-  cy -= 32
-
-  // === LICENSE INFO ===
-  cy -= 4
-  page.drawRectangle({ x: dataX, y: cy, width: WIDTH - dataX - 16, height: 0.5, color: rgb(1, 1, 1), opacity: 0.2 })
-
-  cy -= 14
-  page.drawText(`Licence N°: ${license.number}`, {
-    x: dataX, y: cy, size: 9, font: fontBold, color: rgb(1, 1, 1),
-  })
-
-  cy -= 14
-  page.drawText(
-    `Valable du: ${license.issuedAt.toLocaleDateString("fr-FR")} au: ${license.expiresAt.toLocaleDateString("fr-FR")}`,
-    { x: dataX, y: cy, size: 7, font, color: rgb(0.6, 0.7, 0.6) },
+  drawCell("IMMATRICULATION", player.immatriculation || "—", cols[0])
+  drawCell("LICENCE N°", license.number, cols[1], { size: 8.5, color: GOLD })
+  drawCell(
+    "VALIDITÉ",
+    `Du ${license.issuedAt.toLocaleDateString("fr-FR")} au ${license.expiresAt.toLocaleDateString("fr-FR")}`,
+    cols[2], { size: 6.5, color: rgb(0.75, 0.82, 0.75) },
   )
 
-  // === QR CODE ===
+  // === CLUB & LIGUE PROVINCIALE — bandeau central pleine largeur ===
+  page.drawText("CLUB", { x: 150, y: HEIGHT - 206, size: 5.5, font, color: rgb(0.6, 0.75, 0.55) })
+  page.drawText(player.club.name, { x: 150, y: HEIGHT - 222, size: 11, font: fontBold, color: rgb(1, 1, 1), maxWidth: 460 })
+  if (player.league) {
+    page.drawText("LIGUE PROVINCIALE", { x: 150, y: HEIGHT - 250, size: 5.5, font, color: rgb(0.6, 0.75, 0.55) })
+    page.drawText(player.league.name, { x: 150, y: HEIGHT - 266, size: 10, font: fontBold, color: rgb(1, 1, 1), maxWidth: 460 })
+  }
+
+  // === QR CODE + logos ligue & club — sous la photo (rail gauche) ===
   try {
     const qrDataUrl = await QRCode.toDataURL(`${baseUrl}/player/${player.id}`, {
-      width: 200, margin: 1,
+      width: 300, margin: 1,
     })
     const qrBytes = Buffer.from(qrDataUrl.split(",")[1], "base64")
     const qrImage = await pdfDoc.embedPng(qrBytes)
-    const qrSize = 52
-    page.drawImage(qrImage, {
-      x: WIDTH - qrSize - 14, y: 16,
-      width: qrSize, height: qrSize,
-    })
+    const qrSize = 66
+    const qrY = 30
+    const rowCy = qrY + qrSize / 2
+    page.drawImage(qrImage, { x: 22, y: qrY, width: qrSize, height: qrSize })
     page.drawText("Scannez pour vérifier", {
-      x: WIDTH - qrSize - 22, y: 72,
+      x: 22, y: 18,
       size: 5, font, color: rgb(0.55, 0.65, 0.55),
     })
+    if (clubLogo) drawCircularLogo(page, clubLogo, 112, rowCy, 42)
+    if (leagueLogo) drawCircularLogo(page, leagueLogo, 158, rowCy, 36)
   } catch {}
 
-  // Footer
-  page.drawText(`Émis le: ${license.issuedAt.toLocaleDateString("fr-FR")}`, {
-    x: 22, y: 16, size: 6, font, color: rgb(0.55, 0.65, 0.55),
+  // Footer — coin bas-droit
+  const emisText = `Émis le: ${license.issuedAt.toLocaleDateString("fr-FR")}`
+  page.drawText(emisText, {
+    x: WIDTH - font.widthOfTextAtSize(emisText, 6) - 22, y: 20, size: 6, font, color: rgb(0.55, 0.65, 0.55),
   })
+
+  page.pushOperators(popGraphicsState())
 
   return await pdfDoc.save()
 }

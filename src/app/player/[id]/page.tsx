@@ -43,9 +43,21 @@ export default async function PlayerPublicPage({
     <div className="min-h-screen bg-gradient-to-br from-green-800 via-yellow-600 to-blue-800 flex items-center justify-center p-4">
       <Card className="w-full max-w-lg shadow-2xl border-0 overflow-hidden">
         <div className="h-2 bg-gradient-to-r from-green-500 via-yellow-400 to-blue-500" />
-        <div className="flex items-center justify-center gap-4 pt-4">
-          <img src="/fegabo-logo.png" alt="FAGABAB Logo" className="w-16 h-16 rounded-full border-2 border-white/20 shadow object-cover" />
-          <img src="/linab-logo.png" alt="LINAB Logo" className="w-16 h-16 rounded-full border-2 border-white/20 shadow object-cover" />
+        {/* En-tête : logo LINAB à gauche · FEGABAB + FF à droite (comme la page publique) */}
+        <div className="flex items-center justify-between px-4 pt-4">
+          <img
+            src="/linab-logo.png"
+            alt="LINAB"
+            className="w-12 h-12 rounded-full object-cover ring-1 ring-black/10 shadow-sm"
+          />
+          <div className="flex items-center gap-2.5 shrink-0">
+            <img
+              src="/fegabo-logo.png"
+              alt="FEGABAB"
+              className="h-9 w-9 rounded-full object-cover ring-1 ring-black/10 shadow-sm"
+            />
+            <img src="/ff.png?v=1" alt="FF" className="h-11 w-auto object-contain shrink-0" />
+          </div>
         </div>
         <CardHeader className="text-center pb-2">
           <div className="flex justify-center mb-3">
@@ -97,15 +109,9 @@ export default async function PlayerPublicPage({
                 Valable du {player.license.issuedAt.toLocaleDateString("fr-FR")} au{" "}
                 {player.license.expiresAt.toLocaleDateString("fr-FR")}
               </p>
-              {player.license.pdfUrl && (
-                <a
-                  href={player.license.pdfUrl}
-                  target="_blank"
-                  className="mt-2 inline-block text-xs text-blue-600 underline"
-                >
-                  Telecharger la licence (PDF)
-                </a>
-              )}
+              <span className="mt-2 inline-block text-xs text-gray-400 cursor-not-allowed select-none">
+                Telecharger la licence (PDF) &middot; Bientot disponible
+              </span>
             </div>
           )}
 

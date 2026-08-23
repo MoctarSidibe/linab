@@ -113,6 +113,7 @@ export async function POST(req: Request) {
           id: player.id,
           firstName: player.firstName,
           lastName: player.lastName,
+          photoUrl: player.photoUrl,
           immatriculation: player.immatriculation,
           dateOfBirth: player.dateOfBirth,
           nationality: player.nationality,
@@ -122,7 +123,12 @@ export async function POST(req: Request) {
           weight: player.weight,
           phone: player.phone,
           email: player.email,
-          club: { name: player.club.name, province: { name: player.club.province.name } },
+          paymentStatus: player.paymentStatus,
+          club: {
+            name: player.club.name,
+            logoUrl: player.club.logoUrl,
+            province: { name: player.club.province.name, logoUrl: player.club.province.logoUrl },
+          },
         },
         process.env.NEXTAUTH_URL || "http://localhost:3000",
       )

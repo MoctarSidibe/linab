@@ -21,7 +21,7 @@ interface Player {
   position?: string | null
   photoUrl?: string | null
   status: string
-  club: { id: string; name: string; province: { id: string; name: string } }
+  club: { id: string; name: string; logoUrl?: string | null; province: { id: string; name: string; logoUrl?: string | null } }
   license?: { id: string; number: string; pdfUrl?: string | null } | null
 }
 
@@ -33,6 +33,7 @@ export default function DeliverLicensesPage() {
   const [search, setSearch] = useState("")
   const [selectedPlayer, setSelectedPlayer] = useState<Player | null>(null)
   const [issuing, setIssuing] = useState(false)
+  const [seasonLabel, setSeasonLabel] = useState<string | null>(null)
 
   useEffect(() => {
     fetch("/api/players?status=linab_approved")
@@ -42,6 +43,13 @@ export default function DeliverLicensesPage() {
         setLoading(false)
       })
       .catch(() => setLoading(false))
+    fetch("/api/admin/saisons")
+      .then((r) => (r.ok ? r.json() : []))
+      .then((saisons: { label: string; active: boolean }[]) => {
+        const active = Array.isArray(saisons) ? saisons.find((s) => s.active) ?? saisons[0] : null
+        setSeasonLabel(active?.label ?? null)
+      })
+      .catch(() => {})
   }, [])
 
   const filtered = players.filter(
@@ -177,6 +185,7 @@ export default function DeliverLicensesPage() {
         onClose={() => setSelectedPlayer(null)}
         onConfirm={() => selectedPlayer && handleLicense(selectedPlayer)}
         loading={issuing}
+        seasonLabel={seasonLabel}
       />
     </div>
   )

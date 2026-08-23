@@ -3,6 +3,9 @@ import { prisma } from "@/lib/prisma"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Users, Award } from "lucide-react"
 import { RecentActivity } from "@/components/recent-activity"
+import { NameBadge, NameBadgeRow } from "@/components/name-badge"
+import { PendingTasksCards } from "@/components/pending-tasks-cards"
+import { getPendingTasks } from "@/lib/tasks"
 
 export const dynamic = 'force-dynamic'
 
@@ -21,12 +24,21 @@ export default async function DirecteurDashboard() {
     include: { player: true },
   })
 
+  const pendingTasks = await getPendingTasks(session?.user)
+
   return (
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-amber-700">Président de la LINAB</h1>
         <p className="text-gray-500">Délivrance des licences officielles</p>
+        {session?.user?.name && (
+          <NameBadgeRow label="Titulaire :">
+            <NameBadge name={session.user.name} tone="amber" />
+          </NameBadgeRow>
+        )}
       </div>
+
+      <PendingTasksCards tasks={pendingTasks} />
 
       <div className="grid gap-4 md:grid-cols-3">
         <Card>

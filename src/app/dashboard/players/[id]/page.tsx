@@ -81,7 +81,7 @@ export default async function PlayerDetailPage({ params }: { params: Promise<{ i
             </Link>
           )}
           {player.bordereauUrl && (
-            <a href={player.bordereauUrl} target="_blank">
+            <a href={`/api/players/${player.id}/bordereau`} target="_blank">
               <Button size="sm" variant="outline">
                 <Download className="h-4 w-4 mr-1" />
                 Bordereau
@@ -89,7 +89,7 @@ export default async function PlayerDetailPage({ params }: { params: Promise<{ i
             </a>
           )}
           {player.status === "licensed" && player.license?.pdfUrl && (
-            <a href={player.license.pdfUrl} target="_blank">
+            <a href={`/api/players/${player.id}/license-pdf`} target="_blank">
               <Button size="sm">
                 <Download className="h-4 w-4 mr-1" />
                 Licence PDF

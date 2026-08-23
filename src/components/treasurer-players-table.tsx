@@ -193,7 +193,7 @@ export function TreasurerPlayersTable({ players, userRole }: TreasurerPlayersTab
                         {/* Bordereau download */}
                         {player.bordereauUrl && (
                           <a
-                            href={player.bordereauUrl}
+                            href={`/api/players/${player.id}/bordereau`}
                             target="_blank"
                             className="inline-flex items-center gap-0.5 text-[11px] text-blue-600 hover:underline"
                           >

@@ -4,6 +4,9 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Users, Building2, Shield, Award, Clock, CheckCircle, DollarSign } from "lucide-react"
 import { RecentActivity } from "@/components/recent-activity"
 import { LigueLogoCard } from "@/components/ligue-logo-card"
+import { NameBadge, NameBadgeRow } from "@/components/name-badge"
+import { PendingTasksCards } from "@/components/pending-tasks-cards"
+import { getPendingTasks } from "@/lib/tasks"
 
 export const dynamic = 'force-dynamic'
 
@@ -32,13 +35,21 @@ export default async function LinabDashboard() {
     prisma.player.count({ where: { status: "submitted" } }),
     prisma.player.count({ where: { status: "linab_approved" } }),
   ])
+  const pendingTasks = await getPendingTasks(session?.user)
 
   return (
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-[#1a5632]">Tableau de Bord LINAB</h1>
-        <p className="text-gray-500">Bienvenue, {session?.user?.name}</p>
+        <p className="text-gray-500">Administration technique</p>
+        {session?.user?.name && (
+          <NameBadgeRow label="Connecté :">
+            <NameBadge name={session.user.name} tone="green" />
+          </NameBadgeRow>
+        )}
       </div>
+
+      <PendingTasksCards tasks={pendingTasks} />
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <Card>

@@ -3,6 +3,9 @@ import { prisma } from "@/lib/prisma"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Users, DollarSign, CheckCircle, Clock, Send } from "lucide-react"
 import { RecentActivity } from "@/components/recent-activity"
+import { NameBadge, NameBadgeRow } from "@/components/name-badge"
+import { PendingTasksCards } from "@/components/pending-tasks-cards"
+import { getPendingTasks } from "@/lib/tasks"
 
 export const dynamic = 'force-dynamic'
 
@@ -25,12 +28,29 @@ export default async function SecretaireDashboard() {
     where: { status: { notIn: ["draft", "licensed", "rejected"] } },
   })
 
+  const approbationFinale = await prisma.player.count({
+    where: { status: "linab_approved" },
+  })
+
+  const licensedCount = await prisma.player.count({
+    where: { status: "licensed" },
+  })
+
+  const pendingTasks = await getPendingTasks(session?.user)
+
   return (
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-teal-700">Secrétaire Général</h1>
         <p className="text-gray-500">Suivi et validation des dossiers joueurs</p>
+        {session?.user?.name && (
+          <NameBadgeRow label="Titulaire :">
+            <NameBadge name={session.user.name} tone="teal" />
+          </NameBadgeRow>
+        )}
       </div>
+
+      <PendingTasksCards tasks={pendingTasks} />
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <Card>
@@ -85,14 +105,18 @@ export default async function SecretaireDashboard() {
         <CardContent>
           <div className="space-y-3">
             {[
-              { label: "Ligue Provinciale → Secrétaire Général", value: "Transmission du dossier" },
-              { label: "Secrétaire Général → Trésorier", value: "Demande de paiement" },
-              { label: "Trésorier → Secrétaire Général", value: "Validation du paiement" },
-              { label: "Secrétaire Général → Président de la LINAB", value: "Approbation finale" },
+              { step: "Ligue Provinciale → Secrétaire Général", action: "Transmission du dossier", count: dossiersProvince },
+              { step: "Secrétaire Général → Trésorier", action: "Demande de paiement", count: attenteTresorier },
+              { step: "Trésorier → Secrétaire Général", action: "Validation du paiement", count: pretValidation },
+              { step: "Secrétaire Général → Président de la LINAB", action: "Approbation finale", count: approbationFinale },
+              { step: "Président → Fédération", action: "Délivrance des licences", count: licensedCount },
             ].map((item) => (
-              <div key={item.label} className="flex items-center justify-between text-sm">
-                <span className="text-gray-600">{item.label}</span>
-                <span className="text-teal-700 font-medium">{item.value}</span>
+              <div key={item.step} className="flex items-center justify-between text-sm gap-3">
+                <span className="text-gray-600">{item.step}</span>
+                <span className="flex items-center gap-3 shrink-0">
+                  <span className="text-gray-400 text-xs hidden md:inline">{item.action}</span>
+                  <span className="text-teal-700 font-bold min-w-[1.5rem] text-right">{item.count}</span>
+                </span>
               </div>
             ))}
           </div>
