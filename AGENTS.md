@@ -86,6 +86,27 @@ Session user `role` scopes player queries:
 
 Automatically generated on player creation: immatriculation (`GAB-{10digits}-A{2digityear}`), bordereau PDF (non-fatal on failure). Audit attribution columns on `Player` (`createdByName`, `paymentByName`, …) are plain strings without FK so names survive account deletion and role-title removal.
 
+## PDF documents (license card & bordereau)
+
+Generators in `src/lib/license-pdf.ts` and `src/lib/bordereau-pdf.ts` (`pdf-lib` + `qrcode`). Assets: `public/fegabo-logo.png`, `public/linab-logo.png`, `public/ff.png`, plus club/province `logoUrl` when present.
+
+- **License card** (`generateLicensePdf(player, license, baseUrl, seasonLabel?)`): exact **CR80 landscape** — page created directly at `(85.6/25.4)*72 × (53.98/25.4)*72` pt; all drawing happens in a 634×400 design space behind a single inline transform (`page.pushOperators(pushGraphicsState(), scale(sx, sy))` right after page creation, `popGraphicsState()` before save). Do NOT use `scaleContent()` — it wraps content in separate streams. Layout: header bar (circular LINAB logo with white ring via `drawCircularLogo`, centered title/subtitle, circular FEGABAB + FF wordmark), gold SAISON badge (active saison label), **cover-cropped photo** (rect clip + `Math.max(fw/iw, fh/ih)` scale — never distort), full-width 3-column field grid (incl. gold licence N° + validity), CLUB / LIGUE PROVINCIALE banner, bottom row = QR (links to `/player/{id}`) + circular club/league logos + Émis le footer.
+- **Serving is on-demand**: GET `/api/players/[id]/license-pdf` (public like the QR page, regenerates fresh, `Cache-Control: no-store`, inline filename `licence-{immatriculation}.pdf`) and GET `/api/players/[id]/bordereau`. All download links point to these routes; legacy files under `public/uploads/` are no longer referenced.
+- **Bordereau payment status is dynamic** (EN ATTENTE / PAIEMENT CONFIRMÉ / EXEMPTÉ / REJETÉ): `paymentStatus` must be threaded through every call site — POST `/api/players` (creation) and POST `/api/players/[id]/regenerate-license`.
+- **QR page** (`src/app/player/[id]/page.tsx`): download link is intentionally grayed out («Telecharger la licence (PDF) · Bientot disponible») until the card design is final — restore as a link to `/api/players/{id}/license-pdf` then.
+- **Aperçu modal** (`src/components/license-preview-modal.tsx`, used by the president's deliver page which fetches the active saison for `seasonLabel`) is an HTML mockup of the card. It currently shows an older landscape iteration — resync it whenever the PDF layout changes.
+
+### Visual verification of generated PDFs (no PDF viewer assumed)
+- `powershell -ExecutionPolicy Bypass -File scripts\render-pdf.ps1 -InPdf <file.pdf> -OutPng <out.png>` rasterizes via WinRT `Windows.Data.Pdf` — the reliable way to inspect output.
+- Assert geometry/colors numerically with `pngjs` strip scans; classify background pixels as green-dominant AND max channel < 130 (the muted sage text colors would otherwise count as background).
+- `scripts/make-fegabo-transparent.mts` (sharp chroma-key) produced `public/fegabo-logo-transparent.png` (unused watermark experiment, asset kept).
+
+## Notifications & dashboard widgets
+
+- Notification bell (`src/components/notification-bell.tsx`) calls GET `/api/notifications` (authenticated) for unread count + recent items.
+- Pending-task cards (`src/components/pending-tasks-cards.tsx`) use pure per-role logic from `src/lib/tasks.ts` (counts actionable players by status for the session user's scope).
+- Name badges via `src/components/name-badge.tsx`; Recent Activity reads the audit attribution string columns.
+
 ## User guides (DOCX cahiers de recettes)
 
 Generated at repo root by `npx tsx scripts/generate-role-guides.ts`:
@@ -125,6 +146,8 @@ Also `src/lib/seed.ts` exists as a separate upsert-based alternative (not run by
 - **File upload** POST `/api/upload` saves to `public/uploads/` with UUID filename, returns URL.
 - **Status transitions** are enforced server-side in `src/app/api/players/[id]/status/route.ts` via `validTransitions` map — not just a convention. `admin_technique` can force nearly any transition (incl. straight to `licensed`); `secretaire_general` can also reject (`province_approved` → `rejected`) and revert (`linab_approved` → `province_approved`).
 - **Payment status is irreversible**: once `paid`/`exempted`, the route refuses further changes (400).
+- **pdf-lib**: use the exported `scale(sx, sy)` operator helper — `PDFOperator.of(PDFOperatorNames.ConcatTransformationMatrix, [...])` fails TS types. `save()` writes object streams by default → raw-byte grep for `/MediaBox` finds nothing (load via pdf-lib to inspect). Output embeds timestamps → two saves differ by ±1 byte even with identical content (do not mistake this for a stale cache).
+- **Test artifacts are gitignored**: `test-license.pdf`, `LICENCE_RENDU_REFERENCE.png`, `licence-*.pdf`.
 - **ESLint** config is flat (`eslint.config.mjs`), using `eslint-config-next` core-web-vitals + typescript presets.
 - **Never delete `.next` while `next dev` is running** (Turbopack persistent cache corrupts → ENOENT build-manifest.json + "Another write batch or compaction is already active"). Stop the node processes first (`Get-CimInstance Win32_Process` filter on linab/next), then delete, then restart. Hydration-mismatch errors right after editing a component (e.g. stale `/fiba.jpg` vs current markup in PartnerLogos) are stale Turbopack chunks — a dev-server restart fixes them, no code change.
 - **Known proxy gap**: player links in tables point to `/dashboard/players/{id}` and `/player/{id}`, which match NO role prefix in `src/proxy.ts` — authenticated users get redirected to their dashboard instead of seeing the detail/card page. Documented as intentionally omitted from user guides; fix would mean adding prefixes to `roleRoutes`.
